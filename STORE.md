@@ -7,7 +7,7 @@ Mọi thứ build, ký, upload đã tự động bằng GitHub Actions. Phần d
 | Mã app (Bundle ID / Package name) | `io.github.tunv87.familygame`                    |
 | Tên trên store (VI + EN)          | Family Game                                      |
 | Tên dưới icon                     | Family Game                                      |
-| Chính sách quyền riêng tư         | https://tunv87.github.io/familygame/privacy.html |
+| Chính sách quyền riêng tư         | https://trochoigiadinh.com/privacy.html |
 | Trang hỗ trợ                      | https://github.com/tunv87/familygame/issues      |
 | Danh mục                          | Games → Board (phụ: Family)                      |
 | Độ tuổi                           | 4+ (Apple) / Mọi lứa tuổi (Google)               |

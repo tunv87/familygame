@@ -8,6 +8,6 @@ Try on one device:
 - Home → "Cờ gánh / Co Ganh" → "Chơi với máy / Play vs computer" → Easy.
 - Practice mode and two players on one device also work offline.
 
-Online play ("Chơi với bạn / Play with a friend") needs a second device: create a room on one device and enter the 4-digit code on the other. The second player can also join from a web browser at https://tunv87.github.io/familygame/ ("Join a room").
+Online play ("Chơi với bạn / Play with a friend") needs a second device: create a room on one device and enter the 4-digit code on the other. The second player can also join from a web browser at https://trochoigiadinh.com/ ("Join a room"). Once both players are in the room, each taps "Ready" and the game starts.
 
 The app language follows the device (Vietnamese or English) and can be changed in Settings.

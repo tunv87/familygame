@@ -10,6 +10,7 @@ import {
   type Unsubscribe,
 } from 'firebase/database';
 import { createLogger } from '../lib/logger';
+import { isNative } from '../lib/native';
 import { randomSeed } from '../lib/rng';
 import { initialCaNguaState } from '../games/cangua/online';
 import { initialCaroState } from '../games/caro/online';
@@ -293,6 +294,11 @@ export function winsOf(room: Room, uid: string): number {
   return Object.values(room.results ?? {}).filter((w) => w === uid).length;
 }
 
+/** The public web address: invite links from the app open there (friends may not have it). */
+export const WEB_URL = 'https://trochoigiadinh.com/';
+
 export function shareUrl(code: string): string {
-  return `${location.origin}${import.meta.env.BASE_URL}#/join/${code}`;
+  // the iOS/Android app runs from capacitor://localhost or https://localhost: no use to a friend
+  const base = isNative ? WEB_URL : `${location.origin}${import.meta.env.BASE_URL}`;
+  return `${base}#/join/${code}`;
 }
