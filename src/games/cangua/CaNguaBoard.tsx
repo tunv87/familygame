@@ -72,13 +72,13 @@ export function CaNguaBoard({
             />
           );
         })}
-        {/* the centre */}
+        {/* the centre cell: where the four home columns meet */}
         {COLORS.map((c) => {
           const pts = {
-            0: '6,6 7.5,7.5 6,9',
-            1: '6,6 7.5,7.5 9,6',
-            2: '9,6 7.5,7.5 9,9',
-            3: '6,9 7.5,7.5 9,9',
+            0: '7,7 7.5,7.5 7,8',
+            1: '7,7 7.5,7.5 8,7',
+            2: '8,7 7.5,7.5 8,8',
+            3: '7,8 7.5,7.5 8,8',
           }[c];
           return <polygon key={`c-${c}`} points={pts} fill={HORSE_COLORS[c]} opacity={0.85} />;
         })}

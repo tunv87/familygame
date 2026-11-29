@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { REACTIONS, emojiOf, freshReactions } from './reactions';
 
 describe('[LG-36] reactions', () => {
-  it('twelve different reactions, each with an emoji', () => {
-    expect(REACTIONS).toHaveLength(12);
-    expect(new Set(REACTIONS.map(([id]) => id)).size).toBe(12);
+  it('fourteen different reactions, each with an emoji', () => {
+    expect(REACTIONS).toHaveLength(14);
+    expect(new Set(REACTIONS.map(([id]) => id)).size).toBe(14);
     expect(emojiOf('haha')).toBe('😂');
     expect(emojiOf('rude')).toBeNull();
   });

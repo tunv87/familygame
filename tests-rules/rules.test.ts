@@ -218,7 +218,7 @@ describe('[SEC-07] rooms only hold game data (data minimisation)', () => {
     await denied(rx(alice.db, alice.uid, 'rude-word'));
     await denied(set(ref(alice.db, `rooms/1234/reactions/${alice.uid}`), { e: 'like', at: 1 }));
     await denied(rx(bob.db, bob.uid, 'like')); // too soon after the last one
-    await ok(rx(alice.db, alice.uid, 'love'));
+    await ok(rx(alice.db, alice.uid, 'angry'));
     await ok(set(ref(bob.db, `rooms/1234/rematch/${bob.uid}`), true));
     await denied(set(ref(bob.db, `rooms/1234/rematch/${alice.uid}`), true));
     await ok(set(ref(alice.db, 'rooms/1234/results/r1'), alice.uid));

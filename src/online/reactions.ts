@@ -13,6 +13,8 @@ export const REACTIONS = [
   ['hmm', '🤔'],
   ['oops', '😅'],
   ['cry', '😭'],
+  ['sad', '😔'],
+  ['angry', '😠'],
   ['cool', '😎'],
   ['thanks', '🙏'],
   ['love', '❤️'],

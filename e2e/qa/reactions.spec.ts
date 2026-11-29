@@ -20,7 +20,7 @@ test('[UX-38] a player sends a reaction: everyone sees it under that player, bri
   await expect(c.page.getByTestId('rx-open'), '[UX-38] a spectator can send').toHaveCount(0);
 
   await a.page.getByTestId('rx-open').click();
-  await expect(a.page.getByTestId('rx-tray').locator('button')).toHaveCount(12);
+  await expect(a.page.getByTestId('rx-tray').locator('button')).toHaveCount(14);
   await a.page.waitForTimeout(400); // let the tray finish opening
   await evidence(a.page, 'online', 'D2', 'UX-38-tray');
   await a.page.getByTestId('rx-haha').click();

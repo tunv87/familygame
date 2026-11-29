@@ -41,7 +41,7 @@
             ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('players').child(auth.uid).exists()",
             ".validate": "newData.hasChildren(['e', 'at']) && (!data.exists() || now >= data.child('at').val() + 1500)",
             "e": {
-              ".validate": "newData.isString() && newData.val().matches(/^(like|clap|haha|wow|hmm|oops|cry|cool|thanks|love|sleepy|yay)$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^(like|clap|haha|wow|hmm|oops|cry|sad|angry|cool|thanks|love|sleepy|yay)$/)"
             },
             "at": {
               ".validate": "newData.val() === now"

@@ -1,16 +1,17 @@
 /**
  * Cờ cá ngựa rules engine (pure, no React).
  *
- * Board: a cross-shaped track of 52 cells around the centre, walked clockwise. Each of the four
+ * Board: a cross-shaped track of 56 cells around the centre, walked clockwise (it turns through
+ * the four corner cells of the centre square, no diagonal steps). Each of the four
  * colours (0 red, 1 blue, 2 green, 3 yellow) has a stable (chuồng) in a corner, a start cell on
  * the track (the first cell next to its stable) and a home column of 6 steps (bậc 1–6) leading
  * to the centre.
  *
  * A horse's position is stored relative to its own colour:
  *   -1        in the stable
- *   0 … 51    on the track, 0 = its start cell, 51 = its gate (the cell in front of its home)
- *   52 … 57   home steps 1 … 6
- * Its track cell is (13 × colour + position) mod 52.
+ *   0 … 55    on the track, 0 = its start cell, 55 = its gate (the cell in front of its home)
+ *   56 … 61   home steps 1 … 6
+ * Its track cell is (14 × colour + position) mod 56.
  *
  * Rules (as chosen for this app, common Vietnamese family rules, two dice):
  *  - Roll both dice. Each die is a move of its own: the player picks a die and a horse, then
@@ -29,10 +30,10 @@
 
 export type Color = 0 | 1 | 2 | 3;
 export const COLORS: Color[] = [0, 1, 2, 3];
-export const TRACK = 52;
-export const ARM = 13; // track cells between two start cells
-export const GATE = 51;
-export const HOME = 52; // position of home step 1
+export const TRACK = 56;
+export const ARM = 14; // track cells between two start cells
+export const GATE = 55;
+export const HOME = 56; // position of home step 1
 export const STEPS = 6;
 export const HORSES = 4;
 export const STABLE = -1;

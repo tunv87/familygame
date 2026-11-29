@@ -45,8 +45,8 @@ describe('[TC-16] Cờ cá ngựa rule audit', () => {
   });
 
   it('a horse right in front (sát nút) is kicked with a 1', () => {
-    // red horse 0 on cell 10, green horse 8 on cell 11 (green position 11 − 26 + 52 = 37)
-    const s = at({ 0: 10, 8: 37 });
+    // red horse 0 on cell 10, green horse 8 on cell 11 (green position 11 − 28 + 56 = 39)
+    const s = at({ 0: 10, 8: 39 });
     expect(red(s, [1, 4]).find((m) => m.die === 0)).toEqual({
       horse: 0,
       die: 0,
