@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      QA_URL: https://tunv87.github.io/familygame/
+      QA_URL: https://trochoigiadinh.com/
     steps:
       - uses: actions/checkout@v4
         with:
