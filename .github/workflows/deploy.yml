@@ -1,9 +1,9 @@
 name: Deploy
 
 # Builds the web app on every push to main and publishes it:
-#  - to Cloudflare Pages (project "trochoigiadinh", domain trochoigiadinh.com) when the repository
-#    variable HOSTING is "cloudflare" (needs the secrets CLOUDFLARE_API_TOKEN and
-#    CLOUDFLARE_ACCOUNT_ID, see docs/hosting-cloudflare.md);
+#  - to Firebase Hosting (project vb1-familygame, domain trochoigiadinh.com) when the repository
+#    variable HOSTING is "firebase" (needs the secret FIREBASE_SERVICE_ACCOUNT, see
+#    docs/hosting-firebase.md);
 #  - to GitHub Pages otherwise (only possible while the repository is public).
 on:
   push:
@@ -42,7 +42,7 @@ jobs:
 
   github-pages:
     needs: build
-    if: vars.HOSTING != 'cloudflare'
+    if: vars.HOSTING != 'firebase'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -51,22 +51,19 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  cloudflare-pages:
+  firebase-hosting:
     needs: build
-    if: vars.HOSTING == 'cloudflare'
+    if: vars.HOSTING == 'firebase'
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      # firebase.json (hosting headers) comes from the checkout; the site from the build job
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: site
           path: dist
-      - name: Create the Pages project (first deploy only)
-        run: npx --yes wrangler@3 pages project create trochoigiadinh --production-branch=main || true
-      - name: Publish
-        run: npx --yes wrangler@3 pages deploy dist --project-name=trochoigiadinh --branch=main --commit-dirty=true
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: vb1-familygame
+          channelId: live
