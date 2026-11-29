@@ -1,6 +1,6 @@
 # Kiểm thử tự động sau khi deploy (Post-deploy QA)
 
-Mỗi lần **Deploy to GitHub Pages** chạy xong và thành công, workflow **Post-deploy QA**
+Mỗi lần **Deploy** chạy xong và thành công, workflow **Post-deploy QA**
 (`.github/workflows/post-deploy-qa.yml`) tự:
 
 1. Mở trang thật https://trochoigiadinh.com/ bằng Chromium, trên máy tính (1280×800)
