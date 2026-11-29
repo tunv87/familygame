@@ -6,7 +6,7 @@ name: Post-deploy QA
 # share the sheet with the service account's e-mail as Editor).
 on:
   workflow_run:
-    workflows: ['Deploy']
+    workflows: ['Deploy to GitHub Pages']
     types: [completed]
   workflow_dispatch:
 
@@ -46,7 +46,7 @@ jobs:
       - name: Dependency audit (read by TC-15)
         run: npm audit --omit=dev --json > qa/npm-audit.json || true
 
-      - name: Wait for the host to serve the new build
+      - name: Wait for GitHub Pages to serve the new build
         run: sleep 60
 
       - name: Test the live site
