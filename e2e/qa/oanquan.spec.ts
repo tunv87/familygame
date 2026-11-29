@@ -1,6 +1,17 @@
 /** Ô ăn quan, hub groups and the help "story" tab through the real UI (qa/test-cases.md). */
 import { expect, test } from '@playwright/test';
-import { PHONES, createRoomAs, evidence, joinAs, openApp, pickField, readyUp } from './fixtures';
+import {
+  PHONES,
+  createRoomAs,
+  evidence,
+  joinAs,
+  openApp,
+  pickField,
+  readyUp,
+  reportOnFailure,
+} from './fixtures';
+
+reportOnFailure();
 
 const played = (page: import('@playwright/test').Page) =>
   page.evaluate(() => [...((window as unknown as { __fgSounds?: string[] }).__fgSounds ?? [])]);

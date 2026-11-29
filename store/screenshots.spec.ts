@@ -193,6 +193,34 @@ async function scene(
       await page.getByTestId('dir-left').click();
       await oaqPick(page, 4);
       break;
+    case 'cangua': {
+      // a lively 4-player race: dice that bring horses out and move them on
+      await page.addInitScript(() => {
+        const seq = [0.9, 0.9, 0.9, 0.5, 0.9, 0.3, 0.7, 0.9, 0.2, 0.6, 0.9, 0.4];
+        let i = 0;
+        Math.random = () => seq[i++ % seq.length];
+      });
+      await page.goto('/#/cangua/play?mode=local&players=4');
+      await page.getByTestId('cn-board').waitFor();
+      for (let k = 0; k < 22; k++) {
+        const roll = page.getByTestId('cn-roll');
+        if (await roll.isEnabled()) {
+          await roll.click();
+          await page.waitForTimeout(550);
+          continue;
+        }
+        const can = page.locator('.cn-horse.can');
+        const n = await can.count();
+        if (n) await can.nth(k % n).dispatchEvent('pointerdown');
+        await page.waitForTimeout(400);
+      }
+      // end on a roll with horses to choose from
+      if (await page.getByTestId('cn-roll').isEnabled()) {
+        await page.getByTestId('cn-roll').click();
+        await page.waitForTimeout(700);
+      }
+      break;
+    }
     case 'coganh':
       // Black "opens" a gap, White is forced to Gánh and takes two pieces
       await page.goto('/#/coganh/play?mode=local');

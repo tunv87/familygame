@@ -1,7 +1,17 @@
 import { readFileSync } from 'node:fs';
 /** Nối từ (word chain) through the real UI (qa/test-cases.md: UX-24..27, UI-11, CR-15). */
 import { expect, test, type Page } from '@playwright/test';
-import { PHONES, createRoomAs, evidence, joinAs, openApp, readyUp } from './fixtures';
+import {
+  PHONES,
+  createRoomAs,
+  evidence,
+  joinAs,
+  openApp,
+  readyUp,
+  reportOnFailure,
+} from './fixtures';
+
+reportOnFailure();
 
 /** every word the game knows (to tell when a spelling without tone marks is a real word too) */
 const WORDS = new Set(
