@@ -1976,7 +1976,31 @@ input {
 }
 
 .cn-controls .btn {
-  white-space: nowrap;
+  min-width: 0;
+}
+
+/* the Roll label stays on one line where it fits; very narrow phones let it wrap */
+@media (min-width: 340px) {
+  .cn-controls .btn {
+    white-space: nowrap;
+  }
+}
+
+/* narrow phones: slightly smaller dice so dice + Roll fit the width */
+@media (max-width: 400px) {
+  .cn-controls {
+    gap: 8px;
+  }
+
+  .cn-controls .cn-die {
+    width: 52px;
+    height: 52px;
+  }
+
+  .cn-controls .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }
 
 /* phones turned sideways: the board on the left at full height, everything else on the right */
