@@ -198,8 +198,9 @@ export function CaNguaLocal() {
       <div className="status-line" data-testid="status">
         {status}
       </div>
+      {/* the last thing that happened, or else which colour you play (one line, saves room) */}
       <div className="numbers-toast" data-testid="cn-message">
-        {message}
+        {message || (!local ? t('cnYouAre', { color: t(`cnColor${ME}` as MessageKey) }) : '')}
       </div>
       <CaNguaBoard
         state={state}
@@ -231,11 +232,6 @@ export function CaNguaLocal() {
           🎲 {t('cnRoll')}
         </button>
       </div>
-      {!local && (
-        <div className="muted center" style={{ fontSize: 14 }}>
-          {t('cnYouAre', { color: t(`cnColor${ME}` as MessageKey) })}
-        </div>
-      )}
       {confirmExit && (
         <ExitConfirm onConfirm={() => navigate('/cangua')} onCancel={() => setConfirmExit(false)} />
       )}

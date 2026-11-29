@@ -1912,6 +1912,11 @@ input {
   cursor: pointer;
 }
 
+/* a horse that cannot move never takes a tap meant for the one under it */
+.cn-horse:not(.can) {
+  pointer-events: none;
+}
+
 .cn-horse-face {
   fill: #fff;
   pointer-events: none;
@@ -1955,6 +1960,51 @@ input {
 /* Cờ cá ngựa leaves every pixel it can to the board */
 .screen.cn-screen {
   gap: 8px;
+}
+
+/* phones: thinner side margins, so the board is as wide as the screen allows; the status
+   and the Roll button stay on one line each */
+@media (max-width: 600px) {
+  .screen.cn-screen {
+    padding-left: calc(env(safe-area-inset-left) + 8px);
+    padding-right: calc(env(safe-area-inset-right) + 8px);
+  }
+
+  .screen.cn-screen .status-line {
+    font-size: 0.85em;
+  }
+}
+
+.cn-controls .btn {
+  white-space: nowrap;
+}
+
+/* phones turned sideways: the board on the left at full height, everything else on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  .screen.cn-screen {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) min(42vw, 360px);
+    grid-template-rows: repeat(10, min-content) 1fr;
+    column-gap: 16px;
+    row-gap: 6px;
+    align-content: stretch;
+  }
+
+  .screen.cn-screen > * {
+    grid-column: 2;
+  }
+
+  .screen.cn-screen > .cn-wrap {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    min-height: 0;
+  }
+
+  .screen.cn-screen .cn-players:not(.many) > .player {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
 }
 
 /* 3–4 players: one row of small chips instead of two rows */

@@ -137,8 +137,12 @@ export function CaNguaOnline(props: OnlineGameProps) {
       <div className="status-line" data-testid="status">
         {status}
       </div>
+      {/* the last thing that happened, or else which colour you play (one line, saves room) */}
       <div className="numbers-toast" data-testid="cn-message">
-        {message}
+        {message ||
+          (mine !== null && !watching
+            ? t('cnYouAre', { color: t(`cnColor${mine}` as MessageKey) })
+            : '')}
       </div>
       <CaNguaBoard
         state={s}
@@ -176,11 +180,6 @@ export function CaNguaOnline(props: OnlineGameProps) {
           🎲 {t('cnRoll')}
         </button>
       </div>
-      {mine !== null && !watching && (
-        <div className="muted center" style={{ fontSize: 14 }}>
-          {t('cnYouAre', { color: t(`cnColor${mine}` as MessageKey) })}
-        </div>
-      )}
       {o.winner && (
         <OnlineResult
           {...props}

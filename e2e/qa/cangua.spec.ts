@@ -223,7 +223,7 @@ test('[UX-36] each die is a move of its own: pick a die, then a horse; one horse
   // the 6 is used (faded); the 3 is now chosen and the same player goes on
   await expect(page.getByTestId(`cn-die-${six}`)).toHaveClass(/used/);
   await expect(page.getByTestId(`cn-die-${three}`)).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByTestId('status')).toContainText(/Người 1 còn xí ngầu 3/);
+  await expect(page.getByTestId('status')).toContainText(/Người 1 còn 3/);
   await expect(page.getByTestId('cn-roll')).toBeDisabled();
   await page.getByTestId('horse-0').dispatchEvent('pointerdown');
   expect(await pos(0), '[UX-36] the same horse uses the second die').toBe('3');
@@ -249,4 +249,50 @@ test('[UX-36] each die is a move of its own: pick a die, then a horse; one horse
   expect(await pos(1), '[UX-36] a second horse used the other die').toBe('0');
   expect(errors, '[UX-36] errors').toEqual([]);
   await ctx.close();
+});
+
+test('[UI-13] Cờ cá ngựa is easy to see on every screen: big board, big horses, no scrolling', async ({
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const screens = [
+    ['phone 360×640', 360, 640, true],
+    ['iPhone SE', 375, 667, true],
+    ['iPhone 14 in Safari', 390, 664, true],
+    ['Pro Max', 430, 932, true],
+    ['phone sideways', 844, 390, true],
+    ['iPad mini', 768, 1024, true],
+    ['laptop', 1366, 768, false],
+  ] as const;
+  for (const mode of ['solo&bots=1', 'local&players=4']) {
+    for (const [name, width, height, mobile] of screens) {
+      const { page, ctx } = await openApp(browser, {
+        device: { id: 'X', name, width, height, mobile },
+      });
+      await page.goto(`/#/cangua/play?mode=${mode}`);
+      await page.getByTestId('cn-board').waitFor();
+      await page.waitForTimeout(300);
+      const m = await page.evaluate(() => {
+        const board = document.querySelector('[data-testid=cn-board]')!.getBoundingClientRect();
+        const horse = document.querySelector('[data-testid=horse-0] g')!.getBoundingClientRect();
+        const roll = document.querySelector('[data-testid=cn-roll]')!.getBoundingClientRect();
+        return {
+          board: board.width,
+          horse: horse.width,
+          rollVisible: roll.bottom <= innerHeight && roll.top >= 0,
+          scrolls: document.documentElement.scrollHeight > innerHeight + 1,
+          short: Math.min(innerWidth, innerHeight),
+        };
+      });
+      const where = `[UI-13] ${name} ${mode}`;
+      expect(m.scrolls, `${where}: page scrolls`).toBe(false);
+      expect(m.rollVisible, `${where}: Roll button off screen`).toBe(true);
+      // the board takes most of the room it has (the short side on phones)
+      if (width <= 900)
+        expect(m.board, `${where}: board ${m.board}px`).toBeGreaterThan(m.short * 0.8 - 80);
+      // a horse is at least 26 px across (a fingertip is ~40 px; the tap target is 2 cells)
+      expect(m.horse, `${where}: horse ${m.horse}px`).toBeGreaterThanOrEqual(26);
+      await ctx.close();
+    }
+  }
 });
