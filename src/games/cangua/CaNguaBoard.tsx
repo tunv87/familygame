@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useT } from '../../i18n';
 import { HOME_CELLS, STABLE_AT, TRACK_CELLS, horseAt } from './geometry';
-import { ARM, COLORS, colorOf, movesNow, type CaNguaState, type Color } from './logic';
+import { ARM, COLORS, STABLE, colorOf, movesNow, type CaNguaState, type Color } from './logic';
 
 export const HORSE_COLORS: Record<Color, string> = {
   0: '#e63946',
@@ -122,9 +122,12 @@ export function CaNguaBoard({
               }}
             >
               {can && <circle r={0.75} className="cn-glow" />}
-              <circle r={0.42} fill={HORSE_COLORS[c]} stroke="#fff" strokeWidth={0.09} />
-              {/* drawn horse head (the ♞ character is missing from many fonts) */}
-              <path className="cn-horse-face" d={HORSE_PATH} />
+              {/* as big as a track cell; bigger in the roomy stable */}
+              <g transform={pos === STABLE ? 'scale(1.45)' : 'scale(1.1)'}>
+                <circle r={0.42} fill={HORSE_COLORS[c]} stroke="#fff" strokeWidth={0.09} />
+                {/* drawn horse head (the ♞ character is missing from many fonts) */}
+                <path className="cn-horse-face" d={HORSE_PATH} />
+              </g>
               {/* a bigger invisible target for fingers */}
               <circle r={0.75} fill="transparent" />
             </g>

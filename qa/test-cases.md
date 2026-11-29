@@ -62,6 +62,7 @@ Phiên bản: **v3.7** (bật/tắt game, người xem; xem `review-log.md`). M�
 | UX-35 | P1      | Thử thách hôm nay                                                                                      | Tìm số: hai máy cùng ngày ra cùng một bàn; chơi xong hiện chuỗi ngày, thẻ báo "Đã chơi hôm nay"; Nối từ: cùng từ mở đầu trên hai máy                                                                                         |
 | UX-36 | P1      | Cờ cá ngựa: chọn xí ngầu rồi chọn ngựa                                                                 | Xí ngầu đi được là nút, xí ngầu đang chọn có viền; chạm ngựa đi đúng số đó; xí ngầu đã dùng mờ đi, xí ngầu còn lại được chọn sẵn; một ngựa đi cả 2 lần hoặc 2 ngựa mỗi con một lần                                           |
 | UX-37 | P1      | Phòng online: nút Sẵn sàng                                                                             | Game 2 người không tự bắt đầu khi bạn vào: mỗi bên bấm Sẵn sàng (có dấu ✅ trên thẻ người chơi, bấm lại để huỷ); bắt đầu ngay khi cả hai sẵn sàng. Cờ cá ngựa: chủ phòng chỉ bấm Bắt đầu được khi mọi người khác đã Sẵn sàng |
+| UX-38 | P2      | Gửi cảm xúc khi chơi online                                                                            | Nút 😊 (chỉ người chơi, không phải người xem) mở 12 cảm xúc; chọn xong bảng đóng; mọi người trong phòng thấy bong bóng dưới thẻ người gửi khoảng 2,6 giây, có tiếng "pop"; nút nghỉ 2 giây sau mỗi lần gửi                   |
 
 ## CR – Chống crash
 
@@ -126,6 +127,7 @@ Phiên bản: **v3.7** (bật/tắt game, người xem; xem `review-log.md`). M�
 | LG-33 | P1      | Thử thách hôm nay                                             | Cùng ngày cùng hạt giống, khác game/khác ngày thì khác; giữ kết quả tốt nhất trong ngày; chuỗi ngày tăng khi chơi ngày kế tiếp, về 1 khi bỏ một ngày                                                                                                                                                                                              |
 | LG-34 | P2      | Đọc cấu hình bật/tắt                                          | on/off/hidden cho game và chế độ; giá trị lạ coi là on; game off thì mọi chế độ off                                                                                                                                                                                                                                                               |
 | LG-35 | P1      | Kiểm tra "mọi người đã sẵn sàng"                              | Cần ít nhất 2 người, mỗi người đều bấm Sẵn sàng; cờ của người đã rời phòng không tính; Cờ cá ngựa: chủ phòng không cần bấm, những người khác phải bấm; chỉ giá trị true mới tính                                                                                                                                                                  |
+| LG-36 | P2      | Danh sách cảm xúc                                             | 12 cảm xúc khác nhau; chỉ hiện cảm xúc mới, gửi trong vài giây gần đây (vào phòng sau không thấy lại cái cũ), bỏ qua mã lạ                                                                                                                                                                                                                        |
 
 ## AU – Âm thanh
 
@@ -162,6 +164,7 @@ Phiên bản: **v3.7** (bật/tắt game, người xem; xem `review-log.md`). M�
 | SEC-12 | P1      | Cấu hình bật/tắt game                                                     | Ai cũng đọc được; không ai ghi/xoá được từ app (chỉ sửa trong Firebase Console)                                                                                               |
 | SEC-13 | P1      | Người xem                                                                 | Chỉ tự thêm/xoá chính mình; không ghi được ván, trạng thái, kết quả, phiếu chơi lại, ghế người chơi; không xoá được phòng; người chơi không đồng thời là người xem            |
 | SEC-14 | P2      | Trang Nhật ký lỗi không hiện cho người chơi                               | Bản phát hành không có nút trong Cài đặt; chạm tiêu đề trang chủ 5 lần mới mở và hiện nút (nhớ trên máy đó); giá trị lưu hỏng thì vẫn ẩn; trang không chứa khoá/email (TC-14) |
+| SEC-15 | P1      | Cảm xúc trong rules                                                       | Chỉ người chơi trong phòng gửi được, chỉ cho chính mình, chỉ 12 mã đã biết, thời điểm do máy chủ ghi, tối đa 1 lần mỗi 1,5 giây                                               |
 
 ## BR – Trình duyệt
 

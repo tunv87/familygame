@@ -176,13 +176,13 @@ export function CaNguaLocal() {
             : t('turnOf', { name: nameOf(state.turn) });
 
   return (
-    <main className="screen game">
+    <main className="screen game cn-screen">
       <TopBar
         title={t('gameCaNgua')}
         onBack={exit}
         right={<HelpButton steps={CN_HELP} story={CN_STORY} />}
       />
-      <div className="players cn-players">
+      <div className={`players cn-players ${colors.length > 2 ? 'many' : ''}`}>
         {colors.map((c) => (
           <div
             key={c}

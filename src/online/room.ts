@@ -5,6 +5,7 @@ import {
   ref,
   remove,
   runTransaction,
+  serverTimestamp,
   set,
   update,
   type Unsubscribe,
@@ -218,6 +219,11 @@ export async function startGame(room: Room) {
   countPlay(room.game); // one play per online round, counted by the host
 }
 
+/** During the game: send one of the reactions (the rules allow one every 1.5 s). */
+export async function sendReaction(code: string, uid: string, e: string) {
+  await set(ref(getDb(), `rooms/${code}/reactions/${uid}`), { e, at: serverTimestamp() });
+}
+
 /** In the waiting room: say (or take back) that we are ready to play. */
 export async function setReady(code: string, uid: string, ready: boolean) {
   await set(ref(getDb(), `rooms/${code}/ready/${uid}`), ready ? true : null);
@@ -253,6 +259,7 @@ export async function leaveRoom(code: string, uid: string) {
       await update(roomRef(code), {
         [`players/${uid}`]: null,
         [`ready/${uid}`]: null,
+        [`reactions/${uid}`]: null,
         ...(room?.guestUid === uid ? { guestUid: null } : {}),
         ...(room?.seat3 === uid ? { seat3: null } : {}),
         ...(room?.seat4 === uid ? { seat4: null } : {}),

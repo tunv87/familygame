@@ -1952,6 +1952,40 @@ input {
   flex: 1 1 40%;
 }
 
+/* Cờ cá ngựa leaves every pixel it can to the board */
+.screen.cn-screen {
+  gap: 8px;
+}
+
+/* 3–4 players: one row of small chips instead of two rows */
+.cn-players.many {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.cn-players.many > .player {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0;
+  padding: 3px 4px;
+  border-radius: 16px;
+  font-size: 0.75em;
+  border-width: 2px;
+}
+
+.cn-players.many .avatar {
+  font-size: 1.5em;
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.cn-players.many .name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .cn-controls {
   display: flex;
   gap: 12px;
@@ -2231,4 +2265,137 @@ button.cn-die-btn {
 
 .cn-die-btn.used {
   opacity: 0.35;
+}
+
+/* ---------- reactions (online) ---------- */
+.rx-wrap {
+  position: relative;
+  flex: none;
+}
+
+.rx-btn:disabled {
+  opacity: 0.5;
+}
+
+.rx-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.rx-tray {
+  position: fixed;
+  z-index: 91;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 76px);
+  transform: translateX(-50%);
+  width: min(340px, calc(100vw - 24px));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px;
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: rx-in 0.15s ease-out;
+}
+
+.rx-tray button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--tap, 48px);
+  padding: 6px 0;
+  border: none;
+  border-radius: 14px;
+  background: var(--avatar-bg);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.rx-tray b {
+  font-size: 1.7em;
+  line-height: 1.1;
+}
+
+.rx-tray span {
+  font-size: 0.7em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.player {
+  position: relative;
+}
+
+.rx-bubble {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  background: var(--surface);
+  border: 3px solid var(--primary);
+  border-radius: 18px;
+  font-size: 1.6em;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  animation: rx-bubble 2.6s ease-out forwards;
+}
+
+.rx-bubble small {
+  font-size: 0.45em;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.rx-bubble::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -19px;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-bottom-color: var(--primary);
+}
+
+@keyframes rx-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.95);
+  }
+}
+
+@keyframes rx-bubble {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-bubble,
+  .rx-tray {
+    animation: none;
+  }
 }

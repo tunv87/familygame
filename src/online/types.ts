@@ -35,6 +35,8 @@ export interface Room {
   players?: Record<string, RoomPlayer>;
   /** people watching: they see the game but take no part (no seat left, or it had started) */
   spectators?: Record<string, RoomPlayer>;
+  /** each player's latest reaction (an emoji they sent during the game) */
+  reactions?: Record<string, { e: string; at: number }>;
   /** players who tapped Ready in the waiting room (the game starts when everyone has) */
   ready?: Record<string, boolean>;
   rematch?: Record<string, boolean>;

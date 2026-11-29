@@ -206,6 +206,14 @@ function lucky() {
   [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.06, 0.18, 'triangle', 0.09));
 }
 
+/** Someone sent a reaction: a soft "pop". */
+function pop() {
+  if (!effects()) return;
+  remember('pop');
+  tone(660, 0, 0.07, 'sine', 0.07);
+  tone(990, 0.05, 0.09, 'sine', 0.06);
+}
+
 /** Vibration has its own switch in Settings. */
 function buzz(kind: keyof typeof haptic) {
   if (getSettings().vibrate) haptic[kind]();
@@ -243,6 +251,7 @@ export const sfx = {
   },
   hooves: (steps: number) => hooves(steps),
   lucky: () => lucky(),
+  pop: () => pop(),
   tick: () => playSound('tick'),
   go: () => playSound('go'),
   /** Call from a user gesture: unlocks audio on iOS and starts loading the sounds. */

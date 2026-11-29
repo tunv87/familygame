@@ -120,7 +120,7 @@ export function CaNguaOnline(props: OnlineGameProps) {
   const winnerPlayer = o.winner ? players[o.winner] : undefined;
   return (
     <>
-      <div className="players cn-players">
+      <div className={`players cn-players ${s.colors.length > 2 ? 'many' : ''}`}>
         {([0, 1, 2, 3] as Color[])
           .filter((c) => seats[c])
           .map((c) => (
