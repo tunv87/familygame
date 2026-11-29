@@ -1,6 +1,7 @@
 import { Avatar } from '../ui/components';
 import { inkOf } from '../games/numbers/NumbersBoard';
 import { useTheme } from '../app/theme';
+import { ReactionBubble } from './Reactions';
 import type { RoomPlayer } from './types';
 
 export function PlayerChip({
@@ -61,6 +62,7 @@ export function PlayerChip({
           {score}
         </span>
       )}
+      <ReactionBubble player={player} />
     </div>
   );
 }

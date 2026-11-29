@@ -7,6 +7,7 @@ import { ExitConfirm, TopBar, useBackHandler } from '../ui/components';
 import { shareInvite } from '../lib/native';
 import { ensureAuth } from './firebase';
 import { PlayerChip } from './PlayerChip';
+import { ReactionButton, ReactionsProvider } from './Reactions';
 import {
   allReady,
   leaveRoom,
@@ -309,54 +310,63 @@ export function RoomScreen() {
     onExit: requestExit,
   };
   return (
-    <main className={`screen game ${room.game === 'numbers' ? 'tight' : ''}`}>
-      {/* Numbers puts its back button in its compact HUD to leave more room for the board. */}
-      {room.game !== 'numbers' && (
-        <TopBar
-          title={title}
-          onBack={requestExit}
-          right={
-            <button className="btn secondary exit-btn" onClick={requestExit} data-testid="exit">
-              🚪 {t('exitGame')}
-            </button>
-          }
-        />
-      )}
-      {watchLine}
-      {connection === 'offline' && (
-        <div className="banner" data-testid="offline">
-          📶 {t('offlineSelf')}
-        </div>
-      )}
-      {!multi && !oppEntry && opp && (
-        <div className="banner">👋 {t('opponentLeft', { name: opp.name })}</div>
-      )}
-      {!multi && oppEntry && !oppEntry[1].online && (
-        <div className="banner">📶 {t('waitingReconnect', { name: oppEntry[1].name })}</div>
-      )}
-      <Suspense fallback={null}>
-        {room.game === 'numbers' ? (
-          <NumbersOnline {...props} />
-        ) : room.game === 'coganh' ? (
-          <CoGanhOnline {...props} />
-        ) : room.game === 'oanquan' ? (
-          <OAQOnline {...props} />
-        ) : room.game === 'noitu' ? (
-          <NoiTuOnline {...props} />
-        ) : room.game === 'cangua' ? (
-          <CaNguaOnline {...props} />
-        ) : (
-          <CaroOnline {...props} />
+    <ReactionsProvider room={room}>
+      <main
+        className={`screen game ${room.game === 'numbers' ? 'tight' : ''} ${
+          room.game === 'cangua' ? 'cn-screen' : ''
+        }`}
+      >
+        {/* Numbers puts its back button in its compact HUD to leave more room for the board. */}
+        {room.game !== 'numbers' && (
+          <TopBar
+            title={title}
+            onBack={requestExit}
+            right={
+              <>
+                {isPlayer && !finished && uid && <ReactionButton code={room.code} uid={uid} />}
+                <button className="btn secondary exit-btn" onClick={requestExit} data-testid="exit">
+                  🚪 {t('exitGame')}
+                </button>
+              </>
+            }
+          />
         )}
-      </Suspense>
-      {confirmExit && (
-        <ExitConfirm
-          hint={t('exitOnlineHint')}
-          onConfirm={leave}
-          onCancel={() => setConfirmExit(false)}
-        />
-      )}
-    </main>
+        {watchLine}
+        {connection === 'offline' && (
+          <div className="banner" data-testid="offline">
+            📶 {t('offlineSelf')}
+          </div>
+        )}
+        {!multi && !oppEntry && opp && (
+          <div className="banner">👋 {t('opponentLeft', { name: opp.name })}</div>
+        )}
+        {!multi && oppEntry && !oppEntry[1].online && (
+          <div className="banner">📶 {t('waitingReconnect', { name: oppEntry[1].name })}</div>
+        )}
+        <Suspense fallback={null}>
+          {room.game === 'numbers' ? (
+            <NumbersOnline {...props} />
+          ) : room.game === 'coganh' ? (
+            <CoGanhOnline {...props} />
+          ) : room.game === 'oanquan' ? (
+            <OAQOnline {...props} />
+          ) : room.game === 'noitu' ? (
+            <NoiTuOnline {...props} />
+          ) : room.game === 'cangua' ? (
+            <CaNguaOnline {...props} />
+          ) : (
+            <CaroOnline {...props} />
+          )}
+        </Suspense>
+        {confirmExit && (
+          <ExitConfirm
+            hint={t('exitOnlineHint')}
+            onConfirm={leave}
+            onCancel={() => setConfirmExit(false)}
+          />
+        )}
+      </main>
+    </ReactionsProvider>
   );
 }
 

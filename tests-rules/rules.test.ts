@@ -210,6 +210,15 @@ describe('[SEC-07] rooms only hold game data (data minimisation)', () => {
       }),
     );
     await ok(set(ref(bob.db, 'rooms/1234/state/moves'), [4]));
+    // [SEC-15] reactions: only your own, only the known ones, at most one every 1.5 s
+    const rx = (db: typeof bob.db, uid: string, e: string) =>
+      set(ref(db, `rooms/1234/reactions/${uid}`), { e, at: serverTimestamp() });
+    await ok(rx(bob.db, bob.uid, 'haha'));
+    await denied(rx(bob.db, alice.uid, 'haha'));
+    await denied(rx(alice.db, alice.uid, 'rude-word'));
+    await denied(set(ref(alice.db, `rooms/1234/reactions/${alice.uid}`), { e: 'like', at: 1 }));
+    await denied(rx(bob.db, bob.uid, 'like')); // too soon after the last one
+    await ok(rx(alice.db, alice.uid, 'angry'));
     await ok(set(ref(bob.db, `rooms/1234/rematch/${bob.uid}`), true));
     await denied(set(ref(bob.db, `rooms/1234/rematch/${alice.uid}`), true));
     await ok(set(ref(alice.db, 'rooms/1234/results/r1'), alice.uid));

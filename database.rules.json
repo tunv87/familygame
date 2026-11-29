@@ -36,6 +36,21 @@
         "results": {
           ".write": "auth != null && root.child('rooms').child($code).child('players').child(auth.uid).exists()"
         },
+        "reactions": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('players').child(auth.uid).exists()",
+            ".validate": "newData.hasChildren(['e', 'at']) && (!data.exists() || now >= data.child('at').val() + 1500)",
+            "e": {
+              ".validate": "newData.isString() && newData.val().matches(/^(like|clap|haha|wow|hmm|oops|cry|sad|angry|cool|thanks|love|sleepy|yay)$/)"
+            },
+            "at": {
+              ".validate": "newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
         "ready": {
           ".write": "auth != null && root.child('rooms').child($code).child('players').child(auth.uid).exists() && !newData.exists()",
           "$uid": {

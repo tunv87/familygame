@@ -8,6 +8,7 @@
 import { createRng } from '../../lib/rng';
 import {
   COLORS,
+  HOME,
   applyMove,
   applyRoll,
   initialState,
@@ -87,7 +88,7 @@ export function toLocal(o: CaNguaOnlineState): CaNguaState {
   const horses = String(o.horses ?? '')
     .split(',')
     .map(Number);
-  if (horses.length !== 16 || horses.some((x) => !Number.isInteger(x) || x < -1 || x > 57))
+  if (horses.length !== 16 || horses.some((x) => !Number.isInteger(x) || x < -1 || x > HOME + 5))
     throw new Error('bad horses');
   const colors = COLORS.filter((c) => String(o.colors ?? '').includes(String(c)));
   if (colors.length < 1 || !colors.includes(o.turn)) throw new Error('bad colours');

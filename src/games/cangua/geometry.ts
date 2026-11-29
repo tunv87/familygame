@@ -6,22 +6,25 @@ import { ARM, GATE, HOME, STABLE, colorOf, type Color } from './logic';
 
 export type RC = [number, number];
 
-/** The 52 track cells, clockwise from red's start cell (the first cell next to its stable). */
+/**
+ * The 56 track cells, clockwise from red's start cell (the first cell next to its stable). At
+ * each inner corner the track turns through the corner cell of the centre square.
+ */
 export const TRACK_CELLS: RC[] = (() => {
   const out: RC[] = [[6, 0]];
   const run = (r0: number, c0: number, dr: number, dc: number, n: number) => {
     for (let i = 0; i < n; i++) out.push([r0 + dr * i, c0 + dc * i]);
   };
-  run(6, 1, 0, 1, 5); // → along row 6
+  run(6, 1, 0, 1, 6); // → along row 6, into the corner (6, 6)
   run(5, 6, -1, 0, 6); // ↑ col 6
   run(0, 7, 0, 1, 1);
-  run(0, 8, 1, 0, 6); // ↓ col 8
+  run(0, 8, 1, 0, 7); // ↓ col 8, into the corner (6, 8)
   run(6, 9, 0, 1, 6); // → row 6
   run(7, 14, 1, 0, 1);
-  run(8, 14, 0, -1, 6); // ← row 8
+  run(8, 14, 0, -1, 7); // ← row 8, into the corner (8, 8)
   run(9, 8, 1, 0, 6); // ↓ col 8
   run(14, 7, 0, -1, 1);
-  run(14, 6, -1, 0, 6); // ↑ col 6
+  run(14, 6, -1, 0, 7); // ↑ col 6, into the corner (8, 6)
   run(8, 5, 0, -1, 6); // ← row 8
   run(7, 0, -1, 0, 1);
   return out;
@@ -46,6 +49,7 @@ export function horseAt(horse: number, pos: number): RC {
     const i = horse % 4;
     return [r + 1.75 + Math.floor(i / 2) * 2.5, col + 1.75 + (i % 2) * 2.5];
   }
-  const [r, col] = pos > GATE ? HOME_CELLS[c][pos - HOME] : TRACK_CELLS[(c * ARM + pos) % 52];
+  const [r, col] =
+    pos > GATE ? HOME_CELLS[c][pos - HOME] : TRACK_CELLS[(c * ARM + pos) % TRACK_CELLS.length];
   return [r + 0.5, col + 0.5];
 }

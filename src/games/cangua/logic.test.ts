@@ -73,12 +73,12 @@ describe('[LG-28] Cờ cá ngựa rules (two dice, each die a move of its own)',
 
   it('a die that cannot move is skipped; the same number on both dice is used twice', () => {
     // 6 brings a horse out; the 2 then moves it (or the other horse)
-    let s = applyMove(applyRoll(at({ 0: 48 }), [6, 2])!, 1, 0)!;
+    let s = applyMove(applyRoll(at({ 0: GATE - 3 }), [6, 2])!, 1, 0)!;
     expect(s.horses[1]).toBe(0);
     expect(byDie(s, [6, 2], s.used)).toEqual([[], [0, 1]]);
-    // only the 2 can move horse 0 (48 + 6 would pass the gate), nothing else is out
-    s = applyMove(applyRoll(at({ 0: 48 }), [6, 2])!, 0, 1)!;
-    expect(s.horses[0]).toBe(50);
+    // only the 2 can move horse 0 (6 would pass the gate), nothing else is out
+    s = applyMove(applyRoll(at({ 0: GATE - 3 }), [6, 2])!, 0, 1)!;
+    expect(s.horses[0]).toBe(GATE - 1);
     expect(s.turn).toBe(0); // the 6 can still bring a horse out
     // 4 and 4: listed once, used twice
     s = applyRoll(at({ 0: 10 }), [4, 4])!;
@@ -87,9 +87,9 @@ describe('[LG-28] Cờ cá ngựa rules (two dice, each die a move of its own)',
     s = applyMove(s, 0)!;
     expect(s.horses[0]).toBe(18);
     expect(s.turn).toBe(2);
-    // after the 4 the 5 has no move (43 + 4 + 5 is past the gate): the turn ends
-    s = applyMove(applyRoll(at({ 0: 43 }), [4, 5])!, 0, 0)!;
-    expect(s.horses[0]).toBe(47);
+    // after the 4 the 5 has no move (4 + 5 more would pass the gate): the turn ends
+    s = applyMove(applyRoll(at({ 0: GATE - 8 }), [4, 5])!, 0, 0)!;
+    expect(s.horses[0]).toBe(GATE - 4);
     expect(s.turn).toBe(2);
   });
 
@@ -119,7 +119,7 @@ describe('[LG-28] Cờ cá ngựa rules (two dice, each die a move of its own)',
 
   it('on the track a horse moves one die and cannot jump or land on its own colour', () => {
     // red horse 0 on cell 2, red horse 1 on cell 5, green horse 8 on red's cell 8
-    const s = at({ 0: 2, 1: 5, 8: 8 - 26 + 52 });
+    const s = at({ 0: 2, 1: 5, 8: 8 - 28 + 56 });
     expect(cellOf(8, s.horses[8])).toBe(8);
     // 4: 2→6 jumps 5, 5→9 jumps 8; 3: 2→5 is red, 5→8 kicks
     expect(byDie(s, [4, 3])).toEqual([[], [1]]);
@@ -132,7 +132,7 @@ describe('[LG-28] Cờ cá ngựa rules (two dice, each die a move of its own)',
   });
 
   it('landing on another colour kicks it back to its stable', () => {
-    const s: CaNguaState = { ...at({ 1: 5, 8: 34 }), roll: [3, 2], used: 0 };
+    const s: CaNguaState = { ...at({ 1: 5, 8: 36 }), roll: [3, 2], used: 0 };
     const r = applyMove(s, 1, 0)!;
     expect(r.horses[1]).toBe(8);
     expect(r.horses[8]).toBe(STABLE);
@@ -140,15 +140,15 @@ describe('[LG-28] Cờ cá ngựa rules (two dice, each die a move of its own)',
   });
 
   it('coming out onto a start cell kicks a horse waiting there, but not your own', () => {
-    expect(legalMoves(at({ 8: 26 }), [6, 4])).toEqual([{ horse: 0, die: 0, to: 0, kick: 8 }]);
+    expect(legalMoves(at({ 8: 28 }), [6, 4])).toEqual([{ horse: 0, die: 0, to: 0, kick: 8 }]);
     expect(byDie(at({ 1: 0 }), [6, 4])).toEqual([[1], [1]]); // only move it on
   });
 
   it('no going past the gate; home steps', () => {
     const h0 = (s: CaNguaState, d: [number, number]) =>
       legalMoves(s, d).filter((m) => m.horse === 0);
-    expect(h0(at({ 0: 46 }), [6, 6])).toEqual([]); // 46 + 6 > gate
-    expect(h0(at({ 0: 46 }), [5, 6])).toEqual([{ horse: 0, die: 0, to: GATE }]);
+    expect(h0(at({ 0: GATE - 5 }), [6, 6])).toEqual([]); // past the gate
+    expect(h0(at({ 0: GATE - 5 }), [5, 6])).toEqual([{ horse: 0, die: 0, to: GATE }]);
     // from the gate a die showing n climbs to step n
     expect(legalMoves(at({ 0: GATE }), [4, 2])).toEqual([
       { horse: 0, die: 0, to: HOME + 3 },
@@ -195,20 +195,20 @@ describe('[LG-28] Cờ cá ngựa rules (two dice, each die a move of its own)',
 
 describe('[LG-30] Cờ cá ngựa board', async () => {
   const { TRACK_CELLS, HOME_CELLS } = await import('./geometry');
-  it('the track is one closed loop of 52 different cells, outside the home columns', () => {
-    expect(TRACK_CELLS).toHaveLength(52);
-    expect(new Set(TRACK_CELLS.map(String)).size).toBe(52);
-    for (let i = 0; i < 52; i++) {
-      const [a, b] = [TRACK_CELLS[i], TRACK_CELLS[(i + 1) % 52]];
-      // neighbours, or diagonal at the inner corners of the cross
-      expect(Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])), `step ${i}`).toBe(1);
+  it('the track is one closed loop of 56 different cells, outside the home columns', () => {
+    expect(TRACK_CELLS).toHaveLength(56);
+    expect(new Set(TRACK_CELLS.map(String)).size).toBe(56);
+    for (let i = 0; i < 56; i++) {
+      const [a, b] = [TRACK_CELLS[i], TRACK_CELLS[(i + 1) % 56]];
+      // always a side neighbour: no diagonal step, the corners of the centre are on the track
+      expect(Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]), `step ${i}`).toBe(1);
     }
     const home = new Set(Object.values(HOME_CELLS).flat().map(String));
     expect(TRACK_CELLS.some((c) => home.has(String(c)))).toBe(false);
   });
   it("each colour's gate is the track cell right in front of its home column", () => {
     for (const c of [0, 1, 2, 3] as const) {
-      const gate = TRACK_CELLS[(c * 13 + 51) % 52];
+      const gate = TRACK_CELLS[(c * 14 + 55) % 56];
       const step1 = HOME_CELLS[c][0];
       expect(Math.abs(gate[0] - step1[0]) + Math.abs(gate[1] - step1[1])).toBe(1);
     }

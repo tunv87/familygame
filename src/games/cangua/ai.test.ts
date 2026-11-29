@@ -51,7 +51,7 @@ describe('[LG-31] Cờ cá ngựa computer player', () => {
     const s = initialState([0, 2]);
     s.horses[0] = 10; // red on track cell 10
     s.horses[1] = 20; // another red horse that could move instead
-    s.horses[8] = 39; // green (starts at cell 26) on track cell 13, three cells ahead of red
+    s.horses[8] = 41; // green (starts at cell 28) on track cell 13, three cells ahead of red
     expect(legalMoves(s, [3, 2]).some((m) => m.kick === 8)).toBe(true);
     expect(chooseMove(s, [3, 2], () => 0)).toMatchObject({ horse: 0, die: 0, kick: 8 });
   });

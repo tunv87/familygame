@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useT } from '../../i18n';
 import { HOME_CELLS, STABLE_AT, TRACK_CELLS, horseAt } from './geometry';
-import { ARM, COLORS, colorOf, movesNow, type CaNguaState, type Color } from './logic';
+import { ARM, COLORS, STABLE, colorOf, movesNow, type CaNguaState, type Color } from './logic';
 
 export const HORSE_COLORS: Record<Color, string> = {
   0: '#e63946',
@@ -72,13 +72,13 @@ export function CaNguaBoard({
             />
           );
         })}
-        {/* the centre */}
+        {/* the centre cell: where the four home columns meet */}
         {COLORS.map((c) => {
           const pts = {
-            0: '6,6 7.5,7.5 6,9',
-            1: '6,6 7.5,7.5 9,6',
-            2: '9,6 7.5,7.5 9,9',
-            3: '6,9 7.5,7.5 9,9',
+            0: '7,7 7.5,7.5 7,8',
+            1: '7,7 7.5,7.5 8,7',
+            2: '8,7 7.5,7.5 8,8',
+            3: '7,8 7.5,7.5 8,8',
           }[c];
           return <polygon key={`c-${c}`} points={pts} fill={HORSE_COLORS[c]} opacity={0.85} />;
         })}
@@ -121,12 +121,17 @@ export function CaNguaBoard({
                 onHorse(h);
               }}
             >
-              {can && <circle r={0.75} className="cn-glow" />}
-              <circle r={0.42} fill={HORSE_COLORS[c]} stroke="#fff" strokeWidth={0.09} />
-              {/* drawn horse head (the ♞ character is missing from many fonts) */}
-              <path className="cn-horse-face" d={HORSE_PATH} />
-              {/* a bigger invisible target for fingers */}
-              <circle r={0.75} fill="transparent" />
+              {can && <circle r={0.8} className="cn-glow" />}
+              {/* a little bigger than a track cell (easy to see on a phone); bigger still in the
+                  roomy stable. A soft shadow keeps it visible on a cell of its own colour. */}
+              <g transform={pos === STABLE ? 'scale(1.5)' : 'scale(1.22)'}>
+                <circle r={0.44} cy={0.06} fill="rgba(0, 0, 0, 0.28)" />
+                <circle r={0.42} fill={HORSE_COLORS[c]} stroke="#fff" strokeWidth={0.1} />
+                {/* drawn horse head (the ♞ character is missing from many fonts) */}
+                <path className="cn-horse-face" d={HORSE_PATH} />
+              </g>
+              {/* fingers: a 2-cell target (≥ 40 px on a 360 px phone), only on horses that can move */}
+              {can && <circle r={1} fill="transparent" />}
             </g>
           );
         })}

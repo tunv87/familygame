@@ -176,13 +176,13 @@ export function CaNguaLocal() {
             : t('turnOf', { name: nameOf(state.turn) });
 
   return (
-    <main className="screen game">
+    <main className="screen game cn-screen">
       <TopBar
         title={t('gameCaNgua')}
         onBack={exit}
         right={<HelpButton steps={CN_HELP} story={CN_STORY} />}
       />
-      <div className="players cn-players">
+      <div className={`players cn-players ${colors.length > 2 ? 'many' : ''}`}>
         {colors.map((c) => (
           <div
             key={c}
@@ -198,8 +198,9 @@ export function CaNguaLocal() {
       <div className="status-line" data-testid="status">
         {status}
       </div>
+      {/* the last thing that happened, or else which colour you play (one line, saves room) */}
       <div className="numbers-toast" data-testid="cn-message">
-        {message}
+        {message || (!local ? t('cnYouAre', { color: t(`cnColor${ME}` as MessageKey) }) : '')}
       </div>
       <CaNguaBoard
         state={state}
@@ -231,11 +232,6 @@ export function CaNguaLocal() {
           🎲 {t('cnRoll')}
         </button>
       </div>
-      {!local && (
-        <div className="muted center" style={{ fontSize: 14 }}>
-          {t('cnYouAre', { color: t(`cnColor${ME}` as MessageKey) })}
-        </div>
-      )}
       {confirmExit && (
         <ExitConfirm onConfirm={() => navigate('/cangua')} onCancel={() => setConfirmExit(false)} />
       )}
