@@ -43,3 +43,27 @@ test('[UX-38] a player sends a reaction: everyone sees it under that player, bri
   expect([...a.errors, ...b.errors, ...c.errors], '[UX-38] errors').toEqual([]);
   for (const p of [a, b, c]) await p.ctx.close();
 });
+
+test('[UX-38] Tìm số online: the 😊 button sits in the score bar and works the same way', async ({
+  browser,
+}) => {
+  const a = await openApp(browser, { name: 'Mẹ' });
+  const b = await openApp(browser, { name: 'Con' });
+  await a.page.goto('/#/numbers');
+  await a.page.getByTestId('mode-online').click();
+  await a.page.getByTestId('level-easy').click();
+  const code = await createRoomAs(a.page, 'Mẹ');
+  await joinAs(b.page, code, 'Con');
+  await readyUp(a.page, b.page);
+  await a.page.getByTestId('numbers-board').waitFor({ timeout: 15_000 });
+  await a.page.getByTestId('rx-open').click();
+  await a.page.getByTestId('rx-clap').click();
+  await expect(
+    b.page.locator('.mini-player', { hasText: 'Mẹ' }).getByTestId('rx-bubble'),
+    '[UX-38] Tìm số reaction not seen',
+  ).toHaveAttribute('data-rx', 'clap', { timeout: 10_000 });
+  await b.page.waitForTimeout(700);
+  await evidence(b.page, 'online', 'D2', 'UX-38-numbers');
+  expect([...a.errors, ...b.errors], '[UX-38] errors').toEqual([]);
+  for (const p of [a, b]) await p.ctx.close();
+});

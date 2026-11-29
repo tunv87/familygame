@@ -4,6 +4,7 @@ import { createLogger } from '../../lib/logger';
 import { sfx } from '../../lib/sound';
 import { OnlineResult } from '../../online/OnlineResult';
 import { PlayerChip } from '../../online/PlayerChip';
+import { ReactionBubble, ReactionButton } from '../../online/Reactions';
 import { transactState } from '../../online/room';
 import type { OnlineGameProps } from '../../online/RoomScreen';
 import { Countdown, MiniPlayer, NumbersBoard, useCountdown } from './NumbersBoard';
@@ -61,7 +62,9 @@ export function NumbersOnline(props: OnlineGameProps) {
           score={s.scores?.[uid] ?? 0}
           color="var(--p1)"
           testId="me"
-        />
+        >
+          <ReactionBubble player={me} />
+        </MiniPlayer>
         <div className="target" data-testid="target">
           {s.done ? '🏁' : <span className="big">{s.next}</span>}
         </div>
@@ -72,9 +75,15 @@ export function NumbersOnline(props: OnlineGameProps) {
           score={s.scores?.[oppUid] ?? 0}
           color="var(--p2)"
           testId="opp"
-        />
+        >
+          <ReactionBubble player={opp} />
+        </MiniPlayer>
       </div>
-      <div className="numbers-toast">{toast}</div>
+      {/* the 😊 button sits in the message line, so the score bar keeps room for names */}
+      <div className="numbers-toast-row">
+        <div className="numbers-toast">{toast}</div>
+        {!props.spectate && !s.done && <ReactionButton code={room.code} uid={uid} />}
+      </div>
       <NumbersBoard
         layout={layout}
         owner={owner}

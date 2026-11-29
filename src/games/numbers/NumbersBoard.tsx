@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { sfx } from '../../lib/sound';
 import { JITTER, type Layout } from './logic';
 
@@ -46,6 +46,7 @@ export function MiniPlayer({
   color,
   testId,
   offline,
+  children,
 }: {
   avatar?: string;
   name?: string;
@@ -53,6 +54,8 @@ export function MiniPlayer({
   color: string;
   testId: string;
   offline?: boolean;
+  /** extra content, e.g. a reaction bubble in online games */
+  children?: ReactNode;
 }) {
   return (
     <div className={`mini-player ${offline ? 'offline' : ''}`} style={{ borderColor: color }}>
@@ -61,6 +64,7 @@ export function MiniPlayer({
       <span className="mini-score" style={{ color: inkOf(color) }} data-testid={`${testId}-score`}>
         {score}
       </span>
+      {children}
     </div>
   );
 }

@@ -4,7 +4,7 @@
  * assertion messages start with the ID they check, so scripts/qa-report.mjs can map
  * every failure back to a test case.
  */
-import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -110,6 +110,21 @@ export async function openApp(browser: Browser, o: AppOptions = {}): Promise<App
   if (o.initScript) await ctx.addInitScript(o.initScript);
   const page = await ctx.newPage();
   const errors: string[] = [];
+  // what happened on this page, printed if the test fails (see reportOnFailure)
+  const events: string[] = [];
+  const note = (e: string) => {
+    events.push(`${new Date().toISOString().slice(11, 23)} ${e}`.slice(0, 300));
+    if (events.length > 60) events.shift();
+  };
+  live.push({ name: o.name ?? '?', page, events });
+  page.on('framenavigated', (f) => {
+    if (f === page.mainFrame()) note(`navigated ${f.url()}`);
+  });
+  page.on('console', (m) => note(`console.${m.type()} ${m.text()}`));
+  page.on('pageerror', (e) => note(`pageerror ${e.message}`));
+  page.on('requestfailed', (r) =>
+    note(`requestfailed ${r.url().slice(0, 120)} ${r.failure()?.errorText ?? ''}`),
+  );
   // Safari reports a download cut off by a page change (reload, new link) as "Importing a module
   // script failed" (B18): not an app error when it happens right around a navigation. A game
   // that really cannot be downloaded is checked by CR-17 (on-screen message).
@@ -140,6 +155,42 @@ export async function openApp(browser: Browser, o: AppOptions = {}): Promise<App
     else if (/permission_denied/i.test(m.text())) errors.push(`denied: ${m.text()}`);
   });
   return { ctx, page, errors };
+}
+
+/** Pages opened by openApp in this test (cleared before each test). */
+const live: { name: string; page: Page; events: string[] }[] = [];
+
+/**
+ * Call once at the top of a spec file: when a test fails, every page it opened prints its
+ * address, what is on screen and its last events (navigations, console, errors) to the test
+ * output, so a failure that only happens on CI can be understood from the job log.
+ */
+export function reportOnFailure() {
+  test.beforeEach(() => {
+    live.length = 0;
+  });
+  // eslint-disable-next-line no-empty-pattern -- Playwright needs the fixtures argument
+  test.afterEach(async ({}, info) => {
+    if (info.status === info.expectedStatus) return;
+    for (const { name, page, events } of live) {
+      let screen = '(page closed)';
+      if (!page.isClosed())
+        screen = await page
+          .evaluate(() => {
+            const ids = [...document.querySelectorAll('[data-testid]')]
+              .filter((e) => (e as HTMLElement).offsetParent !== null)
+              .map((e) => e.getAttribute('data-testid'))
+              .slice(0, 40)
+              .join(' ');
+            const text = document.body.innerText.replace(/\s+/g, ' ').slice(0, 400);
+            return `${location.href}\n  modal: ${!!document.querySelector('.modal')}\n  ids: ${ids}\n  text: ${text}`;
+          })
+          .catch((e) => `(could not read the page: ${String(e).slice(0, 100)})`);
+      console.log(
+        `\n--- [${info.title}] page of ${name} ---\n  ${screen}\n  last events:\n    ${events.join('\n    ')}`,
+      );
+    }
+  });
 }
 
 /** Saves a compressed screenshot as evidence: qa/evidence/screens/<theme>/<device>/<name>.jpg */

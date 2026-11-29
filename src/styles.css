@@ -768,6 +768,7 @@ input {
 }
 
 .mini-player {
+  position: relative;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -2472,4 +2473,22 @@ button.cn-die-btn {
   .rx-tray {
     animation: none;
   }
+}
+
+/* Tìm số online: the message line with a small 😊 button at its right end */
+.numbers-toast-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.numbers-toast-row .numbers-toast {
+  flex: 1;
+}
+
+.numbers-toast-row .rx-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 1em;
+  box-shadow: none;
 }
