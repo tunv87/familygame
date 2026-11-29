@@ -256,7 +256,9 @@ test('[UI-13] Cờ cá ngựa is easy to see on every screen: big board, big hor
 }) => {
   test.setTimeout(120_000);
   const screens = [
+    ['phone 320×640', 320, 640, true],
     ['phone 360×640', 360, 640, true],
+    ['phone 360×800', 360, 800, true],
     ['iPhone SE', 375, 667, true],
     ['iPhone 14 in Safari', 390, 664, true],
     ['Pro Max', 430, 932, true],
@@ -264,7 +266,7 @@ test('[UI-13] Cờ cá ngựa is easy to see on every screen: big board, big hor
     ['iPad mini', 768, 1024, true],
     ['laptop', 1366, 768, false],
   ] as const;
-  for (const mode of ['solo&bots=1', 'local&players=4']) {
+  for (const mode of ['solo&bots=1', 'solo&bots=3', 'local&players=4']) {
     for (const [name, width, height, mobile] of screens) {
       const { page, ctx } = await openApp(browser, {
         device: { id: 'X', name, width, height, mobile },
@@ -281,17 +283,20 @@ test('[UI-13] Cờ cá ngựa is easy to see on every screen: big board, big hor
           horse: horse.width,
           rollVisible: roll.bottom <= innerHeight && roll.top >= 0,
           scrolls: document.documentElement.scrollHeight > innerHeight + 1,
+          sideways: document.documentElement.scrollWidth > innerWidth,
           short: Math.min(innerWidth, innerHeight),
         };
       });
       const where = `[UI-13] ${name} ${mode}`;
       expect(m.scrolls, `${where}: page scrolls`).toBe(false);
+      expect(m.sideways, `${where}: wider than the screen`).toBe(false);
       expect(m.rollVisible, `${where}: Roll button off screen`).toBe(true);
       // the board takes most of the room it has (the short side on phones)
       if (width <= 900)
         expect(m.board, `${where}: board ${m.board}px`).toBeGreaterThan(m.short * 0.8 - 80);
-      // a horse is at least 26 px across (a fingertip is ~40 px; the tap target is 2 cells)
-      expect(m.horse, `${where}: horse ${m.horse}px`).toBeGreaterThanOrEqual(26);
+      // a horse is at least 26 px across (24 on the rare 320 px phones, where the board
+      // cannot be wider); a fingertip is ~40 px and the tap target is 2 cells
+      expect(m.horse, `${where}: horse ${m.horse}px`).toBeGreaterThanOrEqual(width < 360 ? 24 : 26);
       await ctx.close();
     }
   }
