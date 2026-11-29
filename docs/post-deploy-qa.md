@@ -3,7 +3,7 @@
 Mỗi lần **Deploy to GitHub Pages** chạy xong và thành công, workflow **Post-deploy QA**
 (`.github/workflows/post-deploy-qa.yml`) tự:
 
-1. Mở trang thật https://trochoigiadinh.com/ bằng Chromium, trên máy tính (1280×800)
+1. Mở trang thật https://tunv87.github.io/familygame/ bằng Chromium, trên máy tính (1280×800)
    và điện thoại (360×800), kiểm TC-01 … TC-15 (`qa/post-deploy.mjs`), ghi `qa/latest-results.json`.
 2. Ghi kết quả vào Google Sheet "Familygame – Tiến độ dự án" (`qa/update-sheet.mjs`), kể cả khi
    có case FAIL:
@@ -28,7 +28,7 @@ Chạy tay: GitHub → Actions → Post-deploy QA → Run workflow.
 
 ```bash
 npx playwright install chromium
-QA_URL=https://trochoigiadinh.com/ node qa/post-deploy.mjs
+QA_URL=https://tunv87.github.io/familygame/ node qa/post-deploy.mjs
 SPREADSHEET_ID=... GOOGLE_SERVICE_ACCOUNT_JSON="$(cat key.json)" node qa/update-sheet.mjs
 ```
 
