@@ -7,14 +7,7 @@ import { ReactionBubble } from '../../online/Reactions';
 import { transactState, winsOf } from '../../online/room';
 import type { OnlineGameProps } from '../../online/RoomScreen';
 import { CaNguaBoard, Dice2, useDieChoice } from './CaNguaBoard';
-import {
-  CnLog,
-  CnPlayerCard,
-  CnTurnPanel,
-  homeCount,
-  pushEvent,
-  type CnEvent,
-} from './CaNguaPanel';
+import { CnLog, CnPlayerCard, CnTurnPanel, pushEvent, type CnEvent } from './CaNguaPanel';
 import { colorOf, rollsAgain, type Color } from './logic';
 import {
   applyCaNguaOnline,
@@ -147,7 +140,6 @@ export function CaNguaOnline(props: OnlineGameProps) {
                 avatar={p?.avatar ?? '❔'}
                 me={seats[c] === uid && !watching}
                 active={!o.winner && s.turn === c && s.colors.includes(c)}
-                home={homeCount(s, c)}
                 wins={winsOf(room, seats[c])}
                 offline={!!p && !p.online}
                 testId={seats[c] === uid ? 'me' : `p-${c}`}

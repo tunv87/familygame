@@ -2562,32 +2562,6 @@ button.cn-die-btn {
   color: var(--text);
 }
 
-.cn-home {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.65em;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.cn-home-dots {
-  display: flex;
-  gap: 3px;
-}
-
-.cn-home-dots > span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 2px solid var(--cn-ink);
-  background: var(--surface);
-}
-
-.cn-home-dots > span.on {
-  background: var(--cn-ink);
-}
-
 .cn-player-side {
   display: flex;
   flex-direction: column;
@@ -2611,8 +2585,7 @@ button.cn-die-btn {
   white-space: nowrap;
 }
 
-/* phones: the chips stay one line high */
-.cn-home-text,
+/* phones: the chips stay small */
 .cn-player .cn-turn-pill {
   display: none;
 }

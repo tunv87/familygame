@@ -285,8 +285,6 @@ export const en: Record<MessageKey, string> = {
   cnRolled: '{name} rolled {a} and {b}',
   cnNoMove: '{name} rolled {a} and {b}, no move',
   cnAgain: '{name} rolled {a}-{b}: roll again!',
-  cnHomeShort: 'Home {n}/4',
-  cnHomeCount: '{n} of 4 horses home',
   cnPlaying: 'Playing',
   cnMoved: '{name} moved {n} steps',
   cnOut: '{name} brought out a new horse',

@@ -570,12 +570,14 @@
     font-size: 1.05em;
   }
 
-  .screen.game:not(.tight) .cn-home-text,
   .screen.game:not(.tight) .cn-player .cn-turn-pill {
     display: inline;
   }
 
-  .screen.game:not(.tight) .cn-players.many .cn-player-side,
+  .screen.game:not(.tight) .cn-players.many .cn-player-side {
+    display: flex;
+  }
+
   .screen.game:not(.tight) .cn-players.many .cn-me {
     display: inline;
   }
@@ -593,7 +595,6 @@
     padding: 6px 10px 6px 6px;
   }
 
-  .screen.game:not(.tight) .cn-players.many .cn-home-text,
   .screen.game:not(.tight) .cn-players.many .cn-turn-pill {
     display: none;
   }

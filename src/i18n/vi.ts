@@ -287,8 +287,6 @@ export const vi = {
   cnRolled: '{name} đổ được {a} và {b}',
   cnNoMove: '{name} đổ được {a} và {b}, không đi được',
   cnAgain: '{name} đổ được {a}-{b}, được đổ thêm lượt!',
-  cnHomeShort: 'Về đích {n}/4',
-  cnHomeCount: '{n} trên 4 ngựa đã về đích',
   cnPlaying: 'Đang đi',
   cnMoved: '{name} đi {n} bước',
   cnOut: '{name} ra một ngựa mới',

@@ -7,14 +7,7 @@ import { useCountPlay } from '../../online/plays';
 import { ExitConfirm, HelpButton, ResultModal, TopBar, useBackHandler } from '../../ui/components';
 import { chooseMove } from './ai';
 import { CaNguaBoard, Dice2, useDieChoice } from './CaNguaBoard';
-import {
-  CnLog,
-  CnPlayerCard,
-  CnTurnPanel,
-  homeCount,
-  pushEvent,
-  type CnEvent,
-} from './CaNguaPanel';
+import { CnLog, CnPlayerCard, CnTurnPanel, pushEvent, type CnEvent } from './CaNguaPanel';
 import { CN_HELP, CN_STORY } from './help';
 import {
   applyMove,
@@ -198,7 +191,6 @@ export function CaNguaLocal() {
             avatar={avatarOf(c)}
             me={!local && c === ME && !!profile.name}
             active={state.winner === null && state.turn === c}
-            home={homeCount(state, c)}
             testId={c === ME ? 'me' : `p-${c}`}
           />
         ))}

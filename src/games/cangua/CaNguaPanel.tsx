@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useT } from '../../i18n';
 import { Avatar } from '../../ui/components';
 import { HORSE_COLORS } from './CaNguaBoard';
-import { HOME, horsesOf, type CaNguaState, type Color } from './logic';
+import type { Color } from './logic';
 
 /** One thing that happened, shown in the "just now" list (newest first). */
 export interface CnEvent {
@@ -16,10 +16,6 @@ export const pushEvent = (list: CnEvent[], color: Color, text: string, max = 3):
   { id: (list[0]?.id ?? 0) + 1, color, text },
   ...list.slice(0, max - 1),
 ];
-
-/** How many of a colour's horses are in its home column. */
-export const homeCount = (s: CaNguaState, c: Color) =>
-  horsesOf(c).filter((h) => s.horses[h] >= HOME).length;
 
 /** A small round horse token of one colour (the same horse as on the board). */
 export function HorseToken({ color, size = 28 }: { color: Color; size?: number }) {
@@ -43,8 +39,8 @@ export function HorseToken({ color, size = 28 }: { color: Color; size?: number }
 }
 
 /**
- * A player: avatar with their horse colour, name, "you" tag, how many horses are home (dots),
- * the games won in this room (online) and, on their turn, a "playing" pill.
+ * A player: avatar with their horse colour, name, "you" tag, the games won in this room
+ * (online) and, on their turn, a "playing" pill.
  */
 export function CnPlayerCard({
   color,
@@ -52,7 +48,6 @@ export function CnPlayerCard({
   avatar,
   me,
   active,
-  home,
   wins,
   offline,
   testId,
@@ -63,7 +58,6 @@ export function CnPlayerCard({
   avatar: string;
   me?: boolean;
   active?: boolean;
-  home: number;
   wins?: number;
   offline?: boolean;
   testId?: string;
@@ -85,14 +79,6 @@ export function CnPlayerCard({
           <HorseToken color={color} size={20} />
           <span className="name">{name}</span>
           {me && <span className="cn-me">{t('you')}</span>}
-        </span>
-        <span className="cn-home" aria-label={t('cnHomeCount', { n: home })}>
-          <span className="cn-home-dots" aria-hidden="true">
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} className={i < home ? 'on' : ''} />
-            ))}
-          </span>
-          <span className="cn-home-text">{t('cnHomeShort', { n: home })}</span>
         </span>
       </span>
       <span className="cn-player-side">
