@@ -4,16 +4,17 @@ import { useProfile } from '../../app/settings';
 import { useT, type MessageKey } from '../../i18n';
 import { sfx } from '../../lib/sound';
 import { useCountPlay } from '../../online/plays';
-import {
-  Avatar,
-  ExitConfirm,
-  HelpButton,
-  ResultModal,
-  TopBar,
-  useBackHandler,
-} from '../../ui/components';
+import { ExitConfirm, HelpButton, ResultModal, TopBar, useBackHandler } from '../../ui/components';
 import { chooseMove } from './ai';
-import { CaNguaBoard, Dice2, HORSE_COLORS, useDieChoice } from './CaNguaBoard';
+import { CaNguaBoard, Dice2, useDieChoice } from './CaNguaBoard';
+import {
+  CnLog,
+  CnPlayerCard,
+  CnTurnPanel,
+  homeCount,
+  pushEvent,
+  type CnEvent,
+} from './CaNguaPanel';
 import { CN_HELP, CN_STORY } from './help';
 import {
   applyMove,
@@ -53,7 +54,8 @@ export function CaNguaLocal() {
   useCountPlay('cangua', round);
   const [state, setState] = useState<CaNguaState>(() => initialState(colors));
   const [rolling, setRolling] = useState(false);
-  const [message, setMessage] = useState('');
+  const [events, setEvents] = useState<CnEvent[]>([]);
+  const addEvent = (c: Color, text: string) => setEvents((list) => pushEvent(list, c, text));
   const [confirmExit, setConfirmExit] = useState(false);
   const busy = useRef(false);
 
@@ -95,7 +97,7 @@ export function CaNguaLocal() {
       busy.current = false;
       if (!next) return;
       const vars = { name: nameOf(s.turn), a: dice[0], b: dice[1] };
-      setMessage(next.lastRoll?.passed ? t('cnNoMove', vars) : t('cnRolled', vars));
+      addEvent(s.turn, next.lastRoll?.passed ? t('cnNoMove', vars) : t('cnRolled', vars));
       if (rollsAgain(dice)) sfx.lucky();
       setState(next);
     }, ROLL_MS);
@@ -106,14 +108,19 @@ export function CaNguaLocal() {
     const next = applyMove(s, horse, die);
     if (!next) return;
     sfx.hooves(next.last ? Math.max(1, next.last.to - Math.max(0, next.last.from)) : 1);
+    const who = colorOf(horse);
     if (next.last?.kick !== undefined) {
       sfx.ganh(true);
-      setMessage(
-        t('cnKick', { name: nameOf(colorOf(horse)), other: nameOf(colorOf(next.last.kick)) }),
-      );
+      addEvent(who, t('cnKick', { name: nameOf(who), other: nameOf(colorOf(next.last.kick)) }));
     } else if (s.roll && rollsAgain(s.roll) && next.roll === null && next.winner === null)
-      setMessage(t('cnAgain', { a: s.roll[0], b: s.roll[1] }));
-    else setMessage('');
+      addEvent(who, t('cnAgain', { name: nameOf(who), a: s.roll[0], b: s.roll[1] }));
+    else if (next.last)
+      addEvent(
+        who,
+        next.last.from < 0
+          ? t('cnOut', { name: nameOf(who) })
+          : t('cnMoved', { name: nameOf(who), n: next.last.to - next.last.from }),
+      );
     if (!local && next.turn === ME && next.winner === null && s.turn !== ME) sfx.opponent();
     setState(next);
   };
@@ -137,7 +144,7 @@ export function CaNguaLocal() {
 
   const newRound = () => {
     setState(initialState(colors));
-    setMessage('');
+    setEvents([]);
     setRolling(false);
     busy.current = false;
     setRound((r) => r + 1);
@@ -173,7 +180,7 @@ export function CaNguaLocal() {
             ? state.roll === null
               ? t('cnYourRoll')
               : pickText(state.roll)
-            : t('turnOf', { name: nameOf(state.turn) });
+            : t('cnTurnWait', { name: nameOf(state.turn) });
 
   return (
     <main className="screen game cn-screen">
@@ -184,54 +191,52 @@ export function CaNguaLocal() {
       />
       <div className={`players cn-players ${colors.length > 2 ? 'many' : ''}`}>
         {colors.map((c) => (
-          <div
+          <CnPlayerCard
             key={c}
-            className={`player ${state.winner === null && state.turn === c ? 'active' : ''}`}
-            style={{ borderColor: HORSE_COLORS[c] }}
-            data-testid={c === ME ? 'me' : `p-${c}`}
-          >
-            <Avatar emoji={avatarOf(c)} />
-            <span className="name">{nameOf(c)}</span>
-          </div>
+            color={c}
+            name={nameOf(c)}
+            avatar={avatarOf(c)}
+            me={!local && c === ME && !!profile.name}
+            active={state.winner === null && state.turn === c}
+            home={homeCount(state, c)}
+            testId={c === ME ? 'me' : `p-${c}`}
+          />
         ))}
       </div>
-      <div className="status-line" data-testid="status">
-        {status}
-      </div>
-      {/* the last thing that happened, or else which colour you play (one line, saves room) */}
-      <div className="numbers-toast" data-testid="cn-message">
-        {message || (!local ? t('cnYouAre', { color: t(`cnColor${ME}` as MessageKey) }) : '')}
-      </div>
+      <CnLog
+        events={events}
+        fallback={!local ? t('cnYouAre', { color: t(`cnColor${ME}` as MessageKey) }) : undefined}
+      />
       <CaNguaBoard
         state={state}
         playable={choice.playable}
+        targets={choice.targets}
         onHorse={(h) => move(h, choice.selected ?? undefined)}
       />
-      <div className="cn-controls">
-        <Dice2
-          dice={rolling ? null : shownDice}
-          rolling={rolling}
-          used={state.roll ? state.used : 0}
-          usable={choice.usable}
-          selected={choice.selected}
-          onPick={(d) => {
-            sfx.tap();
-            choice.pickDie(d);
-          }}
-          label={(n) => t('cnPickDie', { n })}
-        />
-        <button
-          className="btn grow"
-          data-testid="cn-roll"
-          disabled={!myTurn || state.roll !== null || rolling}
-          onClick={() => {
-            sfx.tap();
-            roll();
-          }}
-        >
-          🎲 {t('cnRoll')}
-        </button>
-      </div>
+      <CnTurnPanel
+        turn={state.turn}
+        mine={myTurn}
+        status={status}
+        canRoll={myTurn && state.roll === null && !rolling}
+        onRoll={() => {
+          sfx.tap();
+          roll();
+        }}
+        dice={
+          <Dice2
+            dice={rolling ? null : shownDice}
+            rolling={rolling}
+            used={state.roll ? state.used : 0}
+            usable={choice.usable}
+            selected={choice.selected}
+            onPick={(d) => {
+              sfx.tap();
+              choice.pickDie(d);
+            }}
+            label={(n) => t('cnPickDie', { n })}
+          />
+        }
+      />
       {confirmExit && (
         <ExitConfirm onConfirm={() => navigate('/cangua')} onCancel={() => setConfirmExit(false)} />
       )}

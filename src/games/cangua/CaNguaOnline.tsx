@@ -3,10 +3,18 @@ import { useT, type MessageKey } from '../../i18n';
 import { createLogger } from '../../lib/logger';
 import { sfx } from '../../lib/sound';
 import { OnlineResult } from '../../online/OnlineResult';
-import { PlayerChip } from '../../online/PlayerChip';
+import { ReactionBubble } from '../../online/Reactions';
 import { transactState, winsOf } from '../../online/room';
 import type { OnlineGameProps } from '../../online/RoomScreen';
-import { CaNguaBoard, Dice2, HORSE_COLORS, useDieChoice } from './CaNguaBoard';
+import { CaNguaBoard, Dice2, useDieChoice } from './CaNguaBoard';
+import {
+  CnLog,
+  CnPlayerCard,
+  CnTurnPanel,
+  homeCount,
+  pushEvent,
+  type CnEvent,
+} from './CaNguaPanel';
 import { colorOf, rollsAgain, type Color } from './logic';
 import {
   applyCaNguaOnline,
@@ -38,7 +46,8 @@ export function CaNguaOnline(props: OnlineGameProps) {
 
   // a short roll animation each time someone rolls
   const [rolling, setRolling] = useState(false);
-  const [message, setMessage] = useState('');
+  const [events, setEvents] = useState<CnEvent[]>([]);
+  const addEvent = (c: Color, text: string) => setEvents((list) => pushEvent(list, c, text));
   const seen = useRef({ rolls: o.rolls, last: JSON.stringify(o.last ?? null) });
   useEffect(() => {
     const before = seen.current;
@@ -53,7 +62,7 @@ export function CaNguaOnline(props: OnlineGameProps) {
         setRolling(false);
         if (!dice) return;
         const vars = { name: nameOf(lr.c), a: dice[0], b: dice[1] };
-        setMessage(lr.p ? t('cnNoMove', vars) : t('cnRolled', vars));
+        addEvent(lr.c, lr.p ? t('cnNoMove', vars) : t('cnRolled', vars));
         if (rollsAgain(dice)) sfx.lucky();
       }, ROLL_MS);
       return () => window.clearTimeout(id);
@@ -61,14 +70,19 @@ export function CaNguaOnline(props: OnlineGameProps) {
     if (lastKey !== before.last && o.last) {
       sfx.hooves(Math.max(1, o.last.t - Math.max(0, o.last.f)));
       const lastDice = unpackDice(o.lastRoll?.d);
+      const who = colorOf(o.last.h);
       if (o.last.k !== undefined) {
         sfx.ganh(true);
-        setMessage(
-          t('cnKick', { name: nameOf(colorOf(o.last.h)), other: nameOf(colorOf(o.last.k)) }),
-        );
+        addEvent(who, t('cnKick', { name: nameOf(who), other: nameOf(colorOf(o.last.k)) }));
       } else if (lastDice && rollsAgain(lastDice) && !o.roll && !o.winner)
-        setMessage(t('cnAgain', { a: lastDice[0], b: lastDice[1] }));
-      else setMessage('');
+        addEvent(who, t('cnAgain', { name: nameOf(who), a: lastDice[0], b: lastDice[1] }));
+      else
+        addEvent(
+          who,
+          o.last.f < 0
+            ? t('cnOut', { name: nameOf(who) })
+            : t('cnMoved', { name: nameOf(who), n: o.last.t - o.last.f }),
+        );
       // someone else just finished their turn and it is now mine
       if (turnUidOf(o) === uid && seats[colorOf(o.last.h)] !== uid && !o.winner) sfx.opponent();
     }
@@ -108,14 +122,14 @@ export function CaNguaOnline(props: OnlineGameProps) {
     : rolling
       ? t('cnRolling')
       : watching
-        ? t('turnOf', { name: nameOf(s.turn) })
+        ? t('cnTurnWait', { name: nameOf(s.turn) })
         : myTurn
           ? s.roll === null
             ? t('cnYourRoll')
             : left !== null
               ? t('cnPickRest', { n: left })
               : t('cnPickHorse', { a: s.roll[0], b: s.roll[1] })
-          : t('caroWaitTurn', { name: nameOf(s.turn) });
+          : t('cnTurnWait', { name: nameOf(s.turn) });
 
   const winnerPlayer = o.winner ? players[o.winner] : undefined;
   return (
@@ -123,30 +137,37 @@ export function CaNguaOnline(props: OnlineGameProps) {
       <div className={`players cn-players ${s.colors.length > 2 ? 'many' : ''}`}>
         {([0, 1, 2, 3] as Color[])
           .filter((c) => seats[c])
-          .map((c) => (
-            <PlayerChip
-              key={c}
-              player={players[seats[c]]}
-              color={HORSE_COLORS[c]}
-              score={winsOf(room, seats[c])}
-              active={!o.winner && s.turn === c && s.colors.includes(c)}
-              testId={seats[c] === uid ? 'me' : `p-${c}`}
-            />
-          ))}
+          .map((c) => {
+            const p = players[seats[c]];
+            return (
+              <CnPlayerCard
+                key={c}
+                color={c}
+                name={p?.name ?? '…'}
+                avatar={p?.avatar ?? '❔'}
+                me={seats[c] === uid && !watching}
+                active={!o.winner && s.turn === c && s.colors.includes(c)}
+                home={homeCount(s, c)}
+                wins={winsOf(room, seats[c])}
+                offline={!!p && !p.online}
+                testId={seats[c] === uid ? 'me' : `p-${c}`}
+                extra={<ReactionBubble player={p} />}
+              />
+            );
+          })}
       </div>
-      <div className="status-line" data-testid="status">
-        {status}
-      </div>
-      {/* the last thing that happened, or else which colour you play (one line, saves room) */}
-      <div className="numbers-toast" data-testid="cn-message">
-        {message ||
-          (mine !== null && !watching
+      <CnLog
+        events={events}
+        fallback={
+          mine !== null && !watching
             ? t('cnYouAre', { color: t(`cnColor${mine}` as MessageKey) })
-            : '')}
-      </div>
+            : undefined
+        }
+      />
       <CaNguaBoard
         state={s}
         playable={choice.playable}
+        targets={choice.targets}
         onHorse={(h) =>
           void act(
             choice.selected === null
@@ -155,31 +176,30 @@ export function CaNguaOnline(props: OnlineGameProps) {
           )
         }
       />
-      <div className="cn-controls">
-        <Dice2
-          dice={rolling ? null : shownDice}
-          rolling={rolling}
-          used={s.roll ? s.used : 0}
-          usable={choice.usable}
-          selected={choice.selected}
-          onPick={(d) => {
-            sfx.tap();
-            choice.pickDie(d);
-          }}
-          label={(n) => t('cnPickDie', { n })}
-        />
-        <button
-          className="btn grow"
-          data-testid="cn-roll"
-          disabled={!myTurn || s.roll !== null || pending || rolling}
-          onClick={() => {
-            sfx.tap();
-            void act({ t: 'roll' });
-          }}
-        >
-          🎲 {t('cnRoll')}
-        </button>
-      </div>
+      <CnTurnPanel
+        turn={s.turn}
+        mine={myTurn}
+        status={status}
+        canRoll={myTurn && s.roll === null && !pending && !rolling}
+        onRoll={() => {
+          sfx.tap();
+          void act({ t: 'roll' });
+        }}
+        dice={
+          <Dice2
+            dice={rolling ? null : shownDice}
+            rolling={rolling}
+            used={s.roll ? s.used : 0}
+            usable={choice.usable}
+            selected={choice.selected}
+            onPick={(d) => {
+              sfx.tap();
+              choice.pickDie(d);
+            }}
+            label={(n) => t('cnPickDie', { n })}
+          />
+        }
+      />
       {o.winner && (
         <OnlineResult
           {...props}

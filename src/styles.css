@@ -2492,3 +2492,205 @@ button.cn-die-btn {
   font-size: 1em;
   box-shadow: none;
 }
+
+/* ---------- Cờ cá ngựa: board details ---------- */
+.cn-step.off {
+  opacity: 1;
+}
+
+.cn-arrow,
+.cn-target,
+.cn-moved-ring {
+  pointer-events: none;
+}
+
+/* where a glowing horse would land with the chosen die */
+.cn-target {
+  fill: rgba(255, 255, 255, 0.45);
+  stroke-width: 0.07;
+  stroke-dasharray: 0.18 0.1;
+}
+
+/* the horse that moved last */
+.cn-moved-ring {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 0.07;
+  stroke-dasharray: 0.16 0.1;
+  opacity: 0.7;
+}
+
+/* ---------- Cờ cá ngựa: players ---------- */
+.player.cn-player {
+  position: relative;
+  border-radius: 20px;
+  border-color: var(--border);
+  padding: 6px 10px 6px 6px;
+}
+
+.player.cn-player.active {
+  border-color: var(--cn-ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cn-ink) 28%, transparent);
+}
+
+.cn-player-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cn-player-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cn-player-top .name {
+  flex: 0 1 auto;
+}
+
+.cn-me {
+  flex: none;
+  font-size: 0.6em;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--avatar-bg);
+  color: var(--text);
+}
+
+.cn-home {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.cn-home-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.cn-home-dots > span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--cn-ink);
+  background: var(--surface);
+}
+
+.cn-home-dots > span.on {
+  background: var(--cn-ink);
+}
+
+.cn-player-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+}
+
+.cn-turn-pill {
+  font-size: 0.6em;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cn-ink);
+  color: #fff;
+}
+
+.player .score.cn-wins {
+  font-size: 0.75em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* phones: the chips stay one line high */
+.cn-home-text,
+.cn-player .cn-turn-pill {
+  display: none;
+}
+
+.cn-players.many .cn-player-side,
+.cn-players.many .cn-me {
+  display: none;
+}
+
+.cn-players.many .cn-player-main {
+  align-items: center;
+}
+
+/* ---------- Cờ cá ngựa: what just happened ---------- */
+.cn-log {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 1.3em;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.cn-log-title,
+.cn-log-row.old {
+  display: none;
+}
+
+.cn-log-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cn-log-row.muted {
+  color: var(--muted);
+}
+
+/* ---------- Cờ cá ngựa: dice and Roll, coloured like the player whose turn it is ---------- */
+.cn-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 3px solid var(--cn-ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cn-ink) 22%, transparent);
+}
+
+.cn-turn.wait {
+  border: 2px dashed var(--border);
+  box-shadow: none;
+}
+
+.cn-turn-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.4em;
+}
+
+.screen .cn-turn .status-line {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-weight: 800;
+  background: none;
+  box-shadow: none;
+}
+
+.cn-roll.off {
+  display: none;
+}
+
+.cn-controls .btn.cn-roll {
+  min-height: var(--tap, 64px);
+  font-size: 1.1em;
+  font-weight: 900;
+}

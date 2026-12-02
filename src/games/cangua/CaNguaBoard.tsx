@@ -1,7 +1,17 @@
 import { useState } from 'react';
 import { useT } from '../../i18n';
 import { HOME_CELLS, STABLE_AT, TRACK_CELLS, horseAt } from './geometry';
-import { ARM, COLORS, STABLE, colorOf, movesNow, type CaNguaState, type Color } from './logic';
+import {
+  ARM,
+  COLORS,
+  GATE,
+  HOME,
+  STABLE,
+  colorOf,
+  movesNow,
+  type CaNguaState,
+  type Color,
+} from './logic';
 
 export const HORSE_COLORS: Record<Color, string> = {
   0: '#e63946',
@@ -22,36 +32,72 @@ const HORSE_PATH =
   'l-0.04-0.07-0.06 0.07c-0.1 0.02-0.18 0.1-0.2 0.2l-0.03 0.07 0.07 0.04 0.07-0.05 0.04 0.03' +
   '-0.08 0.16h-0.05z';
 
-/** The cross-shaped board with the horses. Horses in `playable` glow and can be tapped. */
+/** Grey stand-ins for the colours nobody plays: their stable and home column fade away. */
+const OFF = { fill: '#ece3e8', inner: '#f8f3f6', tint: '#f3ecf0', ink: '#d3c4cc' };
+
+/** The cells a horse passed over (not where it started or stopped), for the trail of the last move. */
+function passedCells(horse: number, from: number, to: number): string[] {
+  const out: string[] = [];
+  for (let p = Math.max(0, from + 1); p < to; p++) {
+    if (p > GATE && p < HOME) continue;
+    const [y, x] = horseAt(horse, p);
+    out.push(`${x - 0.5},${y - 0.5}`);
+  }
+  return out;
+}
+
+/**
+ * The cross-shaped board with the horses. Horses in `playable` glow and can be tapped; `targets`
+ * are where they would land (a dashed outline). Colours nobody plays are greyed out.
+ */
 export function CaNguaBoard({
   state,
   playable,
+  targets = [],
   onHorse,
 }: {
   state: CaNguaState;
   playable: number[];
+  targets?: { horse: number; to: number }[];
   onHorse: (horse: number) => void;
 }) {
   const t = useT();
   const starts = new Map(COLORS.map((c) => [String(TRACK_CELLS[c * ARM]), c]));
+  const plays = (c: Color) => state.colors.includes(c);
   const last = state.last;
+  const trail = new Set(last && last.to >= 0 ? passedCells(last.horse, last.from, last.to) : []);
   return (
     <div className="cn-wrap">
       <svg className="cn-board" viewBox="-0.1 -0.1 15.2 15.2" data-testid="cn-board">
         {COLORS.map((c) => {
           const [r, col] = STABLE_AT[c];
+          const on = plays(c);
           return (
-            <g key={`stable-${c}`}>
-              <rect x={col} y={r} width={6} height={6} rx={0.6} fill={HORSE_COLORS[c]} />
-              <rect x={col + 0.7} y={r + 0.7} width={4.6} height={4.6} rx={0.5} fill="#fffaf0" />
+            <g key={`stable-${c}`} className={on ? undefined : 'cn-off'}>
+              <rect
+                x={col}
+                y={r}
+                width={6}
+                height={6}
+                rx={0.6}
+                fill={on ? HORSE_COLORS[c] : OFF.fill}
+              />
+              <rect
+                x={col + 0.7}
+                y={r + 0.7}
+                width={4.6}
+                height={4.6}
+                rx={0.5}
+                fill={on ? '#fffaf0' : OFF.inner}
+              />
               {[0, 1, 2, 3].map((i) => (
                 <circle
                   key={i}
                   cx={col + 1.75 + (i % 2) * 2.5}
                   cy={r + 1.75 + Math.floor(i / 2) * 2.5}
                   r={0.72}
-                  fill={TINT[c]}
-                  stroke={HORSE_COLORS[c]}
+                  fill={on ? TINT[c] : OFF.tint}
+                  stroke={on ? HORSE_COLORS[c] : OFF.ink}
                   strokeWidth={0.06}
                 />
               ))}
@@ -60,16 +106,29 @@ export function CaNguaBoard({
         })}
         {TRACK_CELLS.map(([r, c], i) => {
           const start = starts.get(String([r, c]));
+          const fill =
+            start === undefined
+              ? trail.has(`${c},${r}`)
+                ? 'var(--cn-trail, #fde2ef)'
+                : '#fffdf7'
+              : plays(start)
+                ? HORSE_COLORS[start]
+                : OFF.fill;
+          // the start cell shows which way the horses run
+          const [nr, nc] = TRACK_CELLS[(i + 1) % TRACK_CELLS.length];
+          const angle = (Math.atan2(nr - r, nc - c) * 180) / Math.PI;
           return (
-            <rect
-              key={`t-${i}`}
-              x={c}
-              y={r}
-              width={1}
-              height={1}
-              className="cn-cell"
-              fill={start !== undefined ? HORSE_COLORS[start] : '#fffdf7'}
-            />
+            <g key={`t-${i}`}>
+              <rect x={c} y={r} width={1} height={1} className="cn-cell" fill={fill} />
+              {start !== undefined && (
+                <path
+                  className="cn-arrow"
+                  transform={`translate(${c + 0.5} ${r + 0.5}) rotate(${angle})`}
+                  d="M-0.24 -0.22 L0.22 0 L-0.24 0.22 Z"
+                  fill={plays(start) ? '#fff' : OFF.ink}
+                />
+              )}
+            </g>
           );
         })}
         {/* the centre cell: where the four home columns meet */}
@@ -80,13 +139,32 @@ export function CaNguaBoard({
             2: '8,7 7.5,7.5 8,8',
             3: '7,8 7.5,7.5 8,8',
           }[c];
-          return <polygon key={`c-${c}`} points={pts} fill={HORSE_COLORS[c]} opacity={0.85} />;
+          return (
+            <polygon
+              key={`c-${c}`}
+              points={pts}
+              fill={plays(c) ? HORSE_COLORS[c] : OFF.fill}
+              opacity={0.85}
+            />
+          );
         })}
         {COLORS.map((c) =>
           HOME_CELLS[c].map(([r, col], i) => (
             <g key={`h-${c}-${i}`}>
-              <rect x={col} y={r} width={1} height={1} className="cn-cell" fill={TINT[c]} />
-              <text x={col + 0.5} y={r + 0.66} className="cn-step" fill={HORSE_COLORS[c]}>
+              <rect
+                x={col}
+                y={r}
+                width={1}
+                height={1}
+                className="cn-cell"
+                fill={plays(c) ? TINT[c] : OFF.tint}
+              />
+              <text
+                x={col + 0.5}
+                y={r + 0.66}
+                className={`cn-step ${plays(c) ? '' : 'off'}`}
+                fill={plays(c) ? HORSE_COLORS[c] : OFF.ink}
+              >
                 {i + 1}
               </text>
             </g>
@@ -101,6 +179,23 @@ export function CaNguaBoard({
             fill={HORSE_COLORS[colorOf(last.horse)]}
           />
         )}
+        {/* where each glowing horse would land with the chosen die */}
+        {targets.map(({ horse, to }) => {
+          const [y, x] = horseAt(horse, to);
+          return (
+            <rect
+              key={`to-${horse}`}
+              className="cn-target"
+              x={x - 0.44}
+              y={y - 0.44}
+              width={0.88}
+              height={0.88}
+              rx={0.2}
+              stroke={HORSE_COLORS[colorOf(horse)]}
+              data-testid={`cn-target-${horse}`}
+            />
+          );
+        })}
         {state.horses.map((pos, h) => {
           const c = colorOf(h);
           if (!state.colors.includes(c) && pos < 0) return null;
@@ -122,9 +217,11 @@ export function CaNguaBoard({
               }}
             >
               {can && <circle r={0.8} className="cn-glow" />}
-              {/* a little bigger than a track cell (easy to see on a phone); bigger still in the
-                  roomy stable. A soft shadow keeps it visible on a cell of its own colour. */}
-              <g transform={pos === STABLE ? 'scale(1.5)' : 'scale(1.22)'}>
+              {last?.horse === h && !can && <circle r={0.62} className="cn-moved-ring" />}
+              {/* as big as a track cell, so horses side by side stay apart and the step numbers
+                  show; bigger in the roomy stable. A soft shadow keeps it visible on a cell of
+                  its own colour. */}
+              <g transform={pos === STABLE ? 'scale(1.5)' : 'scale(1.1)'}>
                 <circle r={0.44} cy={0.06} fill="rgba(0, 0, 0, 0.28)" />
                 <circle r={0.42} fill={HORSE_COLORS[c]} stroke="#fff" strokeWidth={0.1} />
                 {/* drawn horse head (the ♞ character is missing from many fonts) */}
@@ -262,6 +359,7 @@ export function useDieChoice(s: CaNguaState, active: boolean) {
     usable,
     selected,
     playable: moves.filter((m) => m.die === selected).map((m) => m.horse),
+    targets: moves.filter((m) => m.die === selected).map((m) => ({ horse: m.horse, to: m.to })),
     pickDie: (die: 0 | 1) => setPick({ key, die }),
   };
 }

@@ -320,7 +320,8 @@ export function RoomScreen() {
         {room.game !== 'numbers' && (
           <TopBar
             title={title}
-            onBack={requestExit}
+            // the Exit button on the right does the same, so no back arrow on the left
+            noBack
             right={
               <>
                 {isPlayer && !finished && uid && <ReactionButton code={room.code} uid={uid} />}

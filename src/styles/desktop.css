@@ -554,3 +554,107 @@
     transform: translateY(2px);
   }
 }
+
+/* ---------- Cờ cá ngựa on a computer: players and news on top, dice at the bottom ---------- */
+@media (min-width: 1000px) and (orientation: landscape) and (min-height: 501px) {
+  .screen.game.cn-screen:not(.tight) {
+    max-width: 1440px;
+  }
+
+  .screen.game:not(.tight) > .cn-players {
+    gap: 12px;
+  }
+
+  .screen.game:not(.tight) .cn-player {
+    padding: 10px 14px 10px 10px;
+    font-size: 1.05em;
+  }
+
+  .screen.game:not(.tight) .cn-home-text,
+  .screen.game:not(.tight) .cn-player .cn-turn-pill {
+    display: inline;
+  }
+
+  .screen.game:not(.tight) .cn-players.many .cn-player-side,
+  .screen.game:not(.tight) .cn-players.many .cn-me {
+    display: inline;
+  }
+
+  /* 3–4 players: a 2 × 2 grid of smaller cards, so the dice still fit on a 720px screen */
+  .screen.game:not(.tight) > .cn-players.many {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .screen.game:not(.tight) .cn-players.many > .player {
+    flex-direction: row;
+    font-size: 0.85em;
+    padding: 6px 10px 6px 6px;
+  }
+
+  .screen.game:not(.tight) .cn-players.many .cn-home-text,
+  .screen.game:not(.tight) .cn-players.many .cn-turn-pill {
+    display: none;
+  }
+
+  .screen.game:not(.tight) .cn-players.many .cn-player-main {
+    align-items: stretch;
+  }
+
+  .screen.game:not(.tight) .cn-log {
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    font-size: 0.85em;
+  }
+
+  .screen.game:not(.tight) .cn-log-title {
+    display: block;
+    font-size: 0.75em;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .screen.game:not(.tight) .cn-log-row.old {
+    display: flex;
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+
+  /* the dice sit at the bottom of the left column, close to the hand on the mouse */
+  .screen.game:not(.tight) > .cn-turn {
+    grid-row: -2;
+    align-self: end;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .screen.game:not(.tight) .cn-turn .status-line:not(:empty) {
+    font-size: 1.15em;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .screen.game:not(.tight) .cn-turn .cn-controls {
+    flex-wrap: wrap;
+  }
+
+  .screen.game:not(.tight) .cn-turn .cn-die {
+    width: 96px;
+    height: 96px;
+  }
+
+  .screen.game:not(.tight) .cn-turn .btn.cn-roll {
+    flex-basis: 100%;
+    min-height: 76px;
+    font-size: 1.3em;
+  }
+}
