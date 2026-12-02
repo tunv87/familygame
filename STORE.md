@@ -2,15 +2,15 @@
 
 Mọi thứ build, ký, upload đã tự động bằng GitHub Actions. Phần dưới là **việc bạn làm một lần** trên trang Apple/Google (cần đăng nhập, xác minh danh tính, trả phí — Claude không làm thay được).
 
-|                                   | Giá trị                                          |
-| --------------------------------- | ------------------------------------------------ |
-| Mã app (Bundle ID / Package name) | `io.github.tunv87.familygame`                    |
-| Tên trên store (VI + EN)          | Family Game                                      |
-| Tên dưới icon                     | Family Game                                      |
-| Chính sách quyền riêng tư         | https://trochoigiadinh.com/privacy.html |
-| Trang hỗ trợ                      | https://github.com/tunv87/familygame/issues      |
-| Danh mục                          | Games → Board (phụ: Family)                      |
-| Độ tuổi                           | 4+ (Apple) / Mọi lứa tuổi (Google)               |
+|                                   | Giá trị                                     |
+| --------------------------------- | ------------------------------------------- |
+| Mã app (Bundle ID / Package name) | `io.github.tunv87.familygame`               |
+| Tên trên store (VI + EN)          | Family Game                                 |
+| Tên dưới icon                     | Family Game                                 |
+| Chính sách quyền riêng tư         | https://trochoigiadinh.com/privacy.html     |
+| Trang hỗ trợ                      | https://github.com/tunv87/familygame/issues |
+| Danh mục                          | Games → Board (phụ: Family)                 |
+| Độ tuổi                           | 4+ (Apple) / Mọi lứa tuổi (Google)          |
 
 Nội dung store (mô tả, từ khoá, ảnh chụp VI/EN) nằm trong `fastlane/metadata/` và `fastlane/screenshots/`; tạo lại ảnh bằng `npm run store:screenshots`.
 

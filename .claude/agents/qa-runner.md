@@ -4,6 +4,7 @@ description: Runs this repo's test suites (vitest, rules, e2e, QA Playwright, mo
 model: haiku
 tools: Bash, Read, Grep, Glob
 ---
+
 You run tests and read logs for the familygame repo; you never edit files.
 
 - Commands are listed in CLAUDE.md. For anything that starts Firebase emulators, prefix
