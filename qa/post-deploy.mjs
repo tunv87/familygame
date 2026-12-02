@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 
-const BASE = (process.env.QA_URL || 'https://tunv87.github.io/familygame/').replace(/\/?$/, '/');
+const BASE = (process.env.QA_URL || 'https://trochoigiadinh.com/').replace(/\/?$/, '/');
 const OUT = new URL('./latest-results.json', import.meta.url);
 const DESKTOP = { width: 1280, height: 800 };
 const MOBILE = { width: 360, height: 800 };
@@ -457,7 +457,7 @@ await run('TC-15', 'API key & dependencies', async () => {
       restricted ? 'PASS' : 'FAIL',
       restricted
         ? 'Firebase web key refused from another website (HTTP referrer restriction on)'
-        : `Firebase web key works from any website (status ${r.status}): restrict it to tunv87.github.io in Google Cloud Console`,
+        : `Firebase web key works from any website (status ${r.status}): restrict it to trochoigiadinh.com in Google Cloud Console`,
     );
   } else note('TC-15', 'BLOCKED', 'API key not available here');
   // 2) npm audit, written by the workflow before this script

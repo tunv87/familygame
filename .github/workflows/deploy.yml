@@ -1,5 +1,10 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
+# Builds the web app on every push to main and publishes it:
+#  - to Firebase Hosting (project vb1-familygame, domain trochoigiadinh.com) when the repository
+#    variable HOSTING is "firebase" (needs the secret FIREBASE_SERVICE_ACCOUNT, see
+#    docs/hosting-firebase.md);
+#  - to GitHub Pages otherwise (only possible while the repository is public).
 on:
   push:
     branches: [main]
@@ -29,8 +34,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-  deploy:
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+
+  github-pages:
     needs: build
+    if: vars.HOSTING != 'firebase'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -38,3 +50,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  firebase-hosting:
+    needs: build
+    if: vars.HOSTING == 'firebase'
+    runs-on: ubuntu-latest
+    steps:
+      # firebase.json (hosting headers) comes from the checkout; the site from the build job
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: vb1-familygame
+          channelId: live

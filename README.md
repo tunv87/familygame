@@ -13,7 +13,7 @@ Chơi online: một người **Tạo phòng** → nhận mã 4 số → bấm **
 
 ```bash
 npm install
-npm run dev            # http://localhost:5173/familygame/  (online cần .env.local)
+npm run dev            # http://localhost:5173/  (online cần .env.local)
 ```
 
 Thử online không cần Firebase thật (cần Java 11+):
@@ -46,7 +46,7 @@ Trên iPhone không có devtools: bấm 5 lần vào tiêu đề trang chủ (ho
    `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_DATABASE_URL`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`.
    (Config web của Firebase là công khai; dữ liệu được bảo vệ bởi rules.)
 3. **GitHub Pages**: Settings → Pages → Source: **GitHub Actions**.
-4. Push lên `main` → workflow _Deploy_ build và đăng tại `https://<user>.github.io/familygame/`.
+4. Push lên `main` → workflow _Deploy_ build và đăng tại `https://trochoigiadinh.com/` (tên miền riêng, cài trong Settings → Pages).
 5. Trên iPhone: mở link bằng Safari → Chia sẻ → **Thêm vào MH chính** để chơi như app.
 
 ## Cấu trúc
