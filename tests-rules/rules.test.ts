@@ -357,3 +357,25 @@ describe('[SEC-13] spectators', () => {
     await denied(set(ref(d.db, 'rooms/9999/spectators/' + d.uid), watcher())); // no such room
   });
 });
+
+describe('[SEC-14] feedback', () => {
+  it('a signed-in player can send a short text, nothing else, and nobody can read it', async () => {
+    const alice = await user();
+    const f = push(ref(alice.db, 'feedback'));
+    await ok(set(f, { text: 'Thêm cờ tướng nhé', lang: 'vi', at: serverTimestamp() }));
+    await denied(set(f, { text: 'sửa', lang: 'vi', at: serverTimestamp() }));
+    await denied(remove(f));
+    const send = (v: object) => set(push(ref(alice.db, 'feedback')), v);
+    await denied(send({ text: '', lang: 'vi', at: serverTimestamp() }));
+    await denied(send({ text: 'x'.repeat(501), lang: 'vi', at: serverTimestamp() }));
+    await denied(send({ text: 'hi', lang: 'fr', at: serverTimestamp() }));
+    await denied(send({ text: 'hi', lang: 'en', at: 1 }));
+    await denied(send({ text: 'hi', lang: 'en', at: serverTimestamp(), name: 'Alice' }));
+    await denied(get(ref(alice.db, 'feedback')));
+    const anon = await anonymousDb();
+    await denied(
+      set(push(ref(anon, 'feedback')), { text: 'hi', lang: 'en', at: serverTimestamp() }),
+    );
+    await admin('DELETE', '');
+  });
+});

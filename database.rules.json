@@ -136,6 +136,24 @@
         }
       }
     },
+    "feedback": {
+      "$id": {
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.hasChildren(['text', 'lang', 'at'])",
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 500"
+        },
+        "lang": {
+          ".validate": "newData.val() === 'vi' || newData.val() === 'en'"
+        },
+        "at": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
     "suggestions": {
       "$id": {
         ".write": "auth != null && !data.exists()",

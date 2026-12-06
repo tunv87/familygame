@@ -5,6 +5,7 @@ import { Avatar, ProfileModal, TopBar } from '../ui/components';
 import { setSettings, useProfile, useSettings, type Lang, type ThemeId } from './settings';
 import { useState } from 'react';
 import { devToolsUnlocked } from './devtools';
+import { FeedbackModal } from './Feedback';
 
 function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
   const t = useT();
@@ -29,6 +30,7 @@ export function SettingsScreen() {
   const profile = useProfile();
   const navigate = useNavigate();
   const [editProfile, setEditProfile] = useState(false);
+  const [feedback, setFeedback] = useState(false);
   return (
     <main className="screen">
       <TopBar title={t('settings')} />
@@ -87,6 +89,13 @@ export function SettingsScreen() {
         </div>
       </div>
       <div className="grow" />
+      <button
+        className="btn secondary"
+        onClick={() => setFeedback(true)}
+        data-testid="settings-feedback"
+      >
+        💬 {t('feedbackTitle')}
+      </button>
       <button className="btn secondary" onClick={() => navigate('/about')} data-testid="about">
         ℹ️ {t('about')} · {t('privacy')}
       </button>
@@ -98,6 +107,7 @@ export function SettingsScreen() {
       <div className="muted center" style={{ fontSize: 14 }}>
         v{__APP_VERSION__} · {__BUILD_TIME__}
       </div>
+      {feedback && <FeedbackModal onClose={() => setFeedback(false)} />}
       {editProfile && (
         <ProfileModal onDone={() => setEditProfile(false)} onCancel={() => setEditProfile(false)} />
       )}

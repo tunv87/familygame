@@ -7,6 +7,7 @@ import type { GameId } from '../online/types';
 import { sfx } from '../lib/sound';
 import { useTheme } from '../app/theme';
 import { pushBackHandler } from '../lib/native';
+import { LangFlags } from './LangFlags';
 
 /** While mounted (and `active`), the Android back button calls `handler` instead of going back. */
 export function useBackHandler(handler: () => void, active = true) {
@@ -53,7 +54,10 @@ export function TopBar({
         (left ?? <span style={{ width: 'var(--tap)' }} />)
       )}
       <h1 onClick={onTitleTap}>{title}</h1>
-      {right ?? <span style={{ width: 'var(--tap)' }} />}
+      <div className="topbar-right">
+        <LangFlags />
+        {right}
+      </div>
     </header>
   );
 }

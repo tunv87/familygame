@@ -8,7 +8,7 @@ Mọi thứ build, ký, upload đã tự động bằng GitHub Actions. Phần d
 | Tên trên store (VI + EN)          | Family Game                                 |
 | Tên dưới icon                     | Family Game                                 |
 | Chính sách quyền riêng tư         | https://trochoigiadinh.com/privacy.html     |
-| Trang hỗ trợ                      | https://github.com/tunv87/familygame/issues |
+| Trang hỗ trợ                      | https://trochoigiadinh.com/support.html     |
 | Danh mục                          | Games → Board (phụ: Family)                 |
 | Độ tuổi                           | 4+ (Apple) / Mọi lứa tuổi (Google)          |
 

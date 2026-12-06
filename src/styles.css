@@ -2492,3 +2492,120 @@ button.cn-die-btn {
   font-size: 1em;
   box-shadow: none;
 }
+
+/* ---------- quick language flags (every top bar) ---------- */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: var(--tap);
+  justify-content: flex-end;
+}
+.lang-flags {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+.lang-flags button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.4;
+  filter: grayscale(0.6);
+}
+.lang-flags button[aria-pressed='true'] {
+  opacity: 1;
+  filter: none;
+  background: var(--primary);
+}
+.lang-flags svg {
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- feedback button + contact sheet ---------- */
+.feedback-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font: inherit;
+  font-size: 1.2em;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+.feedback-fab span {
+  font-size: 0.75em;
+}
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.feedback h2,
+.feedback h3,
+.feedback p {
+  margin: 0;
+}
+.feedback h3 {
+  margin-top: 8px;
+  font-size: 1em;
+}
+.feedback textarea {
+  font: inherit;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  resize: vertical;
+}
+.feedback-count {
+  text-align: right;
+  font-size: 13px;
+  margin-top: -6px;
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-decoration: none;
+  overflow: hidden;
+}
+.contact-link.off {
+  opacity: 0.45;
+}
+.contact-link small {
+  font-weight: 400;
+  font-size: 11px;
+}

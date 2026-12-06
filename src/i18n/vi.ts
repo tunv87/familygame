@@ -350,6 +350,18 @@ export const vi = {
   turnOf: 'Lượt của {name}',
   gameLoadError: 'Không mở được trò chơi. Kiểm tra mạng rồi tải lại nhé.',
   reload: 'Tải lại',
+
+  // feedback & contact
+  feedbackTitle: 'Góp ý & liên hệ',
+  feedbackShort: 'Góp ý',
+  feedbackHint: 'Bạn muốn thêm trò gì, gặp lỗi ở đâu, hay có ý tưởng hay? Viết cho chúng tôi nhé!',
+  feedbackPlaceholder: 'Ví dụ: Thêm trò Cờ tướng…',
+  feedbackSend: 'Gửi góp ý',
+  feedbackThanks: 'Cảm ơn bạn! Chúng tôi đã nhận được góp ý.',
+  feedbackFailed: 'Chưa gửi được. Kiểm tra mạng rồi thử lại nhé.',
+  contactQuick: 'Hoặc nhắn nhanh cho chúng tôi',
+  contactDirect: 'Nhắn trực tiếp cho chúng tôi',
+  comingSoon: 'Sắp có',
 } as const;
 
 export type MessageKey = keyof typeof vi;

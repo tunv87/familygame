@@ -348,4 +348,15 @@ export const en: Record<MessageKey, string> = {
   turnOf: "{name}'s turn",
   gameLoadError: 'The game could not be opened. Check your connection and reload.',
   reload: 'Reload',
+
+  feedbackTitle: 'Feedback & contact',
+  feedbackShort: 'Feedback',
+  feedbackHint: 'A game you would like, a bug you found, or an idea? Tell us!',
+  feedbackPlaceholder: 'For example: Add chess…',
+  feedbackSend: 'Send feedback',
+  feedbackThanks: 'Thank you! We got your message.',
+  feedbackFailed: 'Could not send. Check your connection and try again.',
+  contactQuick: 'Or message us directly',
+  contactDirect: 'Message us directly',
+  comingSoon: 'Coming soon',
 };

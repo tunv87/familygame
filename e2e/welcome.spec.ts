@@ -41,3 +41,30 @@ test('the public privacy page is served for the store listings', async ({ reques
   expect(html).toContain('Chính sách quyền riêng tư');
   expect(html).toContain('Privacy Policy');
 });
+
+test('the flags in the top bar switch the language on any screen', async ({ page }) => {
+  await page.goto('/#/settings');
+  await page.getByTestId('lang-en').click();
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  await page.goto('/');
+  await expect(page.getByTestId('game-caro')).toContainText('Gomoku');
+  await page.getByTestId('lang-vi').click();
+  await expect(page.getByTestId('game-caro')).toContainText('Cờ ca rô');
+});
+
+test('the feedback button opens the form and the quick contact links', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('feedback-open').click();
+  await expect(page.getByTestId('feedback-modal')).toContainText('Góp ý');
+  await expect(page.getByTestId('contact-zalo')).toBeVisible();
+  await expect(page.getByTestId('contact-messenger')).toBeVisible();
+  await expect(page.getByTestId('contact-threads')).toBeVisible();
+});
+
+test('the support page is served for the store listings', async ({ request }) => {
+  const res = await request.get('/support.html');
+  expect(res.ok()).toBe(true);
+  const html = await res.text();
+  expect(html).toContain('Hỗ trợ');
+  expect(html).not.toContain('github.com');
+});
