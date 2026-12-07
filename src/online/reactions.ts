@@ -50,3 +50,25 @@ export function freshReactions(
   }
   return out;
 }
+
+/** What a computer player answers to a reaction (a friendly one, picked with `rand` in [0, 1)). */
+const BOT_REPLIES: Record<ReactionId, ReactionId[]> = {
+  like: ['thanks', 'cool', 'like'],
+  clap: ['thanks', 'cool'],
+  haha: ['haha', 'oops'],
+  wow: ['cool', 'haha'],
+  hmm: ['hmm', 'cool'],
+  oops: ['haha', 'hmm'],
+  cry: ['love', 'oops'],
+  sad: ['love', 'hmm'],
+  angry: ['oops', 'haha'],
+  cool: ['cool', 'wow'],
+  thanks: ['love', 'like'],
+  love: ['love', 'thanks'],
+  sleepy: ['sleepy', 'haha'],
+  yay: ['yay', 'clap'],
+};
+export function botReply(id: ReactionId, rand: number): ReactionId {
+  const opts = BOT_REPLIES[id];
+  return opts[Math.min(opts.length - 1, Math.floor(rand * opts.length))];
+}

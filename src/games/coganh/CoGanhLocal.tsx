@@ -13,6 +13,8 @@ import {
   TopBar,
   useBackHandler,
 } from '../../ui/components';
+import { RxRow, useBotReactions } from '../BotReactions';
+import { RxBubble } from '../../online/Reactions';
 import { chooseCoGanhMove, type CoGanhLevel } from './ai';
 import { CoGanhBoard } from './CoGanhBoard';
 import { COGANH_HELP, COGANH_STORY } from './help';
@@ -164,6 +166,7 @@ export function CoGanhLocal() {
       ? [profile.name || t('you'), t('caroComputer')]
       : [t('caroPlayer1'), t('caroPlayer2')];
   const avatars: [string, string] = mode === 'solo' ? [profile.avatar, '🤖'] : ['🙂', '😎'];
+  const rx = useBotReactions(mode === 'solo' ? ['bot'] : []);
   const sideOf = (k: 0 | 1): Side => (k === 0 ? aSide : aSide === 1 ? 2 : 1);
   const turnName = names[state.turn === aSide ? 0 : 1];
   const status = state.winner
@@ -217,15 +220,18 @@ export function CoGanhLocal() {
             <span className="score" data-testid={k === 0 ? 'me-count' : 'opp-count'}>
               {count(state.board, sideOf(k))}
             </span>
+            {mode === 'solo' && <RxBubble r={rx.of(k === 0 ? 'me' : 'bot')} />}
           </div>
         ))}
       </div>
-      <div
-        className={`status-line ${state.forced.length && !aiTurn ? 'warn' : ''}`}
-        data-testid="status"
-      >
-        {status}
-      </div>
+      <RxRow on={mode === 'solo'} onSend={rx.send}>
+        <div
+          className={`status-line ${state.forced.length && !aiTurn ? 'warn' : ''}`}
+          data-testid="status"
+        >
+          {status}
+        </div>
+      </RxRow>
       <div className="numbers-toast" data-testid="cg-message">
         {message && !state.forced.length ? message : ''}
       </div>

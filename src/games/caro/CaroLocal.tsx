@@ -14,6 +14,8 @@ import {
   TopBar,
   useBackHandler,
 } from '../../ui/components';
+import { RxRow, useBotReactions } from '../BotReactions';
+import { RxBubble } from '../../online/Reactions';
 import { chooseMove, type AiLevel } from './ai';
 import { boardFromMoves, configFor, outcomeOfMoves, type Player } from './logic';
 import { CaroBoard } from './CaroBoard';
@@ -50,6 +52,7 @@ export function CaroLocal() {
       ? [profile.name || t('you'), t('caroComputer')]
       : [t('caroPlayer1'), t('caroPlayer2')];
   const avatars: [string, string] = mode === 'solo' ? [profile.avatar, '🤖'] : ['🙂', '😎'];
+  const rx = useBotReactions(mode === 'solo' ? ['bot'] : []);
 
   useEffect(() => {
     if (!aiTurn) return;
@@ -145,12 +148,15 @@ export function CaroLocal() {
             </span>
             <span className="name">{names[k]}</span>
             <span className="score">{score[k]}</span>
+            {mode === 'solo' && <RxBubble r={rx.of(k === 0 ? 'me' : 'bot')} />}
           </div>
         ))}
       </div>
-      <div className="status-line" data-testid="status">
-        {status}
-      </div>
+      <RxRow on={mode === 'solo'} onSend={rx.send}>
+        <div className="status-line" data-testid="status">
+          {status}
+        </div>
+      </RxRow>
       <CaroBoard
         size={size}
         board={board}

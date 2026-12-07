@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { REACTIONS, emojiOf, freshReactions } from './reactions';
+import { REACTIONS, botReply, emojiOf, freshReactions } from './reactions';
 
 describe('[LG-36] reactions', () => {
   it('fourteen different reactions, each with an emoji', () => {
@@ -21,5 +21,12 @@ describe('[LG-36] reactions', () => {
       { uid: 'a', e: 'haha', at: now - 500 },
     ]);
     expect(freshReactions(undefined, {}, now)).toEqual([]);
+  });
+});
+
+describe('[LG-36] the computer answers a reaction', () => {
+  it('always with a real reaction, for any random number', () => {
+    for (const [id] of REACTIONS)
+      for (const r of [0, 0.3, 0.6, 0.999]) expect(emojiOf(botReply(id, r))).toBeTruthy();
   });
 });

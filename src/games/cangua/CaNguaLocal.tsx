@@ -12,6 +12,8 @@ import {
   TopBar,
   useBackHandler,
 } from '../../ui/components';
+import { RxRow, useBotReactions } from '../BotReactions';
+import { RxBubble } from '../../online/Reactions';
 import { chooseMove } from './ai';
 import { CaNguaBoard, Dice2, HORSE_COLORS, useDieChoice } from './CaNguaBoard';
 import { CN_HELP, CN_STORY } from './help';
@@ -56,6 +58,7 @@ export function CaNguaLocal() {
   const [message, setMessage] = useState('');
   const [confirmExit, setConfirmExit] = useState(false);
   const busy = useRef(false);
+  const rx = useBotReactions(local ? [] : colors.filter((c) => c !== ME).map((c) => `bot-${c}`));
 
   const botIndex = (c: Color) => colors.indexOf(c); // 1, 2, 3 for the computers
   const nameOf = (c: Color) =>
@@ -192,12 +195,15 @@ export function CaNguaLocal() {
           >
             <Avatar emoji={avatarOf(c)} />
             <span className="name">{nameOf(c)}</span>
+            {!local && <RxBubble r={rx.of(c === ME ? 'me' : `bot-${c}`)} />}
           </div>
         ))}
       </div>
-      <div className="status-line" data-testid="status">
-        {status}
-      </div>
+      <RxRow on={!local} onSend={rx.send}>
+        <div className="status-line" data-testid="status">
+          {status}
+        </div>
+      </RxRow>
       {/* the last thing that happened, or else which colour you play (one line, saves room) */}
       <div className="numbers-toast" data-testid="cn-message">
         {message || (!local ? t('cnYouAre', { color: t(`cnColor${ME}` as MessageKey) }) : '')}
