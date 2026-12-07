@@ -2503,15 +2503,15 @@ button.cn-die-btn {
 }
 .lang-flags {
   display: flex;
-  gap: 2px;
-  padding: 3px;
+  gap: 0;
+  padding: 2px;
   border-radius: 999px;
   border: 2px solid var(--border);
   background: var(--surface);
 }
 .lang-flags button {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
