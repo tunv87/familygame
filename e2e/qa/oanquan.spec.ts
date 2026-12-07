@@ -137,8 +137,13 @@ test('[UX-23] hub groups games; every game has rules and a story', async ({ brow
   await expect(mind.getByTestId('game-noitu')).toBeVisible();
   await evidence(page, 'oanquan', 'D2', 'UX-23-hub');
   for (const g of ['oanquan', 'coganh', 'caro', 'numbers', 'noitu']) {
+    // a hash change does not reload the page: wait for the last game's ❓ to go, or the click
+    // can land on it just before the new screen replaces it (and its dialog with it)
+    const help = page.getByTestId('help');
+    const prevHelp = (await help.count()) ? await help.elementHandle() : null;
     await page.goto(`/#/${g}`);
-    await page.getByTestId('help').click();
+    await prevHelp?.waitForElementState('hidden');
+    await help.click();
     await expect(page.getByTestId('help-rules'), `[UX-23] ${g} rules`).toBeVisible();
     await page.getByTestId('help-tab-story').click();
     const story = page.getByTestId('help-story');

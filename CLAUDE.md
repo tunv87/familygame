@@ -14,6 +14,9 @@ online code in `src/online/`, rules in `database.rules.json`.
   `git fetch -q origin main && git merge -q -s ours origin/main -m "Merge main (squash of #N, same tree)"`
   and stop watching the PR.
 - Never skip or disable tests; re-run a flaky CI job at most once.
+- Merge only what has no errors: every CI check on the PR's last commit is green, and no run of
+  that commit failed (a "flaky" failure counts). If one failed, even on main too, find the cause,
+  fix it in the PR and wait for green before merging.
 - When `database.rules.json` changes, tell the owner to paste it into Firebase Console.
 - Progress sheet "Familygame – Tiến độ dự án" (Google Sheet id
   `1eutkdPr7W6zX-IuyXDa9LwesCOMoXSb-a63A9uMdzaE`): tab `Công việc` (ID, Giai đoạn, Công việc,
