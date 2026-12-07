@@ -2511,7 +2511,7 @@ button.cn-die-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
+  gap: 6px;
   cursor: pointer;
   font: inherit;
 }

@@ -164,7 +164,8 @@ let buildVersion = 'unknown';
   });
 
   await run('TC-03', 'modal Hướng dẫn', async () => {
-    await go(page, '#/noitu');
+    // on a computer the mode page shows the rules beside the modes (no ❓); a game has one
+    await go(page, '#/caro/play?mode=local&size=3');
     await page.getByTestId('help').click();
     // read the dialog right away and after the opening animation: it must be solid both times
     const look = () =>

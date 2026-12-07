@@ -219,3 +219,21 @@ test('numbers: easy and medium boards also use one size', async ({ browser }) =>
     await expectUniformNumbers(a);
   }
 });
+
+test('on a computer the mode page shows the rules beside the modes, so it has no ❓ button', async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    locale: 'vi-VN',
+    storageState: SKIP_WELCOME,
+  });
+  const page = await ctx.newPage();
+  await page.goto('/#/caro');
+  await expect(page.getByTestId('poster-rules')).toBeVisible();
+  await expect(page.getByTestId('help')).toBeHidden();
+  // a game itself keeps it
+  await page.goto('/#/caro/play?mode=local&size=3');
+  await expect(page.getByTestId('help')).toBeVisible();
+  await ctx.close();
+});

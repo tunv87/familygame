@@ -293,6 +293,11 @@
     grid-column: 1 / -1;
   }
 
+  /* the rules and the story are already on the page beside the modes: no ❓ button there */
+  .screen:has(> .poster) > .topbar [data-testid='help'] {
+    display: none;
+  }
+
   /* left: the story; middle: game modes; right: how to play */
   .screen:has(> .poster) > .poster-rules {
     grid-column: 3;
