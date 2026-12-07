@@ -45,7 +45,7 @@ export function LangFlags() {
       className="lang-switch"
       data-testid="lang-switch"
       data-lang={lang}
-      aria-label={lang === 'vi' ? 'Tiếng Việt → English' : 'English → Tiếng Việt'}
+      aria-label={lang === 'vi' ? 'Đổi ngôn ngữ' : 'Change language'}
       title={next === 'vi' ? 'Tiếng Việt' : 'English'}
       onClick={() => {
         sfx.tap();
