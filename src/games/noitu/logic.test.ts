@@ -80,6 +80,25 @@ describe('[LG-21] Nối từ rules', () => {
     expect(normalize('Hoàng Thuyền')).toBe('hoàng thuyền');
   });
 
+  it('i and y after h, k, l, m, s, t are the same: "kỹ sư" = "kĩ sư", "lý do" = "lí do"', () => {
+    const d = makeDict([
+      ['kỹ sư', 'engineer', 1],
+      ['kĩ sư', 'engineer', 2],
+      ['vật lý', 'physics', 1],
+      ['lí do', 'reason', 1],
+      ['công ty', 'company', 1],
+    ]);
+    expect(d.size).toBe(4);
+    expect(d.tier('kĩ sư')).toBe(1);
+    expect(check(d, ['vật lí'], 'do')).toEqual({ ok: true, word: 'lí do' });
+    // the chain was written with y (an older app version online): still the same syllable
+    expect(check(d, ['vật lý'], 'lý do')).toEqual({ ok: true, word: 'lí do' });
+    expect(check(d, ['lý do', 'do lý'], 'do')).toEqual({ ok: false, reason: 'used' });
+    expect(d.has('công ti')).toBe(true);
+    // "quý", "thuỷ", "y tá", "bi": nothing to change
+    expect(normalize('quý báu thuỷ y tá bi')).toBe('quý báu thuỷ y tá bi');
+  });
+
   it('refuses words that break the chain, repeat, or are not in the dictionary', () => {
     expect(check(dict, ['học sinh'], '')).toEqual({ ok: false, reason: 'empty' });
     expect(check(dict, ['học sinh'], 'con mèo')).toEqual({ ok: false, reason: 'chain' });
@@ -195,7 +214,7 @@ describe('[LG-23] Nối từ word list', () => {
   const rows = (JSON.parse(readFileSync('src/games/noitu/words.json', 'utf8')) as { w: Row[] }).w;
   const real = makeDict(rows);
   it('is big enough, two syllables, with an English gloss each', () => {
-    expect(real.size).toBeGreaterThan(25000);
+    expect(real.size).toBeGreaterThan(28000);
     for (const [w, g, t, vi] of rows) {
       expect(w.split(' ')).toHaveLength(2);
       if (vi) expect(t, `${w}: Vietnamese-meaning words are accept-only (tier 3)`).toBe(3);
