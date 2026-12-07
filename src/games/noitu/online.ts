@@ -18,7 +18,7 @@ export interface NoiTuOnlineState {
   /** when the player on turn runs out of time */
   deadline: number;
   winner?: string;
-  reason?: 'timeout' | 'giveup';
+  reason?: 'timeout' | 'giveup' | 'stuck';
 }
 
 export function initialNoiTuState(
@@ -75,7 +75,7 @@ export function applyNoiTuWord(
 export function applyNoiTuLose(
   o: NoiTuOnlineState,
   uid: string,
-  reason: 'timeout' | 'giveup',
+  reason: 'timeout' | 'giveup' | 'stuck',
   now: number,
 ): NoiTuOnlineState | null {
   if (o.winner) return null;

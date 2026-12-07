@@ -239,6 +239,7 @@ export const vi = {
   ntTones: 'Gõ có dấu nhé! Từ này cần đúng dấu.',
   ntTimeout: '{name} hết giờ',
   ntGaveUp: '{name} chịu thua',
+  ntStuck: 'Hết từ: không còn từ nào bắt đầu bằng "{w}" — {name} thua',
   ntChainLen: 'chuỗi dài {n} từ',
   ntCouldSay: 'Có thể nối: {w}',
   ntHelp1:

@@ -90,7 +90,7 @@ export interface NoiTuState {
   turn: Side;
   winner: Side | null;
   /** why the loser lost */
-  reason?: 'timeout' | 'giveup';
+  reason?: 'timeout' | 'giveup' | 'stuck';
 }
 
 export type Verdict =
@@ -177,7 +177,7 @@ export function play(s: NoiTuState, word: string): NoiTuState {
 }
 
 /** The player on turn ran out of time or gave up. */
-export function lose(s: NoiTuState, reason: 'timeout' | 'giveup'): NoiTuState {
+export function lose(s: NoiTuState, reason: 'timeout' | 'giveup' | 'stuck'): NoiTuState {
   if (s.winner) return s;
   return { ...s, winner: other(s.turn), reason };
 }
