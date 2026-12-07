@@ -116,6 +116,18 @@ test('[AU-06] music is off by default, starts when switched on, survives a reloa
   await page.getByTestId('setting-music').waitFor();
   await page.mouse.click(5, 5); // browsers need a tap before audio
   await expect.poll(playing, { message: '[AU-06] music setting not kept after reload' }).toBe(true);
+  // changing the theme switches to that theme's songs at once, no reload needed
+  const song = () =>
+    page.evaluate(() => (window as unknown as { __fgSong?: () => string | null }).__fgSong?.());
+  await page.getByTestId('theme-xmas').click();
+  await expect
+    .poll(song, { message: '[AU-06] music did not follow the Christmas theme' })
+    .toMatch(/^(jingle|deck|vuichoi)$/);
+  await page.getByTestId('theme-tet').click();
+  await expect
+    .poll(song, { message: '[AU-06] music did not follow the Tết theme' })
+    .toMatch(/^(xuanve|tetque|langque)$/);
+  expect(await playing(), '[AU-06] music stopped after a theme change').toBe(true);
   await page.getByTestId('setting-music').getByRole('button', { name: 'Tắt' }).click();
   await expect.poll(playing, { message: '[AU-06] music did not stop' }).toBe(false);
 });
