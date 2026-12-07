@@ -162,7 +162,6 @@ export const vi = {
   off: 'Tắt',
   about: 'Giới thiệu',
   aboutTagline: 'Miễn phí · Không quảng cáo · Không theo dõi',
-  aboutTaglineWeb: 'Miễn phí · Không quảng cáo',
   privacy: 'Quyền riêng tư',
   welcomeTitle: 'Chào mừng! 👋',
   welcomeSub: 'Trò chơi cho cả nhà, từ bé đến ông bà.',

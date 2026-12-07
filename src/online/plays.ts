@@ -7,7 +7,6 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { createLogger } from '../lib/logger';
-import { trackGameStart } from '../lib/analytics';
 import { idToken, isOnlineConfigured, restUrl } from './firebase';
 import type { GameId } from './types';
 
@@ -41,7 +40,6 @@ const DELAY_MS = 1000;
 
 export function countPlay(game: GameId): () => void {
   const id = setTimeout(() => {
-    trackGameStart(game);
     if (!online()) return;
     addOne(game).catch((e) => log.info('play not counted', { game, e: String(e) }));
   }, DELAY_MS);

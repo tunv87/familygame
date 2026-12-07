@@ -156,7 +156,6 @@ export const en: Record<MessageKey, string> = {
   off: 'Off',
   about: 'About',
   aboutTagline: 'Free · No ads · No tracking',
-  aboutTaglineWeb: 'Free · No ads',
   privacy: 'Privacy',
   welcomeTitle: 'Welcome! 👋',
   welcomeSub: 'Games for the whole family, from kids to grandparents.',

@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { createLogger, installGlobalErrorLogging, isLeaving } from './lib/logger';
 import { isNative, restoreStorage, setupKeys, setupNative } from './lib/native';
 import { setupPwa } from './lib/pwa';
-import { setupAnalytics } from './lib/analytics';
 // Self-hosted rounded font with full Vietnamese coverage, so diacritics render the
 // same on every device (system fonts on some Windows/Android setups lack them).
 import '@fontsource/nunito/400.css';
@@ -20,7 +19,6 @@ async function main() {
   setupKeys();
   await setupNative();
   setupPwa();
-  setupAnalytics();
   createLogger('app').info('start', { version: __APP_VERSION__, built: __BUILD_TIME__ });
   // Two clearly separate looks: the iOS / Android app always keeps the phone and tablet layout;
   // only the website adds the computer layout (wide screens, mouse and keyboard).

@@ -17,7 +17,6 @@ import { loadGamesConfig } from './gameConfig';
 import { GameGate } from '../ui/GameGate';
 import { translate } from '../i18n';
 import { hideSplash, setStatusBarTheme } from '../lib/native';
-import { trackPage } from '../lib/analytics';
 
 // Each game is its own download, fetched when it is opened (a hidden game is never loaded).
 const CaroLocal = lazyGame(
@@ -85,10 +84,7 @@ const log = createLogger('nav');
 
 function RouteLogger() {
   const loc = useLocation();
-  useEffect(() => {
-    log.info('route', { path: loc.pathname + loc.search });
-    trackPage(loc.pathname);
-  }, [loc]);
+  useEffect(() => log.info('route', { path: loc.pathname + loc.search }), [loc]);
   return null;
 }
 

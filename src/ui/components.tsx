@@ -27,7 +27,7 @@ export function TopBar({
   noBack,
   left,
 }: {
-  title: string;
+  title: ReactNode;
   noBack?: boolean;
   left?: ReactNode;
   onBack?: () => void;

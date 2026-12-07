@@ -14,11 +14,6 @@ because it is adapted from:
   players, never offered by the game.
 - Word commonness ranks computed from **FrequencyWords** by Hermit Dave
   (https://github.com/hermitdave/FrequencyWords, content CC BY-SA 4.0). Only the ranks are used.
-- **Hồ Ngọc Đức's word lists** (Free Vietnamese Dictionary Project, GPL, via
-  https://github.com/duyet/vietnamese-wordlist) are used **only as a check** when building:
-  a Vietnamese Wiktionary word with no part of speech is kept only if this second dictionary
-  also has it, and English-Wiktionary words on its list of common words are marked common.
-  No words or meanings are copied from it.
 - About 300 everyday words and a hand-picked list of about 900 words for children, with English
   glosses where Wiktionary has none, written for this project (`scripts/noitu-extra.py`,
   `scripts/noitu-kids.py`).

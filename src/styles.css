@@ -2501,31 +2501,46 @@ button.cn-die-btn {
   min-width: var(--tap);
   justify-content: flex-end;
 }
-.lang-flags {
-  display: flex;
-  gap: 2px;
-}
-.lang-flags button {
-  width: 44px;
-  height: 44px;
+.lang-switch {
+  flex: none;
+  width: 48px;
   padding: 0;
   border: 0;
   background: transparent;
-  display: grid;
-  place-items: center;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   cursor: pointer;
+  font: inherit;
 }
-.lang-flags svg {
-  width: 32px;
-  height: 32px;
+.lang-switch svg {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 0 0 2px var(--border);
-  opacity: 0.45;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--border);
 }
-.lang-flags button[aria-pressed='true'] svg {
-  opacity: 1;
-  box-shadow: 0 0 0 3px var(--primary);
+.lang-switch span {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* home title: at most two even lines on phones ("Trò chơi / gia đình"); the theme decoration
+   beside it is left out on narrow screens */
+.screen.hub > .topbar h1 {
+  font-size: clamp(1em, 5.6vw, 1.3em);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+@media (max-width: 520px) {
+  .title-deco {
+    display: none;
+  }
 }
 
 /* ---------- feedback button + contact sheet ---------- */

@@ -1,5 +1,4 @@
 import { useT } from '../i18n';
-import { analyticsEnabled } from '../lib/analytics';
 import { TopBar } from '../ui/components';
 import privacy from './privacy.json';
 import { useSettings } from './settings';
@@ -14,7 +13,7 @@ export function AboutScreen() {
       <div className="center">
         <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={96} height={96} />
         <h2 style={{ margin: 0 }}>{t('appName')}</h2>
-        <div className="muted">{t(analyticsEnabled() ? 'aboutTaglineWeb' : 'aboutTagline')}</div>
+        <div className="muted">{t('aboutTagline')}</div>
         <div className="muted" style={{ fontSize: 14 }}>
           v{__APP_VERSION__}
         </div>

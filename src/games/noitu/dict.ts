@@ -1,7 +1,7 @@
 /** Loads the word list only when Nối từ is opened (it is the biggest asset of the app). */
 import { useEffect, useState } from 'react';
 import { createLogger, isLeaving } from '../../lib/logger';
-import { makeDict, normalize, type Dict, type Row } from './logic';
+import { makeDict, type Dict, type Row } from './logic';
 
 const log = createLogger('noitu-dict');
 
@@ -19,8 +19,7 @@ export function loadDict(): Promise<Loaded> {
         const rows = (m.default as { w: Row[] }).w;
         const dict = makeDict(rows);
         log.info('dictionary loaded', { words: dict.size });
-        // one spelling per word (hoà / hòa, lý / lí are merged by the dictionary)
-        return { dict, words: [...new Set(rows.map((r) => normalize(r[0])))] };
+        return { dict, words: rows.map((r) => r[0]) };
       })
       .catch((e) => {
         cache = null; // let a later visit retry

@@ -29,13 +29,10 @@ export interface Dict {
 const TONE = '[\u0300\u0301\u0303\u0309\u0323]';
 const OLD_OA = new RegExp(`o(${TONE})([ae])(?=\\s|$)`, 'g');
 const OLD_UY = new RegExp(`u(${TONE})y(?=\\s|$)`, 'g');
-/** "kỹ", "lý", "mỹ", "sỹ", "tỷ", "hy": the same syllables as "kĩ", "lí", "mĩ", "sĩ", "tỉ", "hi". */
-const Y_AFTER = /(^|\s)([hklmst])y(\p{M}?)(?=\s|$)/gu;
 
 /**
- * Lower case, single spaces, and one spelling for the accepted variants:
- * tone placement "hòa" / "hoà", "thủy" / "thuỷ", and i / y after h, k, l, m, s, t
- * ("kỹ sư" / "kĩ sư", "lý do" / "lí do", school books write i). Both are correct Vietnamese.
+ * Lower case, single spaces, and one spelling for the two accepted tone placements:
+ * "hòa" / "hoà", "thủy" / "thuỷ" are the same word (both are correct Vietnamese).
  */
 export const normalize = (s: string) =>
   s
@@ -45,7 +42,6 @@ export const normalize = (s: string) =>
     .replace(/\s+/g, ' ')
     .replace(OLD_OA, 'o$2$1')
     .replace(OLD_UY, 'uy$1')
-    .replace(Y_AFTER, '$1$2i$3')
     .normalize('NFC');
 
 /** Removes tones and marks: "Viên" → "vien", "đường" → "duong". */
@@ -99,7 +95,7 @@ export type Verdict =
 
 /** Words that can follow the chain now (not used yet). */
 export function options(dict: Dict, chain: readonly string[]): string[] {
-  const used = new Set(chain.map(normalize));
+  const used = new Set(chain);
   return dict.from(last(chain[chain.length - 1])).filter((w) => !used.has(w));
 }
 
@@ -110,13 +106,13 @@ export function options(dict: Dict, chain: readonly string[]): string[] {
 export function check(dict: Dict, chain: readonly string[], input: string): Verdict {
   const s = normalize(input);
   if (!s) return { ok: false, reason: 'empty' };
-  const prev = last(normalize(chain[chain.length - 1]));
+  const prev = last(chain[chain.length - 1]);
   const parts = s.split(' ');
   if (parts.length > 2) return { ok: false, reason: 'unknown' };
   if (parts.length === 2 && parts[0] !== prev) return { ok: false, reason: 'chain' };
   const second = parts[parts.length - 1];
   const word = `${prev} ${second}`;
-  if (chain.some((w) => normalize(w) === word)) return { ok: false, reason: 'used' };
+  if (chain.includes(word)) return { ok: false, reason: 'used' };
   if (dict.has(word)) return { ok: true, word };
   // a real word with the tone marks missing or wrong: tell them, but don't give it away
   if (dict.from(prev).some((w) => plain(last(w)) === plain(second)))
