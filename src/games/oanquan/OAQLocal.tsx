@@ -13,8 +13,6 @@ import {
   TopBar,
   useBackHandler,
 } from '../../ui/components';
-import { RxRow, useBotReactions } from '../BotReactions';
-import { RxBubble } from '../../online/Reactions';
 import { chooseOAQMove, type OAQLevel } from './ai';
 import { OAQ_HELP, OAQ_STORY } from './help';
 import { OAQBoard, dirFor } from './OAQBoard';
@@ -131,7 +129,6 @@ export function OAQLocal() {
       ? [profile.name || t('you'), t('caroComputer')]
       : [t('caroPlayer1'), t('caroPlayer2')];
   const avatars: [string, string] = mode === 'solo' ? [profile.avatar, '🤖'] : ['🙂', '😎'];
-  const rx = useBotReactions(mode === 'solo' ? ['bot'] : []);
   const aiTurn = mode === 'solo' && !state.winner && state.turn === 2;
   const busy = sowing.animating;
   const { selected, playable, tap } = useOAQSelection(state, !state.winner && !aiTurn && !busy);
@@ -243,15 +240,12 @@ export function OAQLocal() {
             <span className="score" data-testid={side === 1 ? 'me-score' : 'opp-score'}>
               {shownScore[side - 1]}
             </span>
-            {mode === 'solo' && <RxBubble r={rx.of(side === 1 ? 'me' : 'bot')} />}
           </div>
         ))}
       </div>
-      <RxRow on={mode === 'solo'} onSend={rx.send}>
-        <div className="status-line" data-testid="status">
-          {status}
-        </div>
-      </RxRow>
+      <div className="status-line" data-testid="status">
+        {status}
+      </div>
       <div className="numbers-toast" data-testid="oaq-message">
         {message}
       </div>

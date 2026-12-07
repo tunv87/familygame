@@ -67,32 +67,3 @@ test('[UX-38] Tìm số online: the 😊 button sits in the score bar and works 
   expect([...a.errors, ...b.errors], '[UX-38] errors').toEqual([]);
   for (const p of [a, b]) await p.ctx.close();
 });
-
-test('[UX-38] playing the computer: the 😊 button is there and the computer answers', async ({
-  browser,
-}) => {
-  const a = await openApp(browser, { name: 'Bé Na' });
-  await a.page.setViewportSize({ width: 390, height: 844 });
-  for (const path of [
-    '/#/cangua/play?mode=solo&bots=3',
-    '/#/caro/play?mode=solo&size=3&level=easy',
-    '/#/oanquan/play?mode=solo&level=easy',
-  ]) {
-    await a.page.goto(path);
-    await a.page.getByTestId('rx-open').click();
-    await a.page.getByTestId('rx-like').click();
-    await expect(a.page.getByTestId('rx-bubble'), `[UX-38] ${path}: own bubble`).toHaveCount(1);
-    // the computer answers under its own card, a moment later
-    await expect(a.page.getByTestId('rx-bubble'), `[UX-38] ${path}: no answer`).toHaveCount(2, {
-      timeout: 4_000,
-    });
-    if (path.includes('cangua')) await evidence(a.page, 'solo', 'D2', 'UX-38-bot');
-    await expect(a.page.getByTestId('rx-bubble')).toHaveCount(0, { timeout: 6_000 });
-  }
-  // two people on one device: no button
-  await a.page.goto('/#/caro/play?mode=local&size=3');
-  await a.page.getByTestId('status').waitFor();
-  await expect(a.page.getByTestId('rx-open')).toHaveCount(0);
-  expect(a.errors, '[UX-38] errors').toEqual([]);
-  await a.ctx.close();
-});

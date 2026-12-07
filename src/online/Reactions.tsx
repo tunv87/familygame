@@ -77,12 +77,8 @@ export function ReactionsProvider({ room, children }: { room: Room; children: Re
 
 /** The bubble under a player's card. */
 export function ReactionBubble({ player }: { player?: RoomPlayer }) {
-  return <RxBubble r={useReactionOf(player)} />;
-}
-
-/** A reaction bubble (put it inside a `.player` card). */
-export function RxBubble({ r }: { r: { id: ReactionId; at: number } | null | undefined }) {
   const t = useT();
+  const r = useReactionOf(player);
   if (!r) return null;
   return (
     <span className="rx-bubble" key={r.at} data-testid="rx-bubble" data-rx={r.id}>
@@ -94,17 +90,6 @@ export function RxBubble({ r }: { r: { id: ReactionId; at: number } | null | und
 
 /** 😊 button for players: opens the tray of reactions. */
 export function ReactionButton({ code, uid }: { code: string; uid: string }) {
-  return (
-    <ReactionPicker
-      onSend={(id) => {
-        sendReaction(code, uid, id).catch((e) => log.warn('send failed', String(e)));
-      }}
-    />
-  );
-}
-
-/** The 😊 button and its tray; `onSend` gets at most one reaction every COOLDOWN_MS. */
-export function ReactionPicker({ onSend }: { onSend: (id: ReactionId) => void }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const last = useRef(0);
@@ -115,7 +100,7 @@ export function ReactionPicker({ onSend }: { onSend: (id: ReactionId) => void })
     last.current = Date.now();
     setCooling(true);
     window.setTimeout(() => setCooling(false), COOLDOWN_MS);
-    onSend(id);
+    sendReaction(code, uid, id).catch((e) => log.warn('send failed', String(e)));
   };
   return (
     <div className="rx-wrap">

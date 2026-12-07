@@ -2911,18 +2911,3 @@ button.cn-die-btn {
   background: var(--surface);
   border: 2px solid var(--primary);
 }
-
-/* games against the computer: the 😊 button at the end of the status line */
-.rx-row {
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) 38px;
-  align-items: center;
-  gap: 4px;
-}
-
-.rx-row .rx-btn {
-  width: 38px;
-  height: 38px;
-  font-size: 1.1em;
-  box-shadow: none;
-}

@@ -15,8 +15,6 @@ import {
   TopBar,
   useBackHandler,
 } from '../../ui/components';
-import { RxRow, useBotReactions } from '../BotReactions';
-import { RxBubble } from '../../online/Reactions';
 import { chooseNoiTuWord, type NoiTuLevel } from './ai';
 import { useDict, type Loaded } from './dict';
 import { NOITU_HELP, NOITU_STORY } from './help';
@@ -80,7 +78,6 @@ function Game({ loaded }: { loaded: Loaded }) {
       ? [profile.name || t('you'), t('caroComputer')]
       : [t('caroPlayer1'), t('caroPlayer2')];
   const avatars: [string, string] = mode === 'solo' ? [profile.avatar, '🤖'] : ['🙂', '😎'];
-  const rx = useBotReactions(mode === 'solo' ? ['bot'] : []);
   const aiTurn = mode === 'solo' && !state.winner && state.turn === 2;
 
   const answer = useCallback(
@@ -186,16 +183,13 @@ function Game({ loaded }: { loaded: Loaded }) {
               })}
             </span>
             <span className="score with-note">{score[side - 1]}</span>
-            {mode === 'solo' && <RxBubble r={rx.of(side === 1 ? 'me' : 'bot')} />}
           </div>
         ))}
       </div>
       <TimerBar left={left} total={seconds} />
-      <RxRow on={mode === 'solo'} onSend={rx.send}>
-        <div className="status-line" data-testid="status">
-          {status}
-        </div>
-      </RxRow>
+      <div className="status-line" data-testid="status">
+        {status}
+      </div>
       <Chain dict={dict} chain={state.chain} sideOf={sideOf} avatars={avatars} />
       <AnswerBox
         dict={dict}
