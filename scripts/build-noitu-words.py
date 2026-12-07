@@ -12,7 +12,15 @@ Inputs (downloaded by hand, not committed):
      Adds words the English Wiktionary lacks, with Vietnamese meanings (tier 3: accepted from
      players, used only by the hard computer).
 
-Usage: python3 scripts/build-noitu-words.py kaikki-vi.jsonl vi_50k.txt [kaikki-viwiktionary.jsonl]
+  4. (optional) a folder with Hồ Ngọc Đức's word lists Viet11K.txt and Viet74K.txt
+     (https://github.com/duyet/vietnamese-wordlist, GPL). Used ONLY as a check, nothing from them
+     is copied into words.json:
+       - a Vietnamese Wiktionary word whose part of speech Wiktionary left blank is kept only
+         when this second, independent dictionary also lists it;
+       - an English-Wiktionary word that the syllable ranking calls rare (tier 3) but that is on
+         the list of the ~11 000 most common words becomes tier 2, so the computer uses it.
+
+Usage: python3 scripts/build-noitu-words.py kaikki-vi.jsonl vi_50k.txt [kaikki-viwiktionary.jsonl [hnd-folder]]
 
 Output: {"w": [[word, gloss, tier, (1 if the gloss is Vietnamese)], ...]} where tier 0 = for children, 1 = very common,
 2 = common, 3 = rare.
@@ -23,6 +31,7 @@ import json, re, sys, unicodedata
 
 src, freq_path = sys.argv[1], sys.argv[2]
 viwikt = sys.argv[3] if len(sys.argv) > 3 else None
+hnd = sys.argv[4] if len(sys.argv) > 4 else None
 OUT = 'src/games/noitu/words.json'
 
 VI = re.compile(r'^[a-zàáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]+$')
@@ -55,6 +64,24 @@ for i, line in enumerate(open(freq_path, encoding='utf-8')):
 def tier(word):
     r = max(freq.get(s, 10**9) for s in word.split(' '))
     return 1 if r < 1500 else 2 if r < 5000 else 3
+
+
+def canon(s):
+    """The game's own spelling key (src/games/noitu/logic.ts normalize): hoà / hòa, lý / lí."""
+    s = unicodedata.normalize('NFD', s.strip().lower())
+    s = re.sub(r'o([\u0300\u0301\u0303\u0309\u0323])([ae])(?=\s|$)', r'o\2\1', s)
+    s = re.sub(r'u([\u0300\u0301\u0303\u0309\u0323])y(?=\s|$)', r'uy\1', s)
+    s = re.sub(r'(^|\s)([hklmst])y([\u0300\u0301\u0303\u0309\u0323]?)(?=\s|$)', r'\1\2i\3', s)
+    return unicodedata.normalize('NFC', s)
+
+
+def hnd_list(name):
+    if not hnd:
+        return set()
+    return {canon(l) for l in open(f'{hnd}/{name}', encoding='utf-8') if len(l.split()) == 2}
+
+
+HND_ALL, HND_COMMON = hnd_list('Viet74K.txt'), hnd_list('Viet11K.txt')
 
 
 words = {}
@@ -90,6 +117,8 @@ for line in open(src, encoding='utf-8'):
         gloss = gloss[:46].rsplit(' ', 1)[0].rstrip(',;') + '…'
     # spelling variants are accepted from players but never offered by the computer
     t = 3 if variant else tier(w)
+    if t == 3 and not variant and canon(w) in HND_COMMON and not tags & OLD_TAGS:
+        t = 2
     if w not in words or t < words[w][1]:
         words[w] = (gloss, t)
 
@@ -102,11 +131,6 @@ for w, g in import_module('noitu-extra').EXTRA:
 
 # words for children (scripts/noitu-kids.py): tier 0, used first by the easy computer,
 # hints and opening words. Matched across both tone placements (hoà / hòa).
-def canon(s):
-    s = unicodedata.normalize('NFD', s.lower())
-    s = re.sub(r'o([\u0300\u0301\u0303\u0309\u0323])([ae])(?=\s|$)', r'o\2\1', s)
-    s = re.sub(r'u([\u0300\u0301\u0303\u0309\u0323])y(?=\s|$)', r'uy\1', s)
-    return unicodedata.normalize('NFC', s)
 
 
 kids = import_module('noitu-kids')
@@ -129,18 +153,32 @@ VI_BAD = re.compile(r'giao cấu|giao hợp|dâm|tình dục|sinh dục|mại d�
                     r'cờ bạc|đánh bạc|cá độ|rượu|say rượu|lõa lồ|khoả thân|khỏa thân|vú|hậu môn|'
                     r'phân người|nước tiểu|đái|ỉa|bom|súng|vũ khí|hiếp|ngoại tình|vợ lẽ|nàng hầu|'
                     r'thái giám|hoạn quan|nô lệ|kì thị|kỳ thị', re.I)
+VI_ABBR = re.compile(r'\b(vchg|pht|đph|kng|thgt|trtr|ph\.ng|cv|nh|đg|tt|dt|đt|lóng)\b\s*[.,]', re.I)
 VI_OLD_TAGS = OLD_TAGS | {'historical', 'colloquial', 'slang', 'Internet', 'uncommon',
                           'alt-of', 'form-of', 'no-gloss'}
 vi_rows = 0
 if viwikt:
-    have = {canon(w) for w in words}
+    have = {}
+    for w in words:
+        have.setdefault(canon(w), []).append(w)
+    POINTER = re.compile(r'(alternative|misspelling|nonstandard|obsolete|archaic) (form|spelling|letter)', re.I)
+
+    def pointer(k):
+        return words[k][1] == 3 and POINTER.match(words[k][0])
+
+    def taken(w):
+        """A spelling of it is already in with a real meaning (not just "alternative spelling of")."""
+        return any(not pointer(k) for k in have.get(canon(w), []))
+
     for line in open(viwikt, encoding='utf-8'):
         e = json.loads(line)
         w = unicodedata.normalize('NFC', e.get('word', '').strip()).lower()
         parts = w.split(' ')
-        if len(parts) != 2 or not all(VI.match(p) for p in parts) or canon(w) in have:
+        if len(parts) != 2 or not all(VI.match(p) for p in parts) or taken(w):
             continue
-        if e.get('pos', '') in BAD_POS | {'unknown'} or set(parts) & BAD_SYLLABLES or w in BAD_WORDS:
+        if e.get('pos', '') in BAD_POS or set(parts) & BAD_SYLLABLES or w in BAD_WORDS:
+            continue
+        if e.get('pos', '') == 'unknown' and canon(w) not in HND_ALL:
             continue
         senses = [x for x in e.get('senses', []) if x.get('glosses')]
         if not senses:
@@ -155,14 +193,21 @@ if viwikt:
         marker = re.match(r'^\(([^)]*)\)\s*', g)
         if marker and (VI_OLD.search(marker.group(1)) or 'xem từ nguyên' in marker.group(1)):
             continue
+        # words without a part of speech (confirmed by Hồ Ngọc Đức's list) are checked harder:
+        # "(cũ)", "(thgt)" anywhere, or old dictionary abbreviations left in the text ("Pht. , vchg")
+        if e.get('pos', '') == 'unknown' and (
+                any(VI_OLD.search(m) for m in re.findall(r'\(([^)]*)\)', g)) or VI_ABBR.search(g)):
+            continue
         g = re.sub(r'^\([^)]*\)\s*', '', g).strip().lstrip('.,;: ').rstrip('.')
         g = g[:1].upper() + g[1:]
         if len(g) < 3 or g.lower().startswith(('như ', 'xem ', 'x. ')):
             continue
         if len(g) > 48:
             g = g[:46].rsplit(' ', 1)[0].rstrip(',;') + '…'
+        for k in have.get(canon(w), []):  # replaces "alternative spelling of …" with a real meaning
+            del words[k]
         words[w] = (g, 3, 1)
-        have.add(canon(w))
+        have[canon(w)] = [w]
         vi_rows += 1
     print('vi.wiktionary words added:', vi_rows, file=sys.stderr)
 
