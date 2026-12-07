@@ -7,6 +7,7 @@ import type { GameId } from '../online/types';
 import { sfx } from '../lib/sound';
 import { useTheme } from '../app/theme';
 import { pushBackHandler } from '../lib/native';
+import { LangFlags } from './LangFlags';
 
 /** While mounted (and `active`), the Android back button calls `handler` instead of going back. */
 export function useBackHandler(handler: () => void, active = true) {
@@ -53,7 +54,10 @@ export function TopBar({
         (left ?? <span style={{ width: 'var(--tap)' }} />)
       )}
       <h1 onClick={onTitleTap}>{title}</h1>
-      {right ?? <span style={{ width: 'var(--tap)' }} />}
+      <div className="topbar-right">
+        <LangFlags />
+        {right}
+      </div>
     </header>
   );
 }
@@ -115,8 +119,20 @@ export function Card({
 }
 
 export function Modal({ children, onClose }: { children: ReactNode; onClose?: () => void }) {
+  // Close on a tap that both starts and ends on the dim background: the tap that opened the
+  // dialog (or a drag out of it) must not close it again straight away.
+  const downOnBackdrop = useRef(false);
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="modal-backdrop"
+      onPointerDown={(e) => (downOnBackdrop.current = e.target === e.currentTarget)}
+      onClick={(e) => {
+        if (e.target === e.currentTarget && downOnBackdrop.current) onClose?.();
+        downOnBackdrop.current = false;
+      }}
+      role="dialog"
+      aria-modal="true"
+    >
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         {children}
       </div>

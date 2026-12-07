@@ -12,6 +12,7 @@ import { setSettings, useProfile, useSettings } from './settings';
 import { useTheme } from './theme';
 import { Welcome, needsWelcome } from './Welcome';
 import { unlockDevTools } from './devtools';
+import { FeedbackButton } from './Feedback';
 
 export function Hub() {
   const t = useT();
@@ -90,6 +91,7 @@ export function Hub() {
           </section>
         );
       })}
+      {!welcome && <FeedbackButton />}
       {welcome && <Welcome onDone={() => setWelcome(false)} />}
       <div className="grow" />
       {/* phones: play count and "join a room" at the bottom; computers: a welcome banner on top */}
