@@ -1,11 +1,11 @@
 {
   "vi": {
     "title": "Chính sách quyền riêng tư",
-    "updated": "Cập nhật: 06/12/2026",
+    "updated": "Cập nhật: 07/12/2026",
     "sections": [
       [
         "Tóm tắt",
-        "Không quảng cáo, không mua trong ứng dụng, không cần tài khoản. Chúng tôi không theo dõi bạn và không bán dữ liệu cho ai."
+        "Không quảng cáo, không mua trong ứng dụng, không cần tài khoản. Ứng dụng iOS/Android không theo dõi bạn. Chúng tôi không bán dữ liệu cho ai."
       ],
       [
         "Chơi một mình và chơi cùng máy",
@@ -26,16 +26,16 @@
     ],
     "technical": [
       "Chi tiết kỹ thuật",
-      "Phòng chơi online dùng dịch vụ Google Firebase (Realtime Database, đăng nhập ẩn danh). Mỗi máy có một mã ẩn danh ngẫu nhiên, không gắn với tên thật, email hay số điện thoại. Dữ liệu được mã hoá khi truyền. Từ được đề xuất trong Nối từ được lưu trong Firebase (chỉ từ và thời điểm gửi). Bộ đếm lượt chơi chỉ là một con số cho mỗi game. Góp ý được lưu trong Firebase (nội dung, ngôn ngữ và thời điểm gửi)."
+      "Phòng chơi online dùng dịch vụ Google Firebase (Realtime Database, đăng nhập ẩn danh). Mỗi máy có một mã ẩn danh ngẫu nhiên, không gắn với tên thật, email hay số điện thoại. Dữ liệu được mã hoá khi truyền. Từ được đề xuất trong Nối từ được lưu trong Firebase (chỉ từ và thời điểm gửi). Bộ đếm lượt chơi chỉ là một con số cho mỗi game. Góp ý được lưu trong Firebase (nội dung, ngôn ngữ và thời điểm gửi). Riêng trang web trochoigiadinh.com dùng Google Analytics để đếm lượt truy cập ẩn danh (trang được mở, game được chơi, loại máy, quốc gia); không dùng cho quảng cáo. App iOS/Android không dùng Google Analytics."
     ]
   },
   "en": {
     "title": "Privacy Policy",
-    "updated": "Updated: 6 Dec 2026",
+    "updated": "Updated: 7 Dec 2026",
     "sections": [
       [
         "Summary",
-        "No ads, no in-app purchases, no account needed. We don't track you and never sell data."
+        "No ads, no in-app purchases, no account needed. The iOS/Android app does not track you. We never sell data."
       ],
       [
         "Playing alone or on one device",
@@ -56,7 +56,7 @@
     ],
     "technical": [
       "Technical details",
-      "Online rooms use Google Firebase (Realtime Database and anonymous sign-in). Each device gets a random anonymous ID that is not linked to a real name, email or phone number. Data is encrypted in transit. Words suggested in Word Chain are stored in Firebase (the word and the time only). The play counter is just one number per game. Feedback is stored in Firebase (the text, language and time only)."
+      "Online rooms use Google Firebase (Realtime Database and anonymous sign-in). Each device gets a random anonymous ID that is not linked to a real name, email or phone number. Data is encrypted in transit. Words suggested in Word Chain are stored in Firebase (the word and the time only). The play counter is just one number per game. Feedback is stored in Firebase (the text, language and time only). The trochoigiadinh.com website (not the iOS/Android app) uses Google Analytics to count visits anonymously (pages opened, games played, device type, country); it is not used for ads."
     ]
   }
 }
