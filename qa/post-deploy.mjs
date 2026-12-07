@@ -310,7 +310,9 @@ let buildVersion = 'unknown';
     // theme switch both ways
     await go(page, '#/');
     await page.getByTestId('theme-toggle').click();
-    await page.getByTestId('theme-toggle').click();
+    for (const id of ['cute', 'tet', 'xmas', 'classic'])
+      await page.getByTestId(`theme-${id}`).click();
+    await page.getByTestId('theme-done').click();
     await go(page, '#/debug');
     const log = await page.locator('.log-view').innerText();
     const bad = log.split('\n').filter((l) => /\b(ERROR|error)\b/.test(l) && !/^ua:/.test(l));

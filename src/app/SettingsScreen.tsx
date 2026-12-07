@@ -2,10 +2,11 @@ import { useNavigate } from 'react-router-dom';
 import { isNative } from '../lib/native';
 import { useT } from '../i18n';
 import { Avatar, ProfileModal, TopBar } from '../ui/components';
-import { setSettings, useProfile, useSettings, type Lang, type ThemeId } from './settings';
+import { setSettings, useProfile, useSettings, type Lang } from './settings';
 import { useState } from 'react';
 import { devToolsUnlocked } from './devtools';
 import { FeedbackModal } from './Feedback';
+import { ThemePicker } from './ThemePicker';
 
 function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
   const t = useT();
@@ -45,20 +46,9 @@ export function SettingsScreen() {
         <span>👨‍👩‍👧 {t('family')}</span>
         <span>🏆 ›</span>
       </button>
-      <div className="setting-row">
+      <div className="setting-block" data-testid="setting-theme">
         <span>🎨 {t('theme')}</span>
-        <div className="segmented">
-          {(['classic', 'cute'] as ThemeId[]).map((theme) => (
-            <button
-              key={theme}
-              aria-pressed={s.theme === theme}
-              data-testid={`theme-${theme}`}
-              onClick={() => setSettings({ theme })}
-            >
-              {theme === 'classic' ? t('themeClassic') : t('themeCute')}
-            </button>
-          ))}
-        </div>
+        <ThemePicker />
       </div>
       <div className="setting-row">
         <span>🔊 {t('sound')}</span>

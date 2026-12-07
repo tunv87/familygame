@@ -2,14 +2,15 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GAMES, GROUPS } from '../games/registry';
 import { useT } from '../i18n';
-import { Card, TopBar } from '../ui/components';
+import { Card, Modal, TopBar } from '../ui/components';
 import { ModeChips } from '../ui/GamePoster';
 import { PlayCount } from '../ui/PlayCount';
 import { gameStatus, getGamesConfig, useGamesConfig } from './gameConfig';
 import { usePrefetchGames } from './lazyGames';
 import { useFamily } from './family';
-import { setSettings, useProfile, useSettings } from './settings';
+import { useProfile } from './settings';
 import { useTheme } from './theme';
+import { ThemePicker } from './ThemePicker';
 import { Welcome, needsWelcome } from './Welcome';
 import { unlockDevTools } from './devtools';
 import { FeedbackButton } from './Feedback';
@@ -17,7 +18,6 @@ import { FeedbackButton } from './Feedback';
 export function Hub() {
   const t = useT();
   const navigate = useNavigate();
-  const settings = useSettings();
   const theme = useTheme();
   const config = useGamesConfig();
   const { family } = useFamily();
@@ -25,6 +25,7 @@ export function Hub() {
   usePrefetchGames((g) => gameStatus(getGamesConfig(), g) !== 'hidden');
   const taps = useRef<number[]>([]);
   const [welcome, setWelcome] = useState(needsWelcome);
+  const [themeOpen, setThemeOpen] = useState(false);
   // Hidden shortcut: tap the title 5 times quickly to open the debug log (and show its button
   // in Settings from then on).
   const onTitleTap = () => {
@@ -41,12 +42,12 @@ export function Hub() {
         noBack
         left={
           <button
-            className="icon-btn"
-            aria-label={t('theme')}
+            className="icon-btn theme-btn"
+            aria-label={`${t('theme')}: ${t(theme.label)}`}
             data-testid="theme-toggle"
-            onClick={() => setSettings({ theme: settings.theme === 'cute' ? 'classic' : 'cute' })}
+            onClick={() => setThemeOpen(true)}
           >
-            {settings.theme === 'cute' ? '🎨' : '🎀'}
+            🎨<span className="theme-btn-now">{theme.pickEmoji}</span>
           </button>
         }
         title={`${theme.titleEmoji} ${t('appName')} ${theme.titleEmoji}`.trim()}
@@ -93,6 +94,15 @@ export function Hub() {
       })}
       {!welcome && <FeedbackButton />}
       {welcome && <Welcome onDone={() => setWelcome(false)} />}
+      {themeOpen && (
+        <Modal onClose={() => setThemeOpen(false)}>
+          <h2 data-testid="theme-sheet">{t('themePickTitle')}</h2>
+          <ThemePicker />
+          <button className="btn" onClick={() => setThemeOpen(false)} data-testid="theme-done">
+            ✔️ {t('close')}
+          </button>
+        </Modal>
+      )}
       <div className="grow" />
       {/* phones: play count and "join a room" at the bottom; computers: a welcome banner on top */}
       <div className="hub-hero">

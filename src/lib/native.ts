@@ -134,12 +134,11 @@ export function hideSplash() {
   if (isNative) void SplashScreen.hide({ fadeOutDuration: 250 }).catch(() => {});
 }
 
-export function setStatusBarTheme(theme: 'classic' | 'cute') {
+/** `bg` is the theme's page background colour (Android status bar). */
+export function setStatusBarTheme(bg: string) {
   if (!isNative) return;
   void StatusBar.setStyle({ style: Style.Light }).catch(() => {});
   if (platform === 'android') {
-    void StatusBar.setBackgroundColor({ color: theme === 'cute' ? '#fff0f7' : '#fff8e7' }).catch(
-      () => {},
-    );
+    void StatusBar.setBackgroundColor({ color: bg }).catch(() => {});
   }
 }

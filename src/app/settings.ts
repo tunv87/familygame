@@ -2,7 +2,8 @@ import { useSyncExternalStore } from 'react';
 import { load, save } from '../lib/storage';
 
 export type Lang = 'vi' | 'en';
-export type ThemeId = 'classic' | 'cute';
+export type ThemeId = 'classic' | 'cute' | 'tet' | 'xmas';
+export const THEME_IDS: readonly ThemeId[] = ['classic', 'cute', 'tet', 'xmas'];
 
 export interface Settings {
   /** game sound effects */
@@ -59,7 +60,7 @@ export function cleanSettings(s: Settings): Settings {
     music: bool(s.music, false),
     bigText: bool(s.bigText, false),
     lang: pick(s.lang, ['vi', 'en'] as const, detectLang()),
-    theme: pick(s.theme, ['classic', 'cute'] as const, 'classic'),
+    theme: pick(s.theme, THEME_IDS, 'classic'),
   };
 }
 

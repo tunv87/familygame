@@ -6,6 +6,7 @@
  * couple of minutes. Off by default (Settings → Nhạc nền); pauses while the app is hidden.
  */
 import { getSettings } from '../app/settings';
+import { THEMES } from '../app/theme';
 import { SONGS, composeBar, songsFor, type Note, type Song } from './musicScore';
 import { audioContext } from './sound';
 
@@ -241,7 +242,7 @@ export function startMusic() {
   master.gain.value = 0.55;
   master.connect(a.destination);
   // a different first song each time, from the ones that suit the theme
-  const list = songsFor(getSettings().theme);
+  const list = songsFor(THEMES[getSettings().theme].soundSet);
   songs = list;
   songIndex = Math.floor(Math.random() * list.length);
   nextTime = a.currentTime + 0.1;

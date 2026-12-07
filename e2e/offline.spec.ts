@@ -57,6 +57,11 @@ test('leaving a local caro game mid-way asks first', async ({ page }) => {
 test('cute theme: toggle from the hub, persists, and changes caro marks', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('theme-toggle').click();
+  await expect(page.getByTestId('theme-classic')).toHaveAttribute('aria-checked', 'true');
+  await page.getByTestId('theme-cute').click();
+  await expect(page.getByTestId('theme-cute')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByTestId('theme-cute')).toContainText('Đang dùng');
+  await page.getByTestId('theme-done').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'cute');
   await page.screenshot({ path: 'test-results/screens/cute-hub.png' });
   await page.reload();
@@ -70,3 +75,23 @@ test('cute theme: toggle from the hub, persists, and changes caro marks', async 
   await page.getByTestId('theme-classic').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'classic');
 });
+
+for (const [id, x, o] of [
+  ['tet', '🧧', '🌼'],
+  ['xmas', '🎄', '⛄'],
+] as const) {
+  test(`${id} theme: picked in settings, marked "in use", changes caro marks`, async ({ page }) => {
+    await page.goto('/#/settings');
+    await page.getByTestId(`theme-${id}`).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', id);
+    await expect(page.getByTestId(`theme-${id}`)).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByTestId('theme-classic')).toHaveAttribute('aria-checked', 'false');
+    await page.screenshot({ path: `test-results/screens/${id}-settings.png` });
+    await page.goto('/');
+    await page.screenshot({ path: `test-results/screens/${id}-hub.png` });
+    await page.goto('/#/caro/play?mode=local&size=3');
+    for (const i of [0, 4]) await page.getByTestId(`cell-${i}`).click();
+    await expect(page.getByTestId('cell-0')).toHaveText(x);
+    await expect(page.getByTestId('cell-4')).toHaveText(o);
+  });
+}
