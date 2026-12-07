@@ -74,10 +74,15 @@ test('[UX-03] every screen has a way back or out', async ({ browser }) => {
     await page.goto(r);
     await page.reload();
     await settle(page);
-    const ways = await page
+    const way = page
       .locator('[aria-label="Quay lại"], [data-testid="exit"]')
-      .filter({ visible: true })
-      .count();
+      .filter({ visible: true });
+    // screens load lazily: on a slow CI machine the control can appear after the settle delay
+    await way
+      .first()
+      .waitFor({ timeout: 5000 })
+      .catch(() => {});
+    const ways = await way.count();
     check('UX-03', ways > 0, `${r}: no back/exit control`);
   }
 });

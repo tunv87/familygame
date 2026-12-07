@@ -1,10 +1,8 @@
-import { useId } from 'react';
 import { setSettings, useSettings, type Lang } from '../app/settings';
 import { sfx } from '../lib/sound';
 
 /** Round drawn flags (flag emoji show as plain letters on Windows). */
 function Flag({ lang }: { lang: Lang }) {
-  const clip = useId();
   if (lang === 'vi')
     return (
       <svg viewBox="0 0 30 30" aria-hidden>
@@ -18,14 +16,14 @@ function Flag({ lang }: { lang: Lang }) {
   // Union Jack, centre square of the 60×30 flag
   return (
     <svg viewBox="15 0 30 30" aria-hidden>
-      <clipPath id={clip}>
+      <clipPath id="flag-uk-clip">
         <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
       </clipPath>
       <rect width="60" height="30" fill="#012169" />
       <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
       <path
         d="M0,0 L60,30 M60,0 L0,30"
-        clipPath={`url(#${clip})`}
+        clipPath="url(#flag-uk-clip)"
         stroke="#c8102e"
         strokeWidth="4"
       />
