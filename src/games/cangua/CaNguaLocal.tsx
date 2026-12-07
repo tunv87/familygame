@@ -13,7 +13,7 @@ import {
   useBackHandler,
 } from '../../ui/components';
 import { chooseMove } from './ai';
-import { CaNguaBoard, Dice2, HORSE_COLORS, useDieChoice } from './CaNguaBoard';
+import { CaNguaBoard, Dice2, RollButton, horseVars, useDieChoice } from './CaNguaBoard';
 import { CN_HELP, CN_STORY } from './help';
 import {
   applyMove,
@@ -182,12 +182,19 @@ export function CaNguaLocal() {
         onBack={exit}
         right={<HelpButton steps={CN_HELP} story={CN_STORY} />}
       />
-      <div className={`players cn-players ${colors.length > 2 ? 'many' : ''}`}>
+      <div
+        className={`players cn-players ${colors.length > 2 ? 'many' : ''} ${
+          state.winner === null ? 'has-turn' : ''
+        }`}
+      >
         {colors.map((c) => (
           <div
             key={c}
-            className={`player ${state.winner === null && state.turn === c ? 'active' : ''}`}
-            style={{ borderColor: HORSE_COLORS[c] }}
+            className={`player ${state.winner === null && state.turn === c ? 'active' : ''} ${
+              !local && c === ME ? 'me' : ''
+            }`}
+            style={horseVars(c)}
+            data-you={!local && c === ME ? t('you') : undefined}
             data-testid={c === ME ? 'me' : `p-${c}`}
           >
             <Avatar emoji={avatarOf(c)} />
@@ -220,17 +227,18 @@ export function CaNguaLocal() {
           }}
           label={(n) => t('cnPickDie', { n })}
         />
-        <button
-          className="btn grow"
-          data-testid="cn-roll"
+        <RollButton
+          turn={state.turn}
+          myTurn={myTurn}
+          needRoll={state.roll === null}
+          rolling={rolling}
           disabled={!myTurn || state.roll !== null || rolling}
-          onClick={() => {
+          waitName={nameOf(state.turn)}
+          onRoll={() => {
             sfx.tap();
             roll();
           }}
-        >
-          🎲 {t('cnRoll')}
-        </button>
+        />
       </div>
       {confirmExit && (
         <ExitConfirm onConfirm={() => navigate('/cangua')} onCancel={() => setConfirmExit(false)} />

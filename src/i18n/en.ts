@@ -282,6 +282,7 @@ export const en: Record<MessageKey, string> = {
   cnCanStart: 'Enough players! Wait for more or start now.',
   cnWaitHost: 'Waiting for the host to start…',
   cnRoll: 'Roll',
+  cnMoveNow: 'Move a horse',
   cnRolling: 'Rolling…',
   cnYourRoll: 'Your turn: roll the die',
   cnPickHorse: 'You rolled {a} and {b}: pick a die, tap a horse',

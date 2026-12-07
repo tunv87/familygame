@@ -6,7 +6,14 @@ import { OnlineResult } from '../../online/OnlineResult';
 import { PlayerChip } from '../../online/PlayerChip';
 import { transactState, winsOf } from '../../online/room';
 import type { OnlineGameProps } from '../../online/RoomScreen';
-import { CaNguaBoard, Dice2, HORSE_COLORS, useDieChoice } from './CaNguaBoard';
+import {
+  CaNguaBoard,
+  Dice2,
+  HORSE_COLORS,
+  RollButton,
+  horseVars,
+  useDieChoice,
+} from './CaNguaBoard';
 import { colorOf, rollsAgain, type Color } from './logic';
 import {
   applyCaNguaOnline,
@@ -120,7 +127,11 @@ export function CaNguaOnline(props: OnlineGameProps) {
   const winnerPlayer = o.winner ? players[o.winner] : undefined;
   return (
     <>
-      <div className={`players cn-players ${s.colors.length > 2 ? 'many' : ''}`}>
+      <div
+        className={`players cn-players ${s.colors.length > 2 ? 'many' : ''} ${
+          !o.winner ? 'has-turn' : ''
+        }`}
+      >
         {([0, 1, 2, 3] as Color[])
           .filter((c) => seats[c])
           .map((c) => (
@@ -131,6 +142,9 @@ export function CaNguaOnline(props: OnlineGameProps) {
               score={winsOf(room, seats[c])}
               active={!o.winner && s.turn === c && s.colors.includes(c)}
               testId={seats[c] === uid ? 'me' : `p-${c}`}
+              className={seats[c] === uid ? 'me' : ''}
+              style={horseVars(c)}
+              youLabel={seats[c] === uid ? t('you') : undefined}
             />
           ))}
       </div>
@@ -168,17 +182,18 @@ export function CaNguaOnline(props: OnlineGameProps) {
           }}
           label={(n) => t('cnPickDie', { n })}
         />
-        <button
-          className="btn grow"
-          data-testid="cn-roll"
+        <RollButton
+          turn={s.turn}
+          myTurn={myTurn}
+          needRoll={s.roll === null}
+          rolling={rolling}
           disabled={!myTurn || s.roll !== null || pending || rolling}
-          onClick={() => {
+          waitName={nameOf(s.turn)}
+          onRoll={() => {
             sfx.tap();
             void act({ t: 'roll' });
           }}
-        >
-          🎲 {t('cnRoll')}
-        </button>
+        />
       </div>
       {o.winner && (
         <OnlineResult
