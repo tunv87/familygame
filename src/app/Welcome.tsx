@@ -3,14 +3,8 @@ import { useT } from '../i18n';
 import { load, save } from '../lib/storage';
 import { sfx } from '../lib/sound';
 import { Modal } from '../ui/components';
-import {
-  AVATARS,
-  getProfile,
-  setProfile,
-  setSettings,
-  useSettings,
-  type ThemeId,
-} from './settings';
+import { AVATARS, getProfile, setProfile } from './settings';
+import { ThemePicker } from './ThemePicker';
 
 const KEY = 'onboarded';
 
@@ -21,7 +15,6 @@ export function needsWelcome(): boolean {
 /** First-launch screen: optional name, avatar and theme (applied live). */
 export function Welcome({ onDone }: { onDone: () => void }) {
   const t = useT();
-  const settings = useSettings();
   const [name, setName] = useState(getProfile().name);
   const [avatar, setAvatar] = useState(getProfile().avatar);
   const finish = () => {
@@ -31,10 +24,6 @@ export function Welcome({ onDone }: { onDone: () => void }) {
     save(KEY, { done: true });
     onDone();
   };
-  const themes: [ThemeId, string, string][] = [
-    ['classic', '🎲', t('themeClassic')],
-    ['cute', '🦄', t('themeCute')],
-  ];
   return (
     <Modal>
       <h2 data-testid="welcome">{t('welcomeTitle')}</h2>
@@ -56,20 +45,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
         ))}
       </div>
       <div className="muted">{t('welcomeTheme')}</div>
-      <div className="theme-pick">
-        {themes.map(([id, emoji, label]) => (
-          <button
-            key={id}
-            aria-pressed={settings.theme === id}
-            className={`theme-option ${id}`}
-            data-testid={`welcome-theme-${id}`}
-            onClick={() => setSettings({ theme: id })}
-          >
-            <span className="emoji">{emoji}</span>
-            {label}
-          </button>
-        ))}
-      </div>
+      <ThemePicker testIdPrefix="welcome-theme" compact />
       <button className="btn" onClick={finish} data-testid="welcome-start">
         ▶️ {t('welcomeStart')}
       </button>

@@ -53,7 +53,7 @@ export const deviceById = (id: string) => DEVICES.find((d) => d.id === id)!;
 
 export interface AppOptions {
   device?: Device;
-  theme?: 'classic' | 'cute';
+  theme?: 'classic' | 'cute' | 'tet' | 'xmas';
   lang?: 'vi' | 'en';
   name?: string;
   welcome?: boolean; // true = fresh first launch

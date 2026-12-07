@@ -8,5 +8,6 @@ Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 SPDX identifier: CC0-1.0
 
 Source: UI SFX (https://github.com/romainsimon/uisfx), redistributed in the npm
-package @wubbleai/community-sfx 0.1.0. Packs used: "soft" (classic theme) and
-"rubber" (cute theme). Files renamed to the game events they are used for.
+package @wubbleai/community-sfx 0.1.0. Packs used: "soft" (classic theme),
+"rubber" (cute theme), "organic" (Tết theme) and "glass" (Christmas theme).
+Files renamed to the game events they are used for.

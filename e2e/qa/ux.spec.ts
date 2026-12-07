@@ -235,9 +235,9 @@ test('[UX-10] with sound off there is no sound and no vibration', async ({ brows
   });
 });
 
-test('[UX-11] text contrast meets WCAG AA in both themes', async ({ browser }) => {
-  test.setTimeout(120_000);
-  for (const theme of ['classic', 'cute'] as const) {
+test('[UX-11] text contrast meets WCAG AA in every theme', async ({ browser }) => {
+  test.setTimeout(300_000); // four themes × eight screens
+  for (const theme of ['classic', 'cute', 'tet', 'xmas'] as const) {
     const { page, ctx } = await openApp(browser, { theme, name: 'Bé Na' });
     const routes = [
       '/',

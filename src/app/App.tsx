@@ -143,7 +143,7 @@ export function App() {
     document.documentElement.lang = lang;
     document.documentElement.dataset.theme = theme;
     document.title = translate(lang, 'appName');
-    setStatusBarTheme(theme);
+    setStatusBarTheme(THEMES[theme].swatch[0]);
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', THEMES[theme].themeColor);

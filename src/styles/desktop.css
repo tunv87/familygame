@@ -554,3 +554,35 @@
     transform: translateY(2px);
   }
 }
+
+@media (min-width: 1000px) and (orientation: landscape) and (min-height: 501px) {
+  :root[data-theme='tet'] body {
+    background:
+      radial-gradient(circle, #ffd23f 2.5px, transparent 3px) 0 0 / 34px 34px,
+      radial-gradient(circle, #ffb3a7 2px, transparent 2.5px) 17px 17px / 34px 34px,
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  :root[data-theme='xmas'] body {
+    background:
+      radial-gradient(circle, #ffffff 3px, transparent 3.5px) 0 0 / 30px 30px,
+      radial-gradient(circle, #cde8d8 2px, transparent 2.5px) 15px 15px / 30px 30px,
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  :root[data-theme='tet'] .screen.hub > .hub-hero {
+    background:
+      radial-gradient(circle at 92% 120%, rgba(255, 210, 63, 0.5) 0 90px, transparent 91px),
+      linear-gradient(120deg, #fff0d0 0%, #ffcf7a 50%, #ff9a7a 100%);
+    box-shadow: 0 20px 44px -24px rgba(193, 18, 31, 0.55);
+  }
+
+  :root[data-theme='xmas'] .screen.hub > .hub-hero {
+    background:
+      radial-gradient(circle at 92% 120%, rgba(255, 255, 255, 0.6) 0 90px, transparent 91px),
+      linear-gradient(120deg, #f2fbf5 0%, #c6e8d3 55%, #f5c8cf 100%);
+    box-shadow: 0 20px 44px -24px rgba(18, 61, 42, 0.5);
+  }
+}
