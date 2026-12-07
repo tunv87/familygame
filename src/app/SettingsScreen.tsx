@@ -33,9 +33,13 @@ export function SettingsScreen() {
   const [editProfile, setEditProfile] = useState(false);
   const [feedback, setFeedback] = useState(false);
   return (
-    <main className="screen">
+    <main className="screen settings-screen">
       <TopBar title={t('settings')} />
-      <button className="setting-row" onClick={() => setEditProfile(true)}>
+      <button
+        className="setting-row"
+        onClick={() => setEditProfile(true)}
+        data-testid="setting-profile"
+      >
         <Avatar emoji={profile.avatar} />
         <span className="grow" style={{ textAlign: 'left', fontWeight: 700 }}>
           {profile.name || t('yourName')}

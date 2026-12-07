@@ -119,7 +119,7 @@
 
   /* ---------- home page ---------- */
   .screen.hub {
-    max-width: 1240px;
+    max-width: 1440px;
     padding: 16px 40px 32px;
     gap: 16px;
   }
@@ -667,5 +667,72 @@
   .screen.game:not(.tight):has(> .cn-wrap) .cn-controls .cn-die {
     width: 76px;
     height: 76px;
+  }
+}
+
+/* ---------- Settings on a computer: two columns instead of one long narrow list ----------
+   Left: your name, family and the theme cards. Right: sound, music, text size, language and the
+   other buttons. */
+@media (min-width: 1000px) and (orientation: landscape) and (min-height: 501px) {
+  .screen.settings-screen {
+    max-width: 1280px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    align-content: start;
+    column-gap: 32px;
+    row-gap: 14px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .screen.settings-screen > * {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .screen.settings-screen > .topbar {
+    grid-column: 1 / -1;
+  }
+
+  .screen.settings-screen > [data-testid='setting-profile'] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .screen.settings-screen > [data-testid='open-family'] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .screen.settings-screen > [data-testid='setting-theme'] {
+    grid-column: 1;
+    grid-row: 4 / span 12;
+  }
+
+  /* the spacer that pushes the buttons down on a phone */
+  .screen.settings-screen > .grow {
+    display: none;
+  }
+
+  /* Nối từ: the left column is wider and larger, the word chain fills the rest */
+  .screen.game:not(.tight):has(> .nt-chain),
+  .screen.game:not(.tight):has(> .nt-screen > .nt-chain) {
+    grid-template-columns: minmax(360px, 480px) minmax(0, 1fr);
+    font-size: 1.1em;
+  }
+
+  /* the word chain sits on its own panel, words larger, so the right side reads as the board */
+  .screen.game:not(.tight) .nt-chain {
+    padding: 20px 24px;
+    gap: 12px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    border: 2px solid var(--border);
+    font-size: 1.15em;
+  }
+
+  .screen.game:not(.tight) .nt-bubble.start .nt-text {
+    font-size: 1.3em;
   }
 }
