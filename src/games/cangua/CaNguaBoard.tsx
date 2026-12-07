@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useT } from '../../i18n';
 import { HOME_CELLS, STABLE_AT, TRACK_CELLS, horseAt } from './geometry';
 import { ARM, COLORS, STABLE, colorOf, movesNow, type CaNguaState, type Color } from './logic';
@@ -9,6 +9,69 @@ export const HORSE_COLORS: Record<Color, string> = {
   2: '#2a9d5c',
   3: '#f2a900',
 };
+
+/**
+ * Strong versions of the horse colours for filled backgrounds (the turn's player chip, the
+ * Roll button), each with the text colour that reads on it.
+ */
+export const HORSE_FILL: Record<Color, { bg: string; ink: string }> = {
+  0: { bg: '#c1121f', ink: '#ffffff' },
+  1: { bg: '#1864ab', ink: '#ffffff' },
+  2: { bg: '#1e7a45', ink: '#ffffff' },
+  3: { bg: '#f2a900', ink: '#3d2c00' },
+};
+
+/** CSS variables for a chip or button painted in a horse colour. */
+export const horseVars = (c: Color) =>
+  ({
+    '--hc': HORSE_COLORS[c],
+    '--hc-bg': HORSE_FILL[c].bg,
+    '--hc-ink': HORSE_FILL[c].ink,
+  }) as CSSProperties;
+
+/**
+ * The Roll button, painted in the colour of the player whose turn it is, so everyone sees at a
+ * glance who rolls: "🎲 Roll" (pulsing) when it is yours, "🐴 Move a horse" after the roll, and
+ * "⏳ <name>" while someone else plays.
+ */
+export function RollButton({
+  turn,
+  myTurn,
+  needRoll,
+  rolling,
+  disabled,
+  waitName,
+  onRoll,
+}: {
+  turn: Color;
+  myTurn: boolean;
+  needRoll: boolean;
+  rolling: boolean;
+  disabled: boolean;
+  waitName: string;
+  onRoll: () => void;
+}) {
+  const t = useT();
+  const state = rolling ? 'rolling' : !myTurn ? 'wait' : needRoll ? 'roll' : 'move';
+  return (
+    <button
+      className={`btn grow cn-roll ${state}`}
+      style={horseVars(turn)}
+      data-testid="cn-roll"
+      data-state={state}
+      disabled={disabled}
+      onClick={onRoll}
+    >
+      {state === 'rolling'
+        ? `🎲 ${t('cnRolling')}`
+        : state === 'wait'
+          ? `⏳ ${t('caroWaitTurn', { name: waitName })}`
+          : state === 'move'
+            ? `🐴 ${t('cnMoveNow')}`
+            : `🎲 ${t('cnRoll')}`}
+    </button>
+  );
+}
 const TINT: Record<Color, string> = {
   0: '#fbd3d6',
   1: '#cfe3f7',

@@ -18,7 +18,7 @@ import {
 import { chooseNoiTuWord, type NoiTuLevel } from './ai';
 import { useDict, type Loaded } from './dict';
 import { NOITU_HELP, NOITU_STORY } from './help';
-import { easiestOption, initialState, last, lose, play, startWord, type NoiTuState } from './logic';
+import { easiestOption, initialState, lose, play, startWord, type NoiTuState } from './logic';
 import { AnswerBox, Chain, HINTS, TimerBar, useCountdown } from './NoiTuPlay';
 
 const log = createLogger('noitu');
@@ -102,7 +102,7 @@ function Game({ loaded }: { loaded: Loaded }) {
         const w = chooseNoiTuWord(dict, state, level);
         log.debug('ai word', { w, level });
         if (w) answer(w);
-        else setState((s) => lose(s, easiestOption(dict, s.chain) ? 'giveup' : 'stuck'));
+        else setState((s) => lose(s, 'giveup'));
       },
       1200 + Math.random() * 1300,
     );
@@ -204,7 +204,6 @@ function Game({ loaded }: { loaded: Loaded }) {
           sfx.bad();
           setState((s) => lose(s, 'giveup'));
         }}
-        onStuck={() => setState((s) => lose(s, 'stuck'))}
       />
       {confirmExit && (
         <ExitConfirm onConfirm={() => navigate('/noitu')} onCancel={() => setConfirmExit(false)} />
@@ -228,12 +227,7 @@ function Game({ loaded }: { loaded: Loaded }) {
           <div className="muted" data-testid="nt-reason">
             {state.reason === 'timeout'
               ? t('ntTimeout', { name: names[loser - 1] })
-              : state.reason === 'stuck'
-                ? t('ntStuck', {
-                    name: names[loser - 1],
-                    w: last(state.chain[state.chain.length - 1]),
-                  })
-                : t('ntGaveUp', { name: names[loser - 1] })}
+              : t('ntGaveUp', { name: names[loser - 1] })}
             {' · '}
             {t('ntChainLen', { n: state.chain.length })}
           </div>

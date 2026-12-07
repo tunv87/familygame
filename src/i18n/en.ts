@@ -235,7 +235,6 @@ export const en: Record<MessageKey, string> = {
   ntTones: 'Add the tone marks! This word needs them.',
   ntTimeout: '{name} ran out of time',
   ntGaveUp: '{name} gave up',
-  ntStuck: 'No words left that start with "{w}" — {name} loses',
   ntChainLen: 'a chain of {n} words',
   ntCouldSay: 'You could have said: {w}',
   ntHelp1:
@@ -283,6 +282,7 @@ export const en: Record<MessageKey, string> = {
   cnCanStart: 'Enough players! Wait for more or start now.',
   cnWaitHost: 'Waiting for the host to start…',
   cnRoll: 'Roll',
+  cnMoveNow: 'Move a horse',
   cnRolling: 'Rolling…',
   cnYourRoll: 'Your turn: roll the die',
   cnPickHorse: 'You rolled {a} and {b}: pick a die, tap a horse',

@@ -238,7 +238,6 @@ export const vi = {
   ntTones: 'Gõ có dấu nhé! Từ này cần đúng dấu.',
   ntTimeout: '{name} hết giờ',
   ntGaveUp: '{name} chịu thua',
-  ntStuck: 'Hết từ: không còn từ nào bắt đầu bằng "{w}" — {name} thua',
   ntChainLen: 'chuỗi dài {n} từ',
   ntCouldSay: 'Có thể nối: {w}',
   ntHelp1:
@@ -285,6 +284,7 @@ export const vi = {
   cnCanStart: 'Đủ người chơi rồi! Có thể chờ thêm bạn hoặc bắt đầu.',
   cnWaitHost: 'Chờ chủ phòng bắt đầu…',
   cnRoll: 'Đổ xí ngầu',
+  cnMoveNow: 'Chọn ngựa để đi',
   cnRolling: 'Đang đổ…',
   cnYourRoll: 'Đến lượt bạn: đổ xí ngầu',
   cnPickHorse: 'Bạn đổ {a} và {b}: chọn xí ngầu, chạm ngựa',

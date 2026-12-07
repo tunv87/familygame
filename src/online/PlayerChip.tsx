@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Avatar } from '../ui/components';
 import { inkOf } from '../games/numbers/NumbersBoard';
 import { useTheme } from '../app/theme';
@@ -14,6 +15,9 @@ export function PlayerChip({
   testId,
   note,
   ready,
+  className = '',
+  style,
+  youLabel,
 }: {
   player?: RoomPlayer;
   mark?: 'x' | 'o';
@@ -27,14 +31,19 @@ export function PlayerChip({
   note?: string;
   /** waiting room: this player tapped Ready */
   ready?: boolean;
+  className?: string;
+  style?: CSSProperties;
+  /** a "You" tag on this chip */
+  youLabel?: string;
 }) {
   const theme = useTheme();
   return (
     <div
       className={`player ${active ? 'active' : ''} ${player && !player.online ? 'offline' : ''} ${
         ready ? 'ready' : ''
-      }`}
-      style={color ? { borderColor: color } : undefined}
+      } ${className}`}
+      style={color ? { borderColor: color, ...style } : style}
+      data-you={youLabel}
       data-testid={testId}
     >
       <span className="avatar-wrap">

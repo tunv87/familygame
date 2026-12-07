@@ -293,6 +293,11 @@
     grid-column: 1 / -1;
   }
 
+  /* the rules and the story are already on the page beside the modes: no ❓ button there */
+  .screen:has(> .poster) > .topbar [data-testid='help'] {
+    display: none;
+  }
+
   /* left: the story; middle: game modes; right: how to play */
   .screen:has(> .poster) > .poster-rules {
     grid-column: 3;
@@ -584,5 +589,83 @@
       radial-gradient(circle at 92% 120%, rgba(255, 255, 255, 0.6) 0 90px, transparent 91px),
       linear-gradient(120deg, #f2fbf5 0%, #c6e8d3 55%, #f5c8cf 100%);
     box-shadow: 0 20px 44px -24px rgba(18, 61, 42, 0.5);
+  }
+}
+
+/* ---------- Cờ cá ngựa on a computer: three columns, the board as big as the height allows ----
+   Left: the players. Middle: the square board. Right: whose turn, the dice and Roll.
+   (Same layout for a game against the computer and an online room.) */
+@media (min-width: 1000px) and (orientation: landscape) and (min-height: 501px) {
+  .screen.game:not(.tight):has(> .cn-wrap) {
+    --cn-side: 1fr;
+    max-width: none;
+    /* the board: full height, but each side keeps at least ~210px for the chips and the dice */
+    grid-template-columns:
+      var(--cn-side)
+      min(calc(100dvh - 120px), calc(100vw - 524px))
+      var(--cn-side);
+    grid-template-rows: auto repeat(10, min-content) 1fr;
+    column-gap: 28px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) > * {
+    grid-column: 3;
+    justify-self: start;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) > .topbar {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-players {
+    grid-column: 1;
+    grid-row: 2 / -1;
+    justify-self: end;
+    align-self: start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 14px;
+    max-width: 260px;
+  }
+
+  /* stacked player chips: picture beside the name */
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player {
+    flex: none;
+    flex-direction: row;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    font-size: 1em;
+    border-width: 3px;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-wrap {
+    grid-column: 2;
+    grid-row: 2 / -1;
+    justify-self: stretch;
+    align-items: flex-start;
+    max-width: none;
+    height: 100%;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) .cn-controls {
+    flex-wrap: wrap;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) .cn-controls .btn {
+    flex: 1 1 100%;
+    min-height: 72px;
+    font-size: 1.1em;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) .cn-controls .cn-die {
+    width: 76px;
+    height: 76px;
   }
 }

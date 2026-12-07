@@ -11,7 +11,7 @@ import { SettingsScreen } from './SettingsScreen';
 import { FamilyScreen } from './FamilyScreen';
 import { getSettings, useSettings } from './settings';
 import { sfx } from '../lib/sound';
-import { startMusic, stopMusic } from '../lib/music';
+import { isMusicPlaying, startMusic, stopMusic } from '../lib/music';
 import { THEMES } from './theme';
 import { loadGamesConfig } from './gameConfig';
 import { GameGate } from '../ui/GameGate';
@@ -122,7 +122,13 @@ function useAudioLifecycle() {
     else stopMusic();
   }, [music]);
   useEffect(() => {
-    if (unlocked.current) sfx.unlock(); // load the new theme's sounds
+    if (!unlocked.current) return;
+    sfx.unlock(); // load the new theme's sounds
+    // switch to the new theme's songs straight away (the old one fades out)
+    if (isMusicPlaying()) {
+      stopMusic();
+      startMusic();
+    }
   }, [theme]);
 }
 

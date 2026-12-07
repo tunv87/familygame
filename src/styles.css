@@ -2511,7 +2511,7 @@ button.cn-die-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
+  gap: 6px;
   cursor: pointer;
   font: inherit;
 }
@@ -2910,4 +2910,106 @@ button.cn-die-btn {
   font-size: 18px;
   background: var(--surface);
   border: 2px solid var(--primary);
+}
+
+/* ---------- Cờ cá ngựa: whose turn it is, at a glance ---------- */
+/* every chip wears its horse colour; while a game runs, the chips of the players who are not on
+   turn go grey and the one on turn is filled with its colour */
+.cn-players {
+  padding-top: 8px;
+}
+
+.cn-players > .player {
+  position: relative;
+  border-color: var(--hc) !important;
+  background: color-mix(in srgb, var(--hc) 14%, var(--surface));
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.cn-players.has-turn > .player:not(.active) {
+  background: var(--surface);
+  opacity: 0.6;
+}
+
+/* waiting players: grey picture and name, the border keeps the horse colour */
+.cn-players.has-turn > .player:not(.active) > * {
+  filter: grayscale(1);
+}
+
+.cn-players > .player.active {
+  background: var(--hc-bg);
+  border-color: var(--hc-bg) !important;
+  color: var(--hc-ink);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--hc-bg);
+}
+
+.cn-players > .player.active .name,
+.cn-players > .player.active .score {
+  color: var(--hc-ink);
+}
+
+/* "You" tag on your own chip */
+.cn-players > .player[data-you]::before {
+  content: attr(data-you);
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  background: var(--hc-bg);
+  color: var(--hc-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* the Roll button in the colour of the player on turn */
+.btn.cn-roll {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-width: 3px;
+}
+
+.btn.cn-roll.roll {
+  background: var(--hc-bg) !important;
+  border-color: var(--hc-bg);
+  color: var(--hc-ink) !important;
+  animation: cn-roll-pulse 1.2s ease-in-out infinite;
+}
+
+.btn.cn-roll.wait,
+.btn.cn-roll.move,
+.btn.cn-roll.rolling {
+  background: color-mix(in srgb, var(--hc) 16%, var(--surface)) !important;
+  border-color: var(--hc);
+  color: var(--text) !important;
+  opacity: 1;
+}
+
+.btn.cn-roll.move {
+  border-style: dashed;
+}
+
+@keyframes cn-roll-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--hc-bg) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--hc-bg) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.cn-roll.roll {
+    animation: none;
+  }
 }

@@ -84,7 +84,6 @@ export function AnswerBox({
   onHint,
   onAnswer,
   onGiveUp,
-  onStuck,
 }: {
   dict: Dict;
   chain: readonly string[];
@@ -93,8 +92,6 @@ export function AnswerBox({
   onHint: () => void;
   onAnswer: (word: string) => void;
   onGiveUp: () => void;
-  /** no word in the dictionary follows the chain: the player on turn loses */
-  onStuck: () => void;
 }) {
   const t = useT();
   const [text, setText] = useState('');
@@ -141,12 +138,7 @@ export function AnswerBox({
 
   const hint = () => {
     const pick = easiestOption(dict, chain);
-    if (!pick) {
-      // nothing left to say: end the round with a clear reason instead of a silent button
-      sfx.bad();
-      onStuck();
-      return;
-    }
+    if (!pick) return;
     onHint();
     setText(pick.split(' ')[1]);
     setError('');
