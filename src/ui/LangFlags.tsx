@@ -1,30 +1,41 @@
+import { useId } from 'react';
 import { setSettings, useSettings, type Lang } from '../app/settings';
 import { sfx } from '../lib/sound';
 
-/** Drawn flags: flag emoji show as plain letters on Windows. */
+/** Round drawn flags (flag emoji show as plain letters on Windows). */
 function Flag({ lang }: { lang: Lang }) {
+  const clip = useId();
   if (lang === 'vi')
     return (
-      <svg viewBox="0 0 30 20" aria-hidden>
-        <rect width="30" height="20" fill="#da251d" />
+      <svg viewBox="0 0 30 30" aria-hidden>
+        <rect width="30" height="30" fill="#da251d" />
         <polygon
           fill="#ff0"
-          points="15,4 16.18,7.64 20,7.64 16.91,9.88 18.09,13.52 15,11.28 11.91,13.52 13.09,9.88 10,7.64 13.82,7.64"
+          points="15,6.5 17.35,13.25 24.5,13.25 18.75,17.5 20.9,24.3 15,20.1 9.1,24.3 11.25,17.5 5.5,13.25 12.65,13.25"
         />
       </svg>
     );
+  // Union Jack, centre square of the 60×30 flag
   return (
-    <svg viewBox="0 0 30 20" aria-hidden>
-      <rect width="30" height="20" fill="#fff" />
-      {[0, 2, 4, 6, 8, 10, 12].map((i) => (
-        <rect key={i} y={(i * 20) / 13} width="30" height={20 / 13} fill="#b22234" />
-      ))}
-      <rect width="13" height={(7 * 20) / 13} fill="#3c3b6e" />
+    <svg viewBox="15 0 30 30" aria-hidden>
+      <clipPath id={clip}>
+        <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+      </clipPath>
+      <rect width="60" height="30" fill="#012169" />
+      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+      <path
+        d="M0,0 L60,30 M60,0 L0,30"
+        clipPath={`url(#${clip})`}
+        stroke="#c8102e"
+        strokeWidth="4"
+      />
+      <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
+      <path d="M30,0 v30 M0,15 h60" stroke="#c8102e" strokeWidth="6" />
     </svg>
   );
 }
 
-/** Quick language switch shown in every top bar: 🇻🇳 | 🇺🇸, the current one highlighted. */
+/** Quick language switch shown in every top bar: 🇻🇳 | 🇬🇧, the current one highlighted. */
 export function LangFlags() {
   const { lang } = useSettings();
   return (

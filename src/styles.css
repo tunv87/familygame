@@ -2503,35 +2503,34 @@ button.cn-die-btn {
 }
 .lang-flags {
   display: flex;
-  gap: 0;
-  padding: 2px;
-  border-radius: 999px;
-  border: 2px solid var(--border);
-  background: var(--surface);
+  gap: 2px;
 }
 .lang-flags button {
   width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
   background: transparent;
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: 0.4;
-  filter: grayscale(0.6);
-}
-.lang-flags button[aria-pressed='true'] {
-  opacity: 1;
-  filter: none;
-  background: var(--primary);
 }
 .lang-flags svg {
-  width: 24px;
-  height: 16px;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px var(--border);
+  opacity: 0.45;
+  filter: grayscale(0.5);
+  transition:
+    opacity 0.15s,
+    box-shadow 0.15s;
+}
+.lang-flags button[aria-pressed='true'] svg {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 3px var(--primary);
 }
 
 /* ---------- feedback button + contact sheet ---------- */
