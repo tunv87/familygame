@@ -5,19 +5,24 @@
  */
 
 export interface Song {
-  id: 'langque' | 'vuichoi' | 'thongtha';
+  id: 'langque' | 'vuichoi' | 'thongtha' | 'xuanve' | 'tetque' | 'jingle' | 'deck';
   bpm: number;
-  /** Hz of the scale degrees, low to high (pentatonic, two octaves) */
+  /** Hz of the scale degrees, low to high (two octaves) */
   scale: number[];
   /** one chord per bar: root Hz and chord tones (Hz) for the pad */
   chords: { root: number; tones: number[] }[];
   /** melody motifs over 8 eighth notes: scale indexes, -1 = rest */
   motifs: number[][];
-  drums: 'mo' | 'bounce' | 'soft';
+  /**
+   * true: a known tune, the motifs are its bars and play in order (with the chord of the same
+   * bar); false: every bar is a motif picked at random and varied.
+   */
+  inOrder?: boolean;
+  drums: 'mo' | 'bounce' | 'soft' | 'lan' | 'sleigh';
   /** chance that a melody note slides into place like a đàn bầu */
   slide: number;
   /** melody instrument */
-  lead: 'pluck' | 'bell';
+  lead: 'pluck' | 'bell' | 'flute';
 }
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
@@ -29,6 +34,7 @@ const chord = (rootMidi: number, intervals: number[]) => ({
 });
 const MAJOR_PENTA = [0, 2, 4, 7, 9];
 const MINOR_PENTA = [0, 3, 5, 7, 10];
+const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 const MAJ = [0, 4, 7];
 const MIN = [0, 3, 7];
 
@@ -84,12 +90,103 @@ export const SONGS: Song[] = [
     slide: 0.35,
     lead: 'pluck',
   },
+  {
+    // Tết: spring is here — quick and festive, đàn tranh over a lion-dance drum and cymbals
+    id: 'xuanve',
+    bpm: 120,
+    scale: scaleOf(74, MAJOR_PENTA), // D5 pentatonic
+    chords: [chord(62, MAJ), chord(59, MIN), chord(67, MAJ), chord(69, MAJ)], // D Bm G A
+    motifs: [
+      [0, 0, 2, -1, 4, 3, 2, -1],
+      [4, -1, 5, 4, 2, -1, 3, -1],
+      [7, 5, 4, -1, 5, 4, 2, -1],
+      [2, 3, 4, 5, 7, -1, -1, -1],
+      [5, -1, 4, 2, 1, 2, 0, -1],
+    ],
+    drums: 'lan',
+    slide: 0.2,
+    lead: 'pluck',
+  },
+  {
+    // Tết at home: a bamboo flute (sáo trúc) tune over the wood block, warm and unhurried
+    id: 'tetque',
+    bpm: 92,
+    scale: scaleOf(74, MAJOR_PENTA), // D5 pentatonic
+    chords: [chord(62, MAJ), chord(67, MAJ), chord(59, MIN), chord(69, MAJ)], // D G Bm A
+    motifs: [
+      [2, -1, -1, 3, 4, -1, -1, -1],
+      [4, -1, 5, -1, 4, 3, 2, -1],
+      [1, -1, 2, -1, 0, -1, -1, -1],
+      [5, -1, -1, 4, 3, -1, 2, -1],
+      [7, -1, 5, -1, 4, -1, -1, -1],
+    ],
+    drums: 'mo',
+    slide: 0.3,
+    lead: 'flute',
+  },
+  {
+    // Christmas: "Jingle Bells" (James Lord Pierpont, 1857, public domain), bells and sleigh bells
+    id: 'jingle',
+    bpm: 132,
+    inOrder: true,
+    scale: scaleOf(60, MAJOR), // C major, the tune sits in the upper octave
+    chords: [
+      chord(60, MAJ),
+      chord(60, MAJ),
+      chord(65, MAJ),
+      chord(67, MAJ),
+      chord(60, MAJ),
+      chord(60, MAJ),
+      chord(65, MAJ),
+      chord(67, MAJ),
+    ], // C C F G C C F G
+    motifs: [
+      [9, 9, 9, -1, 9, 9, 9, -1], // jin-gle bells, jin-gle bells
+      [9, 11, 7, 8, 9, -1, -1, -1], // jin-gle all the way
+      [10, 10, 10, 10, 10, 9, 9, 9], // oh what fun it is to ride
+      [9, 8, 8, 9, 8, -1, 11, -1], // in a one-horse o-pen sleigh, hey
+      [9, 9, 9, -1, 9, 9, 9, -1],
+      [9, 11, 7, 8, 9, -1, -1, -1],
+      [10, 10, 10, 10, 10, 9, 9, 9],
+      [11, 11, 10, 8, 7, -1, -1, -1], // ...o-pen sleigh
+    ],
+    drums: 'sleigh',
+    slide: 0,
+    lead: 'bell',
+  },
+  {
+    // Christmas: "Deck the Halls" (traditional Welsh carol, public domain)
+    id: 'deck',
+    bpm: 108,
+    inOrder: true,
+    scale: scaleOf(60, MAJOR),
+    chords: [chord(60, MAJ), chord(60, MAJ), chord(67, MAJ), chord(60, MAJ)], // C C G C
+    motifs: [
+      [11, -1, -1, 10, 9, -1, 8, -1], // deck the halls
+      [7, -1, 8, -1, 9, -1, 7, -1], // with boughs of hol-ly
+      [8, 9, 10, 8, 9, -1, -1, 8], // fa la la la la la
+      [7, -1, 6, -1, 7, -1, -1, -1], // la la la
+    ],
+    drums: 'sleigh',
+    slide: 0,
+    lead: 'bell',
+  },
 ];
 
-/** The songs a theme starts with (the cute theme prefers the bouncy one). */
-export function songsFor(theme: 'classic' | 'cute'): Song[] {
-  const [langque, vuichoi, thongtha] = SONGS;
-  return theme === 'cute' ? [vuichoi, langque, vuichoi, thongtha] : [langque, thongtha, vuichoi];
+const byId = (id: Song['id']) => SONGS.find((s) => s.id === id)!;
+
+/**
+ * The songs a theme plays, in turn (a song can appear twice to be heard more often): calm
+ * countryside for classic, bouncy for cute, festive Tết tunes, Christmas carols.
+ */
+export function songsFor(theme: 'classic' | 'cute' | 'tet' | 'xmas'): Song[] {
+  const ids: Record<typeof theme, Song['id'][]> = {
+    classic: ['langque', 'thongtha', 'vuichoi'],
+    cute: ['vuichoi', 'langque', 'vuichoi', 'thongtha'],
+    tet: ['xuanve', 'tetque', 'xuanve', 'langque'],
+    xmas: ['jingle', 'deck', 'vuichoi', 'jingle', 'deck'],
+  };
+  return ids[theme].map(byId);
 }
 
 export interface Note {
@@ -106,7 +203,8 @@ export interface Note {
  * Composes one bar of melody: a motif, sometimes moved up or down a step of the scale, with a
  * few notes left out or added, so the tune varies but stays in the scale.
  */
-export function composeBar(song: Song, rand: () => number): Note[] {
+export function composeBar(song: Song, rand: () => number, barNo = 0): Note[] {
+  if (song.inOrder) return playBar(song, barNo);
   const motif = song.motifs[Math.floor(rand() * song.motifs.length)];
   const shift = rand() < 0.3 ? (rand() < 0.5 ? -1 : 1) : 0;
   const top = song.scale.length - 1;
@@ -127,6 +225,19 @@ export function composeBar(song: Song, rand: () => number): Note[] {
     let len = 1;
     while (at + len < 8 && motif[at + len] < 0 && len < 4) len++;
     notes.push({ at, freq: song.scale[i], len, slide: rand() < song.slide });
+  });
+  return notes;
+}
+
+/** One bar of a known tune, exactly as written (a note lasts until the next one). */
+function playBar(song: Song, barNo: number): Note[] {
+  const motif = song.motifs[barNo % song.motifs.length];
+  const notes: Note[] = [];
+  motif.forEach((deg, at) => {
+    if (deg < 0) return;
+    let len = 1;
+    while (at + len < 8 && motif[at + len] < 0 && len < 4) len++;
+    notes.push({ at, freq: song.scale[deg], len, slide: false });
   });
   return notes;
 }

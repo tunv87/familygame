@@ -6,8 +6,8 @@ import { SOUND_EVENTS } from '../lib/sound';
 
 const ROOT = join(__dirname, '../..');
 
-describe('[AU-01] every game sound exists for both themes, is a small MP3, and is licensed', () => {
-  for (const theme of ['classic', 'cute']) {
+describe('[AU-01] every game sound exists for every theme, is a small MP3, and is licensed', () => {
+  for (const theme of ['classic', 'cute', 'tet', 'xmas']) {
     it(theme, () => {
       for (const ev of SOUND_EVENTS) {
         const f = join(ROOT, 'public/sounds', theme, `${ev}.mp3`);

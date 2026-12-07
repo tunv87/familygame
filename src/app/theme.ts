@@ -14,8 +14,6 @@ export interface ThemeAssets {
   label: MessageKey;
   /** big picture on the theme card */
   pickEmoji: string;
-  /** which recorded sound set (public/sounds/<set>) the theme uses */
-  soundSet: 'classic' | 'cute';
   /** theme card colours: background, main colour, second colour, text */
   swatch: [string, string, string, string];
 }
@@ -37,7 +35,6 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
     themeColor: '#ffb703',
     label: 'themeClassic',
     pickEmoji: '🎲',
-    soundSet: 'classic',
     swatch: ['#fff8e7', '#ffb703', '#219ebc', '#1f2937'],
   },
   cute: {
@@ -56,7 +53,6 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
     themeColor: '#ff8fc8',
     label: 'themeCute',
     pickEmoji: '🦄',
-    soundSet: 'cute',
     swatch: ['#fff0f7', '#ff8fc8', '#b388ff', '#5b2147'],
   },
   tet: {
@@ -75,7 +71,6 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
     themeColor: '#c1121f',
     label: 'themeTet',
     pickEmoji: '🧧',
-    soundSet: 'classic',
     swatch: ['#fff3e0', '#c1121f', '#ffc233', '#6a0d12'],
   },
   xmas: {
@@ -94,7 +89,6 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
     themeColor: '#1f7a4d',
     label: 'themeXmas',
     pickEmoji: '🎅',
-    soundSet: 'cute',
     swatch: ['#eef7f1', '#c8102e', '#1f7a4d', '#123d2a'],
   },
 };

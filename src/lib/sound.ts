@@ -1,5 +1,4 @@
 import { getSettings } from '../app/settings';
-import { THEMES } from '../app/theme';
 import { createLogger } from './logger';
 import { haptic } from './native';
 
@@ -73,7 +72,7 @@ function url(theme: string, ev: SoundEvent) {
 export function preloadSounds() {
   const a = audioContext();
   if (!a) return;
-  const theme = THEMES[getSettings().theme].soundSet;
+  const theme = getSettings().theme;
   for (const ev of SOUND_EVENTS) {
     const key = `${theme}/${ev}`;
     if (buffers.has(key)) continue;
@@ -117,7 +116,7 @@ export function playSound(ev: SoundEvent) {
   if (now - (lastPlayed.get(ev) ?? -1e9) < 40) return; // avoid stacking on rapid taps
   lastPlayed.set(ev, now);
   remember(ev);
-  const buf = buffers.get(`${THEMES[getSettings().theme].soundSet}/${ev}`);
+  const buf = buffers.get(`${getSettings().theme}/${ev}`);
   if (!(buf instanceof AudioBuffer)) {
     preloadSounds();
     FALLBACK[ev]();

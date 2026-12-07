@@ -1,12 +1,12 @@
 /**
  * Background music generated with Web Audio (no audio files, no licences): a plucked
- * đàn tranh-like melody (sometimes sliding into a note like a đàn bầu) or bells, a soft chord
- * pad, a bass line and light percussion (wood block, shaker, soft kick). Three songs; the melody
- * is re-composed every bar from each song's motifs (musicScore.ts) and the song changes every
- * couple of minutes. Off by default (Settings → Nhạc nền); pauses while the app is hidden.
+ * đàn tranh-like melody (sometimes sliding into a note like a đàn bầu), a bamboo flute or bells,
+ * a soft chord pad, a bass line and light percussion (wood block, shaker, soft kick, lion-dance
+ * drum and cymbals, sleigh bells). Each theme has its own songs (musicScore.ts): most are
+ * re-composed every bar from motifs, the Christmas ones are public-domain carols. The song
+ * changes every couple of minutes. Off by default (Settings → Nhạc nền); pauses while the app is hidden.
  */
 import { getSettings } from '../app/settings';
-import { THEMES } from '../app/theme';
 import { SONGS, composeBar, songsFor, type Note, type Song } from './musicScore';
 import { audioContext } from './sound';
 
@@ -152,13 +152,97 @@ function kick(a: BaseAudioContext, at: number) {
   o.stop(at + 0.3);
 }
 
+/** Bamboo flute (sáo trúc): sine with a breathy start and a gentle vibrato. */
+function flute(a: BaseAudioContext, freq: number, at: number, dur: number, slide: boolean) {
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.type = 'sine';
+  if (slide) {
+    o.frequency.setValueAtTime(freq * 0.944, at);
+    o.frequency.exponentialRampToValueAtTime(freq, at + 0.1);
+  } else o.frequency.setValueAtTime(freq, at);
+  const vib = a.createOscillator();
+  const vibAmt = a.createGain();
+  vib.frequency.value = 5.5;
+  vibAmt.gain.setValueAtTime(0, at);
+  vibAmt.gain.linearRampToValueAtTime(freq * 0.012, at + 0.25);
+  vib.connect(vibAmt).connect(o.frequency);
+  const len = Math.max(0.25, dur * 0.95);
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(0.11, at + 0.06);
+  g.gain.setValueAtTime(0.11, at + len * 0.7);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + len + 0.15);
+  o.connect(g).connect(master!);
+  for (const x of [o, vib]) {
+    x.start(at);
+    x.stop(at + len + 0.2);
+  }
+  // breath
+  const s = a.createBufferSource();
+  s.buffer = noiseBuffer(a);
+  const bp = a.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = freq * 2;
+  const bg = a.createGain();
+  env(bg, at, 0.03, 0.01, 0.08);
+  s.connect(bp).connect(bg).connect(master!);
+  s.start(at);
+  s.stop(at + 0.15);
+}
+
+/** Big barrel drum (trống lân): low thump that drops in pitch. */
+function drum(a: BaseAudioContext, at: number, vol: number) {
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(150, at);
+  o.frequency.exponentialRampToValueAtTime(70, at + 0.18);
+  env(g, at, vol, 0.003, 0.28);
+  o.connect(g).connect(master!);
+  o.start(at);
+  o.stop(at + 0.35);
+}
+
+/** Cymbal (chập chõa): bright noise; `decay` 0.5 for a crash, short for a tick. */
+function cymbal(a: BaseAudioContext, at: number, vol: number, decay: number) {
+  const s = a.createBufferSource();
+  s.buffer = noiseBuffer(a);
+  s.loop = true;
+  const hp = a.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 5000;
+  const g = a.createGain();
+  env(g, at, vol, 0.002, decay);
+  s.connect(hp).connect(g).connect(master!);
+  s.start(at);
+  s.stop(at + decay + 0.05);
+}
+
+/** Sleigh bells: a few tiny high bell pings on top of a shaker. */
+function sleighBells(a: BaseAudioContext, at: number, vol: number) {
+  shaker(a, at, vol);
+  for (const [f, d] of [
+    [5200, 0],
+    [6100, 0.012],
+  ]) {
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = 'sine';
+    o.frequency.value = f;
+    env(g, at + d, vol * 0.35, 0.001, 0.07);
+    o.connect(g).connect(master!);
+    o.start(at + d);
+    o.stop(at + d + 0.1);
+  }
+}
+
 function playStep(a: BaseAudioContext, t: number, eighth: number) {
   const s = song();
   const inBar = step % 8;
   const barNo = Math.floor(step / 8);
   const c = s.chords[barNo % s.chords.length];
   if (inBar === 0) {
-    bar = composeBar(s, Math.random);
+    bar = composeBar(s, Math.random, barNo);
     pad(a, c.tones, t, eighth * 8);
   }
   // bass: root on beat 1, fifth-ish (the chord's top tone, an octave down) on beat 3
@@ -167,6 +251,7 @@ function playStep(a: BaseAudioContext, t: number, eighth: number) {
   for (const n of bar)
     if (n.at === inBar) {
       if (s.lead === 'bell') bell(a, n.freq, t, eighth * n.len);
+      else if (s.lead === 'flute') flute(a, n.freq, t, eighth * n.len, n.slide);
       else pluck(a, n.freq, t, eighth * n.len, n.slide);
     }
   if (s.drums === 'mo') {
@@ -175,6 +260,16 @@ function playStep(a: BaseAudioContext, t: number, eighth: number) {
   } else if (s.drums === 'bounce') {
     if (inBar === 0 || inBar === 4) kick(a, t);
     shaker(a, t, inBar % 2 ? 0.05 : 0.025);
+  } else if (s.drums === 'lan') {
+    // lion dance: big drum "tùng tùng ... tùng", a cymbal on beat 1, a small one on off-beats
+    if (inBar === 0 || inBar === 3 || inBar === 4 || inBar === 6)
+      drum(a, t, inBar === 0 ? 0.3 : 0.2);
+    if (inBar === 0 && barNo % 2 === 0) cymbal(a, t, 0.06, 0.5);
+    else if (inBar % 2 === 1) cymbal(a, t, 0.025, 0.08);
+  } else if (s.drums === 'sleigh') {
+    // sleigh bells on every eighth, louder on the beat, and a soft kick
+    sleighBells(a, t, inBar % 2 ? 0.03 : 0.05);
+    if (inBar === 0 || inBar === 4) kick(a, t);
   } else if (inBar === 0 && barNo % 2 === 0) mo(a, t, 0.06);
 }
 
@@ -242,7 +337,7 @@ export function startMusic() {
   master.gain.value = 0.55;
   master.connect(a.destination);
   // a different first song each time, from the ones that suit the theme
-  const list = songsFor(THEMES[getSettings().theme].soundSet);
+  const list = songsFor(getSettings().theme);
   songs = list;
   songIndex = Math.floor(Math.random() * list.length);
   nextTime = a.currentTime + 0.1;
