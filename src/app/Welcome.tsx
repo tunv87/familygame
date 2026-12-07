@@ -45,7 +45,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
         ))}
       </div>
       <div className="muted">{t('welcomeTheme')}</div>
-      <ThemePicker testIdPrefix="welcome-theme" />
+      <ThemePicker testIdPrefix="welcome-theme" compact />
       <button className="btn" onClick={finish} data-testid="welcome-start">
         ▶️ {t('welcomeStart')}
       </button>

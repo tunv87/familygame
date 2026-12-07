@@ -147,7 +147,7 @@ export const en: Record<MessageKey, string> = {
   theme: 'Theme',
   themeClassic: 'Classic',
   themeCute: 'Cute',
-  themeTet: 'Tết (Lunar New Year)',
+  themeTet: 'Lunar New Year',
   themeXmas: 'Christmas',
   themeInUse: 'In use',
   themeTap: 'Tap to choose',

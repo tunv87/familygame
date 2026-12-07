@@ -9,11 +9,22 @@ import { THEMES } from './theme';
  * thick dark frame, a ✓ badge in the corner and a "✓ In use" label, so it is easy to spot
  * for older eyes; the others say "Tap to choose".
  */
-export function ThemePicker({ testIdPrefix = 'theme' }: { testIdPrefix?: string }) {
+export function ThemePicker({
+  testIdPrefix = 'theme',
+  compact = false,
+}: {
+  testIdPrefix?: string;
+  /** smaller cards (emoji beside the name), for the first-launch dialog */
+  compact?: boolean;
+}) {
   const t = useT();
   const current = useSettings().theme;
   return (
-    <div className="theme-grid" role="radiogroup" aria-label={t('theme')}>
+    <div
+      className={`theme-grid${compact ? ' compact' : ''}`}
+      role="radiogroup"
+      aria-label={t('theme')}
+    >
       {THEME_IDS.map((id) => {
         const th = THEMES[id];
         const [bg, main, second, ink] = th.swatch;

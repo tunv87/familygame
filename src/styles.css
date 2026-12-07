@@ -2837,6 +2837,43 @@ button.cn-die-btn {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
+.theme-grid.compact {
+  gap: 10px;
+}
+
+.theme-grid.compact .theme-card {
+  flex-direction: row;
+  justify-content: center;
+  min-height: 0;
+  padding: 8px 6px;
+  gap: 6px;
+}
+
+.theme-grid.compact .theme-card.on {
+  padding: 5px 3px;
+}
+
+.theme-grid.compact .theme-card-emoji {
+  font-size: 1.5em;
+}
+
+.theme-grid.compact .theme-card-name {
+  font-size: 0.9em;
+}
+
+.theme-grid.compact .theme-card-dots,
+.theme-grid.compact .theme-card-state {
+  display: none;
+}
+
+.theme-grid.compact .theme-card-check {
+  top: -10px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+}
+
 .modal:has([data-testid='theme-sheet']) {
   gap: 14px;
 }
