@@ -8,7 +8,7 @@ import { PlayerChip } from '../../online/PlayerChip';
 import { transactState, winsOf } from '../../online/room';
 import type { OnlineGameProps } from '../../online/RoomScreen';
 import { useDict, type Loaded } from './dict';
-import { TURN_SECONDS } from './logic';
+import { last, TURN_SECONDS } from './logic';
 import { AnswerBox, Chain, HINTS, TimerBar, useCountdown } from './NoiTuPlay';
 import {
   GRACE_MS,
@@ -139,13 +139,18 @@ function Game(props: OnlineGameProps & { loaded: Loaded }) {
         onHint={() => setHints((h) => h - 1)}
         onAnswer={(w) => void tx((cur) => applyNoiTuWord(cur, uid, w, dict, serverNow()), 'word')}
         onGiveUp={() => void tx((cur) => applyNoiTuLose(cur, uid, 'giveup', serverNow()), 'giveup')}
+        onStuck={() => void tx((cur) => applyNoiTuLose(cur, uid, 'stuck', serverNow()), 'stuck')}
       />
       {o.winner && (
         <OnlineResult {...props} winner={o.winner}>
           <div className="muted" data-testid="nt-reason">
-            {t(o.reason === 'timeout' ? 'ntTimeout' : 'ntGaveUp', {
-              name: (o.winner === uid ? opp?.name : me?.name) ?? '',
-            })}
+            {t(
+              o.reason === 'timeout' ? 'ntTimeout' : o.reason === 'stuck' ? 'ntStuck' : 'ntGaveUp',
+              {
+                name: (o.winner === uid ? opp?.name : me?.name) ?? '',
+                w: last(state.chain[state.chain.length - 1]),
+              },
+            )}
             {' · '}
             {t('ntChainLen', { n: state.chain.length })}
           </div>

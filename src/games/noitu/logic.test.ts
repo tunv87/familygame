@@ -125,6 +125,8 @@ describe('[LG-21] Nối từ rules', () => {
     expect(t.reason).toBe('timeout');
     expect(play(t, 'viên phấn')).toBe(t); // game over
     expect(lose(play(s, 'viên phấn'), 'giveup').winner).toBe(2);
+    const stuck = lose(s, 'stuck'); // no word in the dictionary follows: a clear loss
+    expect([stuck.winner, stuck.reason]).toEqual([1, 'stuck']);
   });
 
   it('options exclude used words; the opening word is easy to continue', () => {
