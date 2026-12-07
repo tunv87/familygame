@@ -2494,6 +2494,14 @@ button.cn-die-btn {
 }
 
 /* ---------- quick language flags (every top bar) ---------- */
+.topbar > .icon-btn,
+.topbar-right {
+  flex-shrink: 0;
+}
+.topbar h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .topbar-right {
   display: flex;
   align-items: center;
