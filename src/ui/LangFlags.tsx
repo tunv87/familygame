@@ -33,26 +33,27 @@ function Flag({ lang }: { lang: Lang }) {
   );
 }
 
-/** Quick language switch shown in every top bar: 🇻🇳 | 🇬🇧, the current one highlighted. */
+/**
+ * Quick language switch shown in every top bar: one round button with the flag of the language
+ * in use and its short name under it (VI / EN); a tap switches to the other language.
+ */
 export function LangFlags() {
   const { lang } = useSettings();
+  const next: Lang = lang === 'vi' ? 'en' : 'vi';
   return (
-    <div className="lang-flags" role="group" data-testid="lang-flags">
-      {(['vi', 'en'] as Lang[]).map((l) => (
-        <button
-          key={l}
-          aria-label={l.toUpperCase()}
-          title={l === 'vi' ? 'Tiếng Việt' : 'English'}
-          aria-pressed={lang === l}
-          data-testid={`lang-${l}`}
-          onClick={() => {
-            sfx.tap();
-            setSettings({ lang: l });
-          }}
-        >
-          <Flag lang={l} />
-        </button>
-      ))}
-    </div>
+    <button
+      className="lang-switch"
+      data-testid="lang-switch"
+      data-lang={lang}
+      aria-label={lang === 'vi' ? 'Tiếng Việt → English' : 'English → Tiếng Việt'}
+      title={next === 'vi' ? 'Tiếng Việt' : 'English'}
+      onClick={() => {
+        sfx.tap();
+        setSettings({ lang: next });
+      }}
+    >
+      <Flag lang={lang} />
+      <span>{lang.toUpperCase()}</span>
+    </button>
   );
 }

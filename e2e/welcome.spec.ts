@@ -42,13 +42,16 @@ test('the public privacy page is served for the store listings', async ({ reques
   expect(html).toContain('Privacy Policy');
 });
 
-test('the flags in the top bar switch the language on any screen', async ({ page }) => {
+test('the flag in the top bar switches the language on any screen', async ({ page }) => {
   await page.goto('/#/settings');
-  await page.getByTestId('lang-en').click();
+  await expect(page.getByTestId('lang-switch')).toHaveAttribute('data-lang', 'vi');
+  await expect(page.getByTestId('lang-switch')).toContainText('VI');
+  await page.getByTestId('lang-switch').click();
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  await expect(page.getByTestId('lang-switch')).toContainText('EN');
   await page.goto('/');
   await expect(page.getByTestId('game-caro')).toContainText('Gomoku');
-  await page.getByTestId('lang-vi').click();
+  await page.getByTestId('lang-switch').click();
   await expect(page.getByTestId('game-caro')).toContainText('Cờ ca rô');
 });
 

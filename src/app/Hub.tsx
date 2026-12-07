@@ -50,7 +50,17 @@ export function Hub() {
             🎨<span className="theme-btn-now">{theme.pickEmoji}</span>
           </button>
         }
-        title={`${theme.titleEmoji} ${t('appName')} ${theme.titleEmoji}`.trim()}
+        title={
+          theme.titleEmoji ? (
+            <>
+              <span className="title-deco">{theme.titleEmoji} </span>
+              {t('appName')}
+              <span className="title-deco"> {theme.titleEmoji}</span>
+            </>
+          ) : (
+            t('appName')
+          )
+        }
         onTitleTap={onTitleTap}
         right={
           <button
