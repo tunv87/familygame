@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createRoom, joinByLink, newPlayer, readyUp } from './helpers';
+import jsQR from 'jsqr';
+import { PNG } from 'pngjs';
 
 test('online caro 3×3: host wins, then rematch swaps who starts', async ({ browser }) => {
   const a = await newPlayer(browser);
@@ -123,4 +125,23 @@ test('exit asks for confirmation mid-game and the friend sees you left', async (
   await a.getByTestId('confirm-exit').click();
   await expect(a.getByTestId('game-numbers')).toBeVisible();
   await expect(b.getByText('Bà đã rời phòng')).toBeVisible({ timeout: 15_000 });
+});
+
+test('waiting room shows a QR code that a camera reads as the join link', async ({ browser }) => {
+  const a = await newPlayer(browser);
+  await a.goto('/');
+  await a.getByTestId('game-caro').click();
+  await a.getByTestId('mode-online').click();
+  await a.getByTestId('size-3').click();
+  const code = await createRoom(a, 'Bà Ngoại');
+  const qr = a.getByTestId('room-qr').locator('svg');
+  await expect(qr).toBeVisible();
+  // decode the QR exactly as it is drawn on the screen
+  const png = PNG.sync.read(await qr.screenshot());
+  const read = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+  expect(read?.data).toMatch(new RegExp(`/#/join/${code}$`));
+  // the Ready button is still on the phone screen without scrolling
+  await expect(a.getByTestId('ready')).toBeInViewport();
+  await a.screenshot({ path: 'test-results/screens/room-qr.png' });
+  await a.context().close();
 });

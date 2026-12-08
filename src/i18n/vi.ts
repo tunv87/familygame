@@ -94,6 +94,7 @@ export const vi = {
   createRoomHint: 'Rồi gửi mã cho bạn',
   joinRoom: 'Vào phòng',
   joinRoomHint: 'Nhập mã bạn gửi',
+  scanToJoin: 'Quét bằng camera để vào phòng',
   roomCode: 'Mã phòng',
   enterCode: 'Nhập mã 4 số',
   share: 'Gửi cho bạn',

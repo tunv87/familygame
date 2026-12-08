@@ -90,6 +90,7 @@ export const en: Record<MessageKey, string> = {
   createRoomHint: 'Then send the code to a friend',
   joinRoom: 'Join a room',
   joinRoomHint: 'Enter the code you received',
+  scanToJoin: 'Scan with the camera to join',
   roomCode: 'Room code',
   enterCode: 'Enter the 4-digit code',
   share: 'Invite a friend',
