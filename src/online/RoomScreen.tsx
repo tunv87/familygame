@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { QRCodeSVG } from 'qrcode.react';
 import { useT } from '../i18n';
 import { createLogger } from '../lib/logger';
 import { sfx } from '../lib/sound';
@@ -254,13 +255,34 @@ export function RoomScreen() {
       <main className="screen">
         <TopBar title={title} onBack={leave} />
         <div className="center grow">
-          <div className="muted">{t('roomCode')}</div>
-          <div className="room-code" data-testid="room-code">
-            {code}
+          {/* the code to type, and beside it a QR code that family members in the same room
+              scan with the phone camera to join */}
+          <div className="room-invite">
+            <div className="room-invite-code">
+              <div className="muted">{t('roomCode')}</div>
+              <div className="room-code" data-testid="room-code">
+                {code}
+              </div>
+            </div>
+            <figure className="room-qr" data-testid="room-qr">
+              <QRCodeSVG
+                value={shareUrl(code)}
+                size={112}
+                marginSize={2}
+                level="M"
+                title={t('scanToJoin')}
+              />
+            </figure>
           </div>
+          <div className="muted room-qr-hint">📷 {t('scanToJoin')}</div>
           <button className="btn" onClick={share} data-testid="share">
             📤 {copied ? t('copied') : t('share')}
           </button>
+          {copied && (
+            <div className="banner" role="status" data-testid="paste-hint">
+              💬 {t('pasteHint')}
+            </div>
+          )}
           {watchLine}
           {multi ? (
             <MultiLobby room={room} uid={uid} isHost={isHost} watching={isSpectator} />
