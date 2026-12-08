@@ -4,6 +4,7 @@ export const vi = {
   home: 'Trang chủ',
   settings: 'Cài đặt',
   help: 'Cách chơi',
+  cancel: 'Hủy',
   close: 'Đóng',
   ok: 'OK',
   playAgain: 'Chơi lại',

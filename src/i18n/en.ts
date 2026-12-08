@@ -7,6 +7,7 @@ export const en: Record<MessageKey, string> = {
   home: 'Home',
   settings: 'Settings',
   help: 'How to play',
+  cancel: 'Cancel',
   close: 'Close',
   ok: 'OK',
   playAgain: 'Play again',

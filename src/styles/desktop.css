@@ -691,6 +691,12 @@
     align-self: start;
   }
 
+  /* dialogs opened from Settings still cover the whole screen */
+  .screen.settings-screen > .modal-backdrop {
+    align-self: stretch;
+    justify-self: stretch;
+  }
+
   .screen.settings-screen > .topbar {
     grid-column: 1 / -1;
   }
