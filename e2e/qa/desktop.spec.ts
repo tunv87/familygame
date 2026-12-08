@@ -56,3 +56,48 @@ for (const d of DESKTOPS) {
     await ctx.close();
   });
 }
+
+// Settings on a computer: two columns side by side, everything on one screen (no scrolling).
+for (const d of DEVICES.filter((x) => ['D8', 'D9'].includes(x.id))) {
+  test(`[UI-13] settings fit one screen in two columns on ${d.id} ${d.name}`, async ({
+    browser,
+  }) => {
+    const { page, ctx } = await openApp(browser, { device: d, name: 'Bé Na' });
+    await page.goto('/#/settings');
+    const theme = page.getByTestId('setting-theme');
+    await theme.waitFor({ timeout: 15_000 });
+    const r = await page.evaluate(() => {
+      const box = (id: string) =>
+        document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect();
+      return {
+        themeRight: box('setting-theme').right,
+        profileRight: box('setting-profile').right,
+        others: [...document.querySelectorAll('.settings-screen > .setting-row')].map(
+          (el) => el.getBoundingClientRect().left,
+        ),
+        scroll: document.documentElement.scrollHeight - innerHeight,
+      };
+    });
+    // the other settings start to the right of the profile/theme column
+    expect(Math.max(...r.others), '[UI-13] no second column').toBeGreaterThan(r.themeRight);
+    expect(r.scroll, '[UI-13] settings need scrolling').toBeLessThanOrEqual(1);
+    await evidence(page, 'desktop', d.id, '20-settings');
+    await ctx.close();
+  });
+}
+
+// A phone's browser must look like the app: the computer layout never switches on, upright or
+// turned sideways (a phone on its side is wide but short).
+for (const d of DEVICES.filter((x) => ['D2', 'D10'].includes(x.id))) {
+  test(`[UI-14] phone browser keeps the app layout on ${d.id} ${d.name}`, async ({ browser }) => {
+    const { page, ctx } = await openApp(browser, { device: d, name: 'Bé Na' });
+    await page.goto('/#/settings');
+    await page.getByTestId('setting-theme').waitFor({ timeout: 15_000 });
+    const cols = await page.evaluate(
+      () => getComputedStyle(document.querySelector('.settings-screen')!).gridTemplateColumns,
+    );
+    // the computer layout turns Settings into a two-column grid; the app layout is one column
+    expect(cols.split(' ').length, `[UI-14] ${d.id}: computer layout on a phone (${cols})`).toBe(1);
+    await ctx.close();
+  });
+}

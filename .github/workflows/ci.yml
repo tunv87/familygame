@@ -1,8 +1,15 @@
 name: CI
 
+# A branch with a pull request is checked once (as the PR), not twice (push and PR); a newer push
+# cancels the run still going for the same branch.
 on:
   push:
+    branches: [main]
   pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:

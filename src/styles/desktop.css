@@ -710,6 +710,24 @@
     grid-row: 4 / span 12;
   }
 
+  /* a laptop or a browser with toolbars (under 940 px high): tighter rows so the right column still fits without scrolling */
+  @media (max-height: 940px) {
+    .screen.settings-screen {
+      row-gap: 8px;
+    }
+
+    .screen.settings-screen > .setting-row {
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .screen.settings-screen > .btn {
+      padding-top: 8px;
+      padding-bottom: 8px;
+      min-height: 48px;
+    }
+  }
+
   /* the spacer that pushes the buttons down on a phone */
   .screen.settings-screen > .grow {
     display: none;
