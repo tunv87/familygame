@@ -237,3 +237,45 @@ test('on a computer the mode page shows the rules beside the modes, so it has no
   await expect(page.getByTestId('help')).toBeVisible();
   await ctx.close();
 });
+
+test('tablet landscape: name dialog has Cancel and covers the whole screen; Roll label is not cut', async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 1024, height: 768 },
+    locale: 'vi-VN',
+    storageState: SKIP_WELCOME,
+  });
+  const page = await ctx.newPage();
+  // Settings (two columns here): the dialog's dim background fills the screen, Hủy closes it
+  await page.goto('/#/settings');
+  await page.getByTestId('setting-profile').click();
+  const backdrop = page.locator('.modal-backdrop');
+  await expect(backdrop).toBeVisible();
+  expect((await backdrop.boundingBox())?.height).toBe(768);
+  await page.getByTestId('cancel-profile').click();
+  await expect(page.getByTestId('name-input')).toHaveCount(0);
+  // home: the round feedback button does not cover a game card's labels
+  await page.goto('/#/');
+  const fab = await page.getByTestId('feedback-open').boundingBox();
+  for (const tag of await page.locator('.mode-chip').all()) {
+    const b = await tag.boundingBox();
+    if (!b || !fab) continue;
+    const overlap =
+      b.x < fab.x + fab.width &&
+      fab.x < b.x + b.width &&
+      b.y < fab.y + fab.height &&
+      fab.y < b.y + b.height;
+    expect(overlap).toBe(false);
+  }
+  // Cờ cá ngựa: the Roll / pick-a-horse button never cuts its label
+  await page.goto('/#/cangua/play?mode=solo&bots=1');
+  const roll = page.getByTestId('cn-roll');
+  for (let i = 0; i < 15 && !(await roll.getAttribute('class'))?.includes('move'); i++) {
+    if ((await roll.getAttribute('class'))?.includes(' roll')) await roll.click();
+    await page.waitForTimeout(700);
+  }
+  const fits = await roll.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
+  expect(fits).toBe(true);
+  await ctx.close();
+});

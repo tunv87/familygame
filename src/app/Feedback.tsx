@@ -100,13 +100,14 @@ export function FeedbackButton() {
       <button
         className="feedback-fab"
         aria-label={t('feedbackTitle')}
+        title={t('feedbackShort')}
         data-testid="feedback-open"
         onClick={() => {
           sfx.tap();
           setOpen(true);
         }}
       >
-        💬<span>{t('feedbackShort')}</span>
+        💬
       </button>
       {open && <FeedbackModal onClose={() => setOpen(false)} />}
     </>

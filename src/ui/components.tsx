@@ -354,6 +354,11 @@ export function ProfileModal({
       >
         {t('save')}
       </button>
+      {onCancel && (
+        <button className="btn secondary" data-testid="cancel-profile" onClick={onCancel}>
+          {t('cancel')}
+        </button>
+      )}
     </Modal>
   );
 }
