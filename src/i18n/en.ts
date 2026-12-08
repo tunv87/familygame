@@ -95,6 +95,7 @@ export const en: Record<MessageKey, string> = {
   enterCode: 'Enter the 4-digit code',
   share: 'Invite a friend',
   copied: 'Link copied!',
+  pasteHint: 'Open Zalo or Messenger, pick a family member and paste (Ctrl+V) to send.',
   shareText: 'Come play {game} with me! Room code: {code}',
   waitingOpponent: 'Waiting for your friend…',
   ready: 'Ready',

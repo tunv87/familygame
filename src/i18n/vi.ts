@@ -99,6 +99,7 @@ export const vi = {
   enterCode: 'Nhập mã 4 số',
   share: 'Gửi cho bạn',
   copied: 'Đã chép link!',
+  pasteHint: 'Mở Zalo hoặc Messenger, chọn người thân rồi dán (Ctrl+V) để gửi.',
   shareText: 'Vào chơi {game} với mình nhé! Mã phòng: {code}',
   waitingOpponent: 'Đang chờ bạn vào…',
   ready: 'Sẵn sàng',

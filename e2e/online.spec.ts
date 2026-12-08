@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { createRoom, joinByLink, newPlayer, readyUp } from './helpers';
+import { SKIP_WELCOME, createRoom, joinByLink, newPlayer, readyUp } from './helpers';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
 
@@ -144,4 +144,26 @@ test('waiting room shows a QR code that a camera reads as the join link', async 
   await expect(a.getByTestId('ready')).toBeInViewport();
   await a.screenshot({ path: 'test-results/screens/room-qr.png' });
   await a.context().close();
+});
+
+test('on a computer "Gửi cho bạn" copies the link and says to paste it into Zalo or Messenger', async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    locale: 'vi-VN',
+    storageState: SKIP_WELCOME,
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  const a = await ctx.newPage();
+  await a.goto('/#/caro');
+  await a.getByTestId('mode-online').click();
+  await a.getByTestId('size-3').click();
+  const code = await createRoom(a, 'Bố');
+  // a desktop browser without a share sheet: the link goes to the clipboard
+  await a.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await a.getByTestId('share').click();
+  await expect(a.getByTestId('paste-hint')).toContainText('Zalo');
+  expect(await a.evaluate(() => navigator.clipboard.readText())).toContain(`#/join/${code}`);
+  await ctx.close();
 });

@@ -278,6 +278,11 @@ export function RoomScreen() {
           <button className="btn" onClick={share} data-testid="share">
             📤 {copied ? t('copied') : t('share')}
           </button>
+          {copied && (
+            <div className="banner" role="status" data-testid="paste-hint">
+              💬 {t('pasteHint')}
+            </div>
+          )}
           {watchLine}
           {multi ? (
             <MultiLobby room={room} uid={uid} isHost={isHost} watching={isSpectator} />
