@@ -36,6 +36,13 @@
     height: 100%;
   }
 
+  /* the 🔍 button sits at the foot of the left column, beside the board, never on a cell */
+  .screen.game:not(.tight) > .caro-wrap > .zoom-btn {
+    right: auto;
+    left: -96px;
+    bottom: 0;
+  }
+
   /* the left column stacks the two player chips */
   .screen.game:not(.tight) > .players:has(> .player) {
     flex-direction: column;

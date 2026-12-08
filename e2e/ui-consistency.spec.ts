@@ -279,3 +279,31 @@ test('tablet landscape: name dialog has Cancel and covers the whole screen; Roll
   expect(fits).toBe(true);
   await ctx.close();
 });
+
+test('tablet landscape with a short window: the 🔍 button never covers a caro cell', async ({
+  browser,
+}) => {
+  for (const [width, height] of [
+    [1024, 768],
+    [1024, 650],
+    [1180, 720],
+  ]) {
+    const ctx = await browser.newContext({
+      viewport: { width, height },
+      locale: 'vi-VN',
+      storageState: SKIP_WELCOME,
+    });
+    const page = await ctx.newPage();
+    await page.goto('/#/caro/play?mode=solo&size=15&level=easy');
+    const zoom = await page.locator('.zoom-btn').boundingBox();
+    const board = await page.getByTestId('caro-board').boundingBox();
+    if (!zoom || !board) throw new Error('board or 🔍 missing');
+    const overlap =
+      zoom.x < board.x + board.width &&
+      board.x < zoom.x + zoom.width &&
+      zoom.y < board.y + board.height &&
+      board.y < zoom.y + zoom.height;
+    expect(overlap, `${width}×${height}`).toBe(false);
+    await ctx.close();
+  }
+});
