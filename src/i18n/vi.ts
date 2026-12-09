@@ -321,6 +321,7 @@ export const vi = {
   cnStoryTitle: 'Cuộc đua của những chú ngựa',
   playCount: '{n} lượt chơi',
   playCountTotal: 'Đã có {n} lượt chơi',
+  visitCountTotal: 'Đã có {n} lượt truy cập',
   gameOff: 'Đang bảo trì',
   hubHeroTitle: 'Cả nhà cùng chơi, dù ở gần hay xa',
   hubHeroText:

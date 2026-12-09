@@ -1,6 +1,8 @@
 /**
  * Play counter shared by everyone: stats/plays/<game> is a number that goes up by one when a
  * game starts (a new round on one device, or a new online round, counted once by the host).
+ * The same play is also added to stats/daily/<YYYY-MM-DD>/<game> (day in Vietnam time), so
+ * plays per day can be seen in the Firebase Console.
  * Nothing about the player is stored. It uses plain HTTPS requests (no live database
  * connection on pages without online play) and is best-effort: offline or blocked, a play is
  * skipped silently and the numbers are simply not shown.
@@ -14,21 +16,36 @@ const log = createLogger('plays');
 
 export type PlayCounts = Partial<Record<GameId, number>>;
 
-const online = () =>
+export const online = () =>
   isOnlineConfigured && (typeof navigator === 'undefined' || navigator.onLine !== false);
 
-/**
- * Adds one play with the database's own increment: one request, no read first, and plays
- * from many devices at the same moment never overwrite each other.
- */
-async function addOne(game: GameId) {
-  const token = await idToken(true);
-  const res = await fetch(restUrl(`stats/plays/${game}`, token), {
+/** Today's date in Vietnam time (UTC+7, no daylight saving), as YYYY-MM-DD. */
+export function vnDay(now = Date.now()): string {
+  return new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
+}
+
+/** One database increment: no read first, so plays from many devices never overwrite each other. */
+export async function increment(path: string, token: string) {
+  const res = await fetch(restUrl(path, token), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ '.sv': { increment: 1 } }),
   });
-  if (!res.ok) throw new Error(`write ${res.status}`);
+  if (!res.ok) throw new Error(`write ${path} ${res.status}`);
+}
+
+/**
+ * Adds one play to the total and to today's count. Two separate requests, so a failure of
+ * one (for example the daily rules not yet published) never loses the other.
+ */
+async function addOne(game: GameId) {
+  const token = await idToken(true);
+  const results = await Promise.allSettled([
+    increment(`stats/plays/${game}`, token),
+    increment(`stats/daily/${vnDay()}/${game}`, token),
+  ]);
+  const failed = results.find((r) => r.status === 'rejected');
+  if (failed) throw failed.reason;
 }
 
 /**
