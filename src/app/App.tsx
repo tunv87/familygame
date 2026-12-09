@@ -54,6 +54,16 @@ const CaNguaLocal = lazyGame(
   () => import('../games/cangua/CaNguaLocal'),
   (m) => m.CaNguaLocal,
 );
+const CauDoSolo = lazyGame(
+  'caudo',
+  () => import('../games/caudo/CauDoSolo'),
+  (m) => m.CauDoSolo,
+);
+const CauDoSetup = lazyGame(
+  'caudo',
+  () => import('../games/caudo/CauDoSetup'),
+  (m) => m.CauDoSetup,
+);
 const CaNguaSetup = lazyGame(
   'cangua',
   () => import('../games/cangua/CaNguaSetup'),
@@ -221,6 +231,22 @@ export function App() {
               element={
                 <GameGate game="oanquan" play>
                   <OAQLocal />
+                </GameGate>
+              }
+            />
+            <Route
+              path="/caudo"
+              element={
+                <GameGate game="caudo">
+                  <CauDoSetup />
+                </GameGate>
+              }
+            />
+            <Route
+              path="/caudo/play"
+              element={
+                <GameGate game="caudo" play>
+                  <CauDoSolo />
                 </GameGate>
               }
             />

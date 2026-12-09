@@ -11,7 +11,7 @@
           ".validate": "newData.val() === $code"
         },
         "game": {
-          ".validate": "newData.val() === 'numbers' || newData.val() === 'caro' || newData.val() === 'coganh' || newData.val() === 'oanquan' || newData.val() === 'noitu' || newData.val() === 'cangua'"
+          ".validate": "newData.val() === 'numbers' || newData.val() === 'caro' || newData.val() === 'coganh' || newData.val() === 'oanquan' || newData.val() === 'noitu' || newData.val() === 'cangua' || newData.val() === 'caudo'"
         },
         "options": {
           ".validate": "newData.hasChildren()"
@@ -70,11 +70,11 @@
           ".validate": "newData.isString()"
         },
         "seat3": {
-          ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && data.parent().exists() && data.parent().child('game').val() === 'cangua' && data.parent().child('status').val() === 'waiting' && data.parent().child('guestUid').exists() && data.parent().child('guestUid').val() !== auth.uid) || (data.val() === auth.uid && !newData.exists()))",
+          ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && data.parent().exists() && (data.parent().child('game').val() === 'cangua' || data.parent().child('game').val() === 'caudo') && data.parent().child('status').val() === 'waiting' && data.parent().child('guestUid').exists() && data.parent().child('guestUid').val() !== auth.uid) || (data.val() === auth.uid && !newData.exists()))",
           ".validate": "newData.isString()"
         },
         "seat4": {
-          ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && data.parent().exists() && data.parent().child('game').val() === 'cangua' && data.parent().child('status').val() === 'waiting' && data.parent().child('seat3').exists() && data.parent().child('seat3').val() !== auth.uid && data.parent().child('guestUid').val() !== auth.uid) || (data.val() === auth.uid && !newData.exists()))",
+          ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && data.parent().exists() && (data.parent().child('game').val() === 'cangua' || data.parent().child('game').val() === 'caudo') && data.parent().child('status').val() === 'waiting' && data.parent().child('seat3').exists() && data.parent().child('seat3').val() !== auth.uid && data.parent().child('guestUid').val() !== auth.uid) || (data.val() === auth.uid && !newData.exists()))",
           ".validate": "newData.isString()"
         },
         "spectators": {
@@ -132,7 +132,7 @@
         ".read": true,
         "$game": {
           ".write": "auth != null && newData.exists()",
-          ".validate": "($game === 'numbers' || $game === 'caro' || $game === 'coganh' || $game === 'oanquan' || $game === 'noitu' || $game === 'cangua') && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+          ".validate": "($game === 'numbers' || $game === 'caro' || $game === 'coganh' || $game === 'oanquan' || $game === 'noitu' || $game === 'cangua' || $game === 'caudo') && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
         }
       }
     },

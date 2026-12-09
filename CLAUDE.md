@@ -1,7 +1,7 @@
 # Trò chơi gia đình (familygame)
 
 Web + app iOS/Android: React + Vite + TypeScript, Firebase Realtime Database (online rooms),
-PWA, Capacitor. Games in `src/games/` (caro, numbers, coganh, oanquan, noitu, cangua),
+PWA, Capacitor. Games in `src/games/` (caro, numbers, coganh, oanquan, noitu, cangua, caudo),
 online code in `src/online/`, rules in `database.rules.json`.
 
 ## Working with the owner
@@ -57,3 +57,5 @@ See `docs/hosting-firebase.md`. Post-deploy QA (`qa/post-deploy.mjs`) writes to 
   exact next number. Edge cases: `src/qa/rules-audit.test.ts`.
 - Online rooms: everyone presses Ready (`rooms/{code}/ready/{uid}`) before a game starts;
   reactions at `rooms/{code}/reactions/{uid}`.
+- Đố dân gian (`caudo`): riddles in `data/caudo/*.json` → `node scripts/build-caudo.mjs` builds
+  `src/games/caudo/riddles.json` (answers base64). Online 2–4 players, first right answer = 1 point.

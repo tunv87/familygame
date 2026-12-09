@@ -4,7 +4,7 @@ export type Mode = 'solo' | 'local' | 'online';
 export type GameGroup = 'folk' | 'mind';
 
 export interface GameInfo {
-  id: 'numbers' | 'caro' | 'coganh' | 'oanquan' | 'noitu' | 'cangua';
+  id: 'numbers' | 'caro' | 'coganh' | 'oanquan' | 'noitu' | 'cangua' | 'caudo';
   emoji: string;
   title: MessageKey;
   desc: MessageKey;
@@ -64,6 +64,15 @@ export const GAMES: GameInfo[] = [
     desc: 'gameNoiTuDesc',
     path: '/noitu',
     modes: ['solo', 'local', 'online'],
+    group: 'mind',
+  },
+  {
+    id: 'caudo',
+    emoji: '📜',
+    title: 'gameCauDo',
+    desc: 'gameCauDoDesc',
+    path: '/caudo',
+    modes: ['solo', 'online'],
     group: 'mind',
   },
   {

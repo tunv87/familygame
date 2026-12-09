@@ -294,6 +294,21 @@ describe('[SEC-10] Cờ cá ngựa rooms of up to four', () => {
     await ok(update(ref(a.db, 'rooms/1234'), { status: 'playing' }));
     await denied(seat(e, 'seat4', 'Em')); // no joining a game that has started
   });
+  it('Đố dân gian rooms take four players too', async () => {
+    const [a, b, c, d] = [await user(), await user(), await user(), await user()];
+    await ok(
+      set(ref(a.db, 'rooms/1234'), {
+        ...room(a.uid),
+        game: 'caudo',
+        options: { count: 10, secs: 60 },
+      }),
+    );
+    await ok(join(b));
+    await ok(seat(c, 'seat3', 'Chi'));
+    await ok(seat(d, 'seat4', 'Dũng'));
+    const p = ref(a.db, 'stats/plays/caudo');
+    await ok(set(p, 1)); // counted like the other games
+  });
   it('other games keep two players', async () => {
     const [a, b, c] = [await user(), await user(), await user()];
     await ok(set(ref(a.db, 'rooms/1234'), room(a.uid)));
