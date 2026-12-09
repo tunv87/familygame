@@ -8,7 +8,7 @@ name: Browsers
 # cancels the run still going for the same branch.
 on:
   push:
-    branches: [main]
+    branches: [main, production]
   pull_request:
   workflow_dispatch:
 

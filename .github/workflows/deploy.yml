@@ -1,13 +1,14 @@
 name: Deploy
 
-# Builds the web app on every push to main and publishes it:
+# Builds the web app on every push to the production branch and publishes it (main is for
+# day-to-day work; chosen commits are cherry-picked to production, see docs/release-flow.md):
 #  - to Firebase Hosting (project vb1-familygame, domain trochoigiadinh.com) when the repository
 #    variable HOSTING is "firebase" (needs the secret FIREBASE_SERVICE_ACCOUNT, see
 #    docs/hosting-firebase.md);
 #  - to GitHub Pages otherwise (only possible while the repository is public).
 on:
   push:
-    branches: [main]
+    branches: [production]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    # "Run workflow" by hand must also pick the production branch, never main
+    if: github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

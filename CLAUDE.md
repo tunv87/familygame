@@ -45,6 +45,9 @@ Unset the agent proxy for anything that starts the Firebase emulators:
 
 ## Hosting
 
+Branches: `main` = daily work, never deployed; `production` = live site, deployed on push.
+Only owner-chosen commits go to production: cherry-pick (`-x`) onto `release/*` from
+`origin/production`, PR into `production` (see `docs/release-flow.md`). Never force-push production.
 Deploy workflow: GitHub Pages unless repo variable `HOSTING=firebase`, then Firebase Hosting
 (project `vb1-familygame`, secret `FIREBASE_SERVICE_ACCOUNT`), domain trochoigiadinh.com.
 See `docs/hosting-firebase.md`. Post-deploy QA (`qa/post-deploy.mjs`) writes to the sheet.
