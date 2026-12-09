@@ -61,6 +61,10 @@ async function main() {
       <App />
     </StrictMode>,
   );
+  import('./online/visits').then(
+    (m) => m.countVisit(),
+    () => undefined, // counting is optional
+  );
 }
 
 /** Plain message (no app code needed) when the app itself cannot be loaded. */

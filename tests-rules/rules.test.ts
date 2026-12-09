@@ -333,6 +333,25 @@ describe('[SEC-11] play counter', () => {
     await denied(set(d(anon), 3)); // not signed in
     expect((await get(ref(anon, 'stats/daily/2026-12-08'))).val()).toEqual({ caro: 2 });
   });
+  it('visits: total and per day, only +1', async () => {
+    const a = await user();
+    const anon = await anonymousDb();
+    const total = (db: Database) => ref(db, 'stats/visits/total');
+    const day = (db: Database, d = '2026-12-09') => ref(db, `stats/visits/daily/${d}`);
+    await ok(set(total(a.db), 1));
+    await ok(set(total(a.db), 2));
+    await ok(set(day(a.db), 1));
+    await denied(set(total(a.db), 5)); // +3
+    await denied(set(day(a.db), 0)); // going down
+    await denied(remove(total(a.db)));
+    await denied(set(day(a.db, 'today'), 1)); // not a date
+    await denied(set(total(anon), 3)); // not signed in
+    await denied(set(ref(a.db, 'stats/visits/other'), 1));
+    expect((await get(ref(anon, 'stats/visits'))).val()).toEqual({
+      total: 2,
+      daily: { '2026-12-09': 1 },
+    });
+  });
 });
 
 describe('[SEC-12] game availability config', () => {

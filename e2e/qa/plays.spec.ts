@@ -68,3 +68,18 @@ test('[UX-29] offline: no counter and no errors from it', async ({ browser }) =>
   ).toEqual([]);
   await ctx.setOffline(false);
 });
+
+test('[UX-29] opening the website counts a visit, shown on the home screen', async ({
+  browser,
+}) => {
+  const { page, errors, ctx } = await openApp(browser);
+  await page.goto('/');
+  await page.waitForTimeout(4000); // a visit is sent a few seconds after the page opens
+  const other = await ctx.newPage(); // a new tab: its own visit
+  await other.goto('/');
+  const visits = other.getByTestId('visit-count');
+  await expect(visits, '[UX-29] no visit counter on the hub').toBeVisible({ timeout: 15_000 });
+  await expect(visits).toContainText('lượt truy cập');
+  expect(Number(await visits.getAttribute('data-count'))).toBeGreaterThanOrEqual(1);
+  expect(errors.filter((e) => /stats\/visits|\[visits\]/.test(e))).toEqual([]);
+});

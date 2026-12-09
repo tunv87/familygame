@@ -16,7 +16,7 @@ const log = createLogger('plays');
 
 export type PlayCounts = Partial<Record<GameId, number>>;
 
-const online = () =>
+export const online = () =>
   isOnlineConfigured && (typeof navigator === 'undefined' || navigator.onLine !== false);
 
 /** Today's date in Vietnam time (UTC+7, no daylight saving), as YYYY-MM-DD. */
@@ -25,7 +25,7 @@ export function vnDay(now = Date.now()): string {
 }
 
 /** One database increment: no read first, so plays from many devices never overwrite each other. */
-async function increment(path: string, token: string) {
+export async function increment(path: string, token: string) {
   const res = await fetch(restUrl(path, token), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },

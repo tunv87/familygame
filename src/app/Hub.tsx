@@ -4,7 +4,7 @@ import { GAMES, GROUPS } from '../games/registry';
 import { useT } from '../i18n';
 import { Card, Modal, TopBar } from '../ui/components';
 import { ModeChips } from '../ui/GamePoster';
-import { PlayCount } from '../ui/PlayCount';
+import { PlayCount, VisitCount } from '../ui/PlayCount';
 import { gameStatus, getGamesConfig, useGamesConfig } from './gameConfig';
 import { usePrefetchGames } from './lazyGames';
 import { useFamily } from './family';
@@ -125,6 +125,7 @@ export function Hub() {
           </p>
         </div>
         <PlayCount />
+        <VisitCount />
         <Card
           emoji="👨‍👩‍👧"
           title={t('family')}
