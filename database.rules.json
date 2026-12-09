@@ -154,7 +154,7 @@
           ".validate": "$day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
           "$game": {
             ".write": "auth != null && newData.exists()",
-            ".validate": "($game === 'numbers' || $game === 'caro' || $game === 'coganh' || $game === 'oanquan' || $game === 'noitu' || $game === 'cangua') && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+            ".validate": "($game === 'numbers' || $game === 'caro' || $game === 'coganh' || $game === 'oanquan' || $game === 'noitu' || $game === 'cangua' || $game === 'caudo') && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
           }
         }
       }

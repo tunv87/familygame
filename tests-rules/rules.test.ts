@@ -308,6 +308,7 @@ describe('[SEC-10] Cờ cá ngựa rooms of up to four', () => {
     await ok(seat(d, 'seat4', 'Dũng'));
     const p = ref(a.db, 'stats/plays/caudo');
     await ok(set(p, 1)); // counted like the other games
+    await ok(set(ref(a.db, 'stats/daily/2026-12-09/caudo'), 1));
   });
   it('other games keep two players', async () => {
     const [a, b, c] = [await user(), await user(), await user()];
