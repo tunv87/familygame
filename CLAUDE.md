@@ -14,6 +14,8 @@ online code in `src/online/`, rules in `database.rules.json`.
   `git fetch -q origin main && git merge -q -s ours origin/main -m "Merge main (squash of #N, same tree)"`
   and stop watching the PR.
 - Never skip or disable tests; re-run a flaky CI job at most once.
+- The Browsers workflow runs only on main and by hand (saves Actions minutes): for a PR that
+  changes screens, start it on the PR branch (`gh api -X POST repos/tunv87/familygame/actions/workflows/browsers.yml/dispatches -f ref=<branch>`).
 - Merge only what has no errors: every CI check on the PR's last commit is green, and no run of
   that commit failed (a "flaky" failure counts). If one failed, even on main too, find the cause,
   fix it in the PR and wait for green before merging.
