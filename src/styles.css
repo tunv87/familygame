@@ -460,6 +460,89 @@ input {
   font-weight: 700;
 }
 
+/* ---------- đố dân gian ---------- */
+.cd-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cd-card {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 14px 16px 18px;
+}
+.cd-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--muted);
+}
+.cd-question {
+  white-space: pre-line;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  text-align: center;
+}
+.cd-speak {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
+.cd-hint {
+  background: var(--avatar-bg);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+.cd-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--avatar-bg);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.cd-reveal.good {
+  border-color: var(--good);
+}
+.cd-reveal-title {
+  font-weight: 800;
+  font-size: 1.15em;
+}
+.cd-answer-line b {
+  font-size: 1.2em;
+}
+.cd-explain {
+  margin: 0;
+  line-height: 1.45;
+}
+.cd-score {
+  font-weight: 800;
+  padding: 0 6px;
+}
+.cd-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.cd-choice-row .btn {
+  flex: 1 1 0;
+  min-width: 72px;
+}
+.cd-ranking {
+  text-align: left;
+  margin: 4px auto;
+  padding-left: 1.4em;
+  line-height: 1.7;
+}
+
 /* ---------- caro ---------- */
 .caro-wrap {
   flex: 1;
@@ -2226,6 +2309,10 @@ input {
 [data-game='caro'] {
   --g1: #cfe0ff;
   --g2: #8fb4f8;
+}
+[data-game='caudo'] {
+  --g1: #fde6b0;
+  --g2: #e9b872;
 }
 [data-game='noitu'] {
   --g1: #e2fbb4;

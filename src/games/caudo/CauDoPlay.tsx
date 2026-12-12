@@ -1,0 +1,198 @@
+/** Pieces shared by the solo and online screens of Đố dân gian. */
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useT } from '../../i18n';
+import { createLogger } from '../../lib/logger';
+import { sfx } from '../../lib/sound';
+import { isCorrect, loadBank, type Riddle, type RiddleBank } from './logic';
+
+const log = createLogger('caudo');
+
+/** The riddles once downloaded: null while loading, 'error' if the download failed. */
+export function useBank(): RiddleBank | null | 'error' {
+  const [bank, setBank] = useState<RiddleBank | null | 'error'>(null);
+  useEffect(() => {
+    let live = true;
+    loadBank()
+      .then((b) => live && setBank(b))
+      .catch((e) => {
+        log.error('riddles failed to load', e);
+        if (live) setBank('error');
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return bank;
+}
+
+/** A Vietnamese voice of the device, if it has one (phones usually do). */
+function useViVoice(): SpeechSynthesisVoice | null {
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
+  useEffect(() => {
+    const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
+    if (!synth) return;
+    const pick = () =>
+      setVoice(synth.getVoices().find((v) => /^vi\b|^vi[-_]/i.test(v.lang)) ?? null);
+    pick();
+    synth.addEventListener?.('voiceschanged', pick);
+    return () => {
+      synth.removeEventListener?.('voiceschanged', pick);
+      synth.cancel();
+    };
+  }, []);
+  return voice;
+}
+
+/** 🔊 reads the riddle aloud; hidden when the device has no Vietnamese voice. */
+function SpeakButton({ text }: { text: string }) {
+  const t = useT();
+  const voice = useViVoice();
+  if (!voice) return null;
+  const speak = () => {
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\n/g, ', '));
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = 0.9;
+    synth.speak(u);
+  };
+  return (
+    <button
+      type="button"
+      className="icon-btn cd-speak"
+      onClick={speak}
+      aria-label={t('cdSpeak')}
+      data-testid="cd-speak"
+    >
+      🔊
+    </button>
+  );
+}
+
+export function RiddleCard({
+  riddle,
+  bank,
+  index,
+  total,
+}: {
+  riddle: Riddle;
+  bank: RiddleBank;
+  index: number;
+  total: number;
+}) {
+  const t = useT();
+  const cat = bank.cats.find((c) => c.id === riddle.cat);
+  return (
+    <section className="cd-card" data-testid="cd-card">
+      <div className="cd-card-top">
+        <span className="cd-cat">
+          {cat?.icon} {cat?.name}
+        </span>
+        <span className="cd-count" data-testid="cd-progress">
+          {t('cdProgress', { i: index + 1, n: total })}
+        </span>
+      </div>
+      <p className="cd-question" data-testid="cd-question">
+        {riddle.question}
+      </p>
+      <SpeakButton text={riddle.question} />
+    </section>
+  );
+}
+
+/** Text box + "Trả lời": a wrong answer shakes and may be tried again. */
+export function AnswerForm({
+  riddle,
+  enabled,
+  onRight,
+  onWrong,
+}: {
+  riddle: Riddle;
+  enabled: boolean;
+  onRight: (typed: string) => void;
+  onWrong?: (typed: string) => void;
+}) {
+  const t = useT();
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    setText('');
+    setError('');
+    if (enabled) inputRef.current?.focus({ preventScroll: true });
+  }, [riddle.id, enabled]);
+
+  const submit = (e?: FormEvent) => {
+    e?.preventDefault();
+    if (!enabled || !text.trim()) return;
+    if (isCorrect(riddle, text)) {
+      onRight(text);
+      return;
+    }
+    sfx.bad();
+    setError(t('cdWrong', { w: text.trim() }));
+    setText('');
+    onWrong?.(text);
+    inputRef.current?.focus({ preventScroll: true });
+  };
+
+  return (
+    <form className="nt-answer" onSubmit={submit} data-testid="cd-answer">
+      <div className="nt-input-row">
+        <input
+          ref={inputRef}
+          className="nt-input"
+          data-testid="cd-input"
+          value={text}
+          disabled={!enabled}
+          onChange={(e) => {
+            setText(e.target.value);
+            setError('');
+          }}
+          placeholder={t('cdPlaceholder')}
+          aria-label={t('cdPlaceholder')}
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
+          enterKeyHint="go"
+          maxLength={40}
+        />
+        <button className="btn nt-go" type="submit" disabled={!enabled} data-testid="cd-go">
+          {t('cdGo')}
+        </button>
+      </div>
+      <div className="nt-error" data-testid="cd-error" role="status">
+        {error}
+      </div>
+    </form>
+  );
+}
+
+/** The answer and why, shown once the riddle is over. */
+export function Reveal({
+  riddle,
+  title,
+  good,
+  children,
+}: {
+  riddle: Riddle;
+  title: string;
+  good?: boolean;
+  children?: React.ReactNode;
+}) {
+  const t = useT();
+  return (
+    <section className={`cd-reveal ${good ? 'good' : ''}`} data-testid="cd-reveal" role="status">
+      <div className="cd-reveal-title" data-testid="cd-reveal-title">
+        {title}
+      </div>
+      <div className="cd-answer-line">
+        {t('cdAnswerIs')} <b data-testid="cd-solution">{riddle.answers[0]}</b>
+      </div>
+      {riddle.explanation && <p className="cd-explain">💬 {riddle.explanation}</p>}
+      {children}
+    </section>
+  );
+}
