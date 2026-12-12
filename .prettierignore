@@ -11,3 +11,5 @@ qa/runs
 qa/evidence
 public/privacy.html
 public/support.html
+data
+src/games/caudo/riddles.json

@@ -19,7 +19,7 @@ config
 | `off`    | Vẫn hiện nhưng mờ, ghi "Đang bảo trì", không bấm vào được     |
 | `hidden` | Ẩn hẳn; mở bằng link thì thấy "Trò chơi này tạm thời chưa mở" |
 
-- Mã game: `numbers` (Tìm số), `caro`, `coganh`, `oanquan`, `noitu`, `cangua`.
+- Mã game: `numbers` (Tìm số), `caro`, `coganh`, `oanquan`, `noitu`, `cangua`, `caudo` (Đố dân gian).
 - Mã chế độ trong `modes`: `solo` (chơi với máy), `local` (cùng máy), `online`, `practice` (Tìm số: luyện tập).
 - Game đang `off` / `hidden` thì mọi chế độ của nó cũng vậy.
 - `online` tắt: không tạo được phòng mới; phòng đang chơi vẫn chơi nốt.

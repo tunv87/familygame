@@ -14,6 +14,8 @@ import { createLogger } from '../lib/logger';
 import { isNative } from '../lib/native';
 import { randomSeed } from '../lib/rng';
 import { initialCaNguaState } from '../games/cangua/online';
+import { loadBank, pickRiddles, DEFAULT_COUNT, DEFAULT_SECS } from '../games/caudo/logic';
+import { initialCauDoState } from '../games/caudo/online';
 import { initialCaroState } from '../games/caro/online';
 import { initialCoGanhState } from '../games/coganh/online';
 import { initialOAQState } from '../games/oanquan/online';
@@ -23,7 +25,14 @@ import { initialNoiTuState } from '../games/noitu/online';
 import { initialState as initialNumbersState, type NumbersLevel } from '../games/numbers/logic';
 import { ensureAuth, getDb, serverNow } from './firebase';
 import { countPlay } from './plays';
-import { ROOM_TTL_MS, maxPlayers, type GameId, type Room, type RoomOptions } from './types';
+import {
+  ROOM_TTL_MS,
+  isMulti,
+  maxPlayers,
+  type GameId,
+  type Room,
+  type RoomOptions,
+} from './types';
 export { allReady } from './types';
 import type { Profile } from '../app/settings';
 
@@ -91,7 +100,7 @@ export async function joinRoom(code: string, profile: Profile) {
   const member = !!players[uid];
   const seats = ['guestUid', 'seat3', 'seat4'] as const;
   const mine = seats.find((k) => room[k] === uid);
-  // the seat to claim: the guest seat, then (Cờ cá ngựa, before the game starts) seats 3 and 4
+  // the seat to claim: the guest seat, then (Cờ cá ngựa, Đố dân gian: before the game starts) seats 3 and 4
   const free = isHost || mine ? undefined : seats.find((k) => !room[k]);
   const noSeat =
     !member &&
@@ -99,7 +108,7 @@ export async function joinRoom(code: string, profile: Profile) {
     !mine &&
     (Object.keys(players).length >= maxPlayers(room.game) ||
       !free ||
-      (free !== 'guestUid' && (room.game !== 'cangua' || room.status !== 'waiting')));
+      (free !== 'guestUid' && (!isMulti(room.game) || room.status !== 'waiting')));
   if (noSeat) return watchAs(code, uid, profile, room);
   const me = {
     name: profile.name,
@@ -187,6 +196,13 @@ async function newState(room: Room, round: number) {
     .sort((a, b) => a[1].joinedAt - b[1].joinedAt)
     .map(([u]) => u);
   if (room.game === 'cangua') return initialCaNguaState(uids, randomSeed(), round - 1);
+  if (room.game === 'caudo') {
+    const bank = await loadBank();
+    const count = Math.max(1, Math.min(30, room.options.count ?? DEFAULT_COUNT));
+    const secs = Math.max(10, Math.min(180, room.options.secs ?? DEFAULT_SECS));
+    const ids = pickRiddles(bank.riddles, count, Math.random);
+    return initialCauDoState(uids, ids, secs, serverNow());
+  }
   if (room.game === 'numbers') {
     return initialNumbersState(
       (room.options.level ?? 'easy') as NumbersLevel,
