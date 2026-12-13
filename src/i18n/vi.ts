@@ -408,6 +408,13 @@ export const vi = {
   cdGotIt: '⚡ {name} đoán đúng trước!',
   cdNextSoon: 'Câu tiếp theo sắp hiện…',
   cdLastOne: 'Đó là câu cuối, xem kết quả nào…',
+  cdLevel0: 'Dễ',
+  cdLevel1: 'Vừa',
+  cdLevel2: 'Khó',
+  cdRightCount: '{n} câu đúng',
+  cdTip1: 'Gõ có dấu hay không dấu đều được',
+  cdTip2: 'Sai thì cứ đoán tiếp, không bị trừ điểm',
+  cdTip3: 'Bấm Enter để trả lời nhanh',
   cdLeft: 'Đã rời phòng',
   cdHelp1: 'Đọc câu đố, nghĩ xem nó nói về con gì, cái gì.',
   cdHelp2:

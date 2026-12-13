@@ -85,9 +85,15 @@ export function RiddleCard({
   const cat = bank.cats.find((c) => c.id === riddle.cat);
   return (
     <section className="cd-card" data-testid="cd-card">
+      <span className="cd-card-art" aria-hidden>
+        {cat?.icon ?? '📜'}
+      </span>
       <div className="cd-card-top">
-        <span className="cd-cat">
+        <span className="cd-chip cd-cat">
           {cat?.icon} {cat?.name}
+        </span>
+        <span className="cd-chip cd-diff" data-diff={riddle.diff}>
+          {t(`cdLevel${riddle.diff}` as const)}
         </span>
         <span className="cd-count" data-testid="cd-progress">
           {t('cdProgress', { i: index + 1, n: total })}
@@ -98,6 +104,22 @@ export function RiddleCard({
       </p>
       <SpeakButton text={riddle.question} />
     </section>
+  );
+}
+
+export type Mark = 'right' | 'shown' | 'done' | undefined;
+
+/** One dot per riddle: answered right, answer shown, the current one, still to come. */
+export function Dots({ total, index, marks }: { total: number; index: number; marks: Mark[] }) {
+  return (
+    <div className="cd-dots" aria-hidden>
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={`cd-dot ${marks[i] ?? ''} ${i === index && !marks[i] ? 'now' : ''}`}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -194,5 +216,17 @@ export function Reveal({
       {riddle.explanation && <p className="cd-explain">💬 {riddle.explanation}</p>}
       {children}
     </section>
+  );
+}
+
+/** A few reminders at the foot of the side panel (computers only, where there is room). */
+export function Tips() {
+  const t = useT();
+  return (
+    <ul className="cd-tips desk-only">
+      <li>🔤 {t('cdTip1')}</li>
+      <li>🔁 {t('cdTip2')}</li>
+      <li>⏎ {t('cdTip3')}</li>
+    </ul>
   );
 }

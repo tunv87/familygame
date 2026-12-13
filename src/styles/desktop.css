@@ -768,49 +768,122 @@
   }
 }
 
-/* ---------- Đố dân gian on a computer: one centred column, the riddle large ----------
-   A riddle has no board: the two-column game layout would leave half the screen empty. */
+/* ---------- Đố dân gian on a computer ----------
+   Left: the riddle on a large card, as tall as the screen. Right: a panel with the score,
+   progress dots, the answer box and buttons (online: players and clock on top). */
 @media (min-width: 1000px) and (orientation: landscape) and (min-height: 501px) {
   .screen.game:not(.tight):has(.cd-screen) {
     display: flex;
     flex-direction: column;
-    max-width: 1600px;
+    max-width: 1500px;
   }
 
   .screen.game:not(.tight) .cd-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(380px, 1fr);
+    gap: 28px;
+    flex: 1;
+    min-height: 0;
     width: 100%;
-    max-width: 880px;
-    margin: 0 auto;
-    gap: 16px;
   }
 
   .screen.game:not(.tight) .cd-card {
-    padding: 22px 32px 28px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 26px 40px 32px;
+    border-width: 3px;
+    border-radius: 28px;
+  }
+
+  .screen.game:not(.tight) .cd-card-top {
+    font-size: 1em;
   }
 
   .screen.game:not(.tight) .cd-question {
-    font-size: 1.75em;
-    margin-top: 16px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: clamp(1.7em, 2.5vw, 2.5em);
+    line-height: 1.55;
+    overflow: auto;
   }
 
-  .screen.game:not(.tight) .cd-reveal {
-    padding: 18px 28px;
-    font-size: 1.05em;
+  .screen.game:not(.tight) .cd-card-art {
+    font-size: 15rem;
+    right: -10px;
+    bottom: -40px;
   }
 
-  .screen.game:not(.tight) .cd-reveal > .btn {
-    align-self: center;
-    min-width: 280px;
+  .screen.game:not(.tight) .cd-speak {
+    right: 18px;
+    bottom: 18px;
   }
 
-  /* the hint and "show answer" buttons: one row, not taller than the answer box */
-  .screen.game:not(.tight) .cd-screen > .players .btn {
+  .screen.game:not(.tight) .cd-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    overflow: auto;
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    border: 2px solid var(--border);
+    border-radius: 28px;
+    padding: 22px;
+  }
+
+  .screen.game:not(.tight) .cd-side > * {
+    flex: none;
+  }
+
+  .screen.game:not(.tight) .cd-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed var(--border);
+  }
+
+  .screen.game:not(.tight) .cd-stats-score {
+    font-size: 1.3em;
+  }
+
+  .screen.game:not(.tight) .cd-dot {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* the answer box: the text box on its own line, the button under it, full width */
+  .screen.game:not(.tight) .cd-side .nt-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .screen.game:not(.tight) .cd-side .nt-go {
+    width: 100%;
+  }
+
+  .screen.game:not(.tight) .cd-side .players .btn {
     min-height: 0;
     white-space: nowrap;
   }
 
-  /* online: the players in one row above the riddle */
-  .screen.game:not(.tight) .cd-players {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  .screen.game:not(.tight) .cd-reveal > .btn {
+    margin-top: 4px;
+  }
+
+  .screen.game:not(.tight) .cd-tips {
+    margin: auto 0 0;
+    padding: 14px 0 0 0;
+    list-style: none;
+    border-top: 2px dashed var(--border);
+    color: var(--muted);
+    font-size: 0.9em;
+    line-height: 1.9;
+  }
+
+  .screen.game:not(.tight) .cd-side .cd-players {
+    grid-template-columns: 1fr 1fr;
   }
 }

@@ -405,6 +405,13 @@ export const en: Record<MessageKey, string> = {
   cdGotIt: '⚡ {name} got it first!',
   cdNextSoon: 'Next riddle coming…',
   cdLastOne: 'That was the last one, here come the results…',
+  cdLevel0: 'Easy',
+  cdLevel1: 'Medium',
+  cdLevel2: 'Hard',
+  cdRightCount: '{n} right',
+  cdTip1: 'Tone marks are optional',
+  cdTip2: 'Wrong? Keep guessing, nothing is lost',
+  cdTip3: 'Press Enter to answer',
   cdLeft: 'Left the room',
   cdHelp1: 'Read the riddle and guess which animal or thing it describes.',
   cdHelp2:

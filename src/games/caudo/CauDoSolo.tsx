@@ -6,7 +6,7 @@ import { createLogger } from '../../lib/logger';
 import { sfx } from '../../lib/sound';
 import { load, save } from '../../lib/storage';
 import { ExitConfirm, ResultModal, TopBar, useBackHandler } from '../../ui/components';
-import { AnswerForm, Reveal, RiddleCard, useBank } from './CauDoPlay';
+import { AnswerForm, Dots, Reveal, RiddleCard, Tips, useBank, type Mark } from './CauDoPlay';
 import { DEFAULT_COUNT, pickRiddles, type RiddleBank } from './logic';
 
 const log = createLogger('caudo-solo');
@@ -43,6 +43,7 @@ function Game({ bank }: { bank: RiddleBank }) {
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [over, setOver] = useState<null | 'right' | 'shown'>(null);
+  const [marks, setMarks] = useState<Mark[]>([]);
   const [hint, setHint] = useState(false);
   const [finished, setFinished] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
@@ -58,6 +59,7 @@ function Game({ bank }: { bank: RiddleBank }) {
   const end = (how: 'right' | 'shown') => {
     if (!riddle) return;
     setOver(how);
+    setMarks((m) => Object.assign([...m], { [i]: how }));
     markSeen(riddle.id);
     if (how === 'right') {
       sfx.good();
@@ -76,6 +78,7 @@ function Game({ bank }: { bank: RiddleBank }) {
     setGame((g) => g + 1);
     setI(0);
     setScore(0);
+    setMarks([]);
     setOver(null);
     setHint(false);
     setFinished(false);
@@ -95,47 +98,54 @@ function Game({ bank }: { bank: RiddleBank }) {
       {!riddle ? (
         <div className="center grow muted">{t('cdNone')}</div>
       ) : (
-        <div className="cd-screen grow">
+        <div className="cd-screen grow" data-game="caudo">
           <RiddleCard riddle={riddle} bank={bank} index={i} total={ids.length} />
-          {over ? (
-            <Reveal
-              riddle={riddle}
-              good={over === 'right'}
-              title={over === 'right' ? t('cdRight') : t('cdShown')}
-            >
-              <button className="btn" onClick={next} data-testid="cd-next" autoFocus>
-                {i + 1 >= ids.length ? `🏁 ${t('cdSeeResult')}` : `➡️ ${t('cdNext')}`}
-              </button>
-            </Reveal>
-          ) : (
-            <>
-              {hint && riddle.hint && (
-                <div className="cd-hint" data-testid="cd-hint-text">
-                  💡 {riddle.hint}
+          <div className="cd-side">
+            <div className="cd-stats">
+              <span className="cd-stats-score">⭐ {t('cdRightCount', { n: score })}</span>
+              <Dots total={ids.length} index={i} marks={marks} />
+            </div>
+            {over ? (
+              <Reveal
+                riddle={riddle}
+                good={over === 'right'}
+                title={over === 'right' ? t('cdRight') : t('cdShown')}
+              >
+                <button className="btn" onClick={next} data-testid="cd-next" autoFocus>
+                  {i + 1 >= ids.length ? `🏁 ${t('cdSeeResult')}` : `➡️ ${t('cdNext')}`}
+                </button>
+              </Reveal>
+            ) : (
+              <>
+                {hint && riddle.hint && (
+                  <div className="cd-hint" data-testid="cd-hint-text">
+                    💡 {riddle.hint}
+                  </div>
+                )}
+                <AnswerForm riddle={riddle} enabled onRight={() => end('right')} />
+                <div className="players">
+                  <button
+                    type="button"
+                    className="btn secondary grow"
+                    disabled={hint || !riddle.hint}
+                    onClick={() => setHint(true)}
+                    data-testid="cd-hint"
+                  >
+                    💡 {t('cdHint')}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn secondary grow"
+                    onClick={() => end('shown')}
+                    data-testid="cd-show"
+                  >
+                    🙈 {t('cdShow')}
+                  </button>
                 </div>
-              )}
-              <AnswerForm riddle={riddle} enabled onRight={() => end('right')} />
-              <div className="players">
-                <button
-                  type="button"
-                  className="btn secondary grow"
-                  disabled={hint || !riddle.hint}
-                  onClick={() => setHint(true)}
-                  data-testid="cd-hint"
-                >
-                  💡 {t('cdHint')}
-                </button>
-                <button
-                  type="button"
-                  className="btn secondary grow"
-                  onClick={() => end('shown')}
-                  data-testid="cd-show"
-                >
-                  🙈 {t('cdShow')}
-                </button>
-              </div>
-            </>
-          )}
+              </>
+            )}
+            <Tips />
+          </div>
         </div>
       )}
       {finished && (
