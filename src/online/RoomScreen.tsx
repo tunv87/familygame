@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { useT } from '../i18n';
@@ -18,30 +18,37 @@ import {
   startRematch,
   watchRoom,
 } from './room';
-import { isMulti, maxPlayers, type Room, type RoomPlayer } from './types';
+import { isMulti, maxPlayers, type GameId, type Room, type RoomPlayer } from './types';
+import { withRetry } from '../app/lazyGames';
 
-// each game's online screen is loaded when a room of that game opens
-const CaNguaOnline = lazy(() =>
-  import('../games/cangua/CaNguaOnline').then((m) => ({ default: m.CaNguaOnline })),
-);
-const CaroOnline = lazy(() =>
-  import('../games/caro/CaroOnline').then((m) => ({ default: m.CaroOnline })),
-);
-const CoGanhOnline = lazy(() =>
-  import('../games/coganh/CoGanhOnline').then((m) => ({ default: m.CoGanhOnline })),
-);
-const CauDoOnline = lazy(() =>
-  import('../games/caudo/CauDoOnline').then((m) => ({ default: m.CauDoOnline })),
-);
-const NoiTuOnline = lazy(() =>
-  import('../games/noitu/NoiTuOnline').then((m) => ({ default: m.NoiTuOnline })),
-);
-const OAQOnline = lazy(() =>
-  import('../games/oanquan/OAQOnline').then((m) => ({ default: m.OAQOnline })),
-);
-const NumbersOnline = lazy(() =>
-  import('../games/numbers/NumbersOnline').then((m) => ({ default: m.NumbersOnline })),
-);
+// each game's online screen (and the words / riddles it needs) is downloaded as soon as a room
+// of that game opens, so a network drop when the game starts does not stop it
+const ONLINE = {
+  cangua: () => import('../games/cangua/CaNguaOnline').then((m) => ({ default: m.CaNguaOnline })),
+  caro: () => import('../games/caro/CaroOnline').then((m) => ({ default: m.CaroOnline })),
+  coganh: () => import('../games/coganh/CoGanhOnline').then((m) => ({ default: m.CoGanhOnline })),
+  caudo: () =>
+    import('../games/caudo/CauDoOnline').then(async (m) => {
+      await (await import('../games/caudo/logic')).loadBank();
+      return { default: m.CauDoOnline };
+    }),
+  noitu: () =>
+    import('../games/noitu/NoiTuOnline').then(async (m) => {
+      await (await import('../games/noitu/dict')).loadDict();
+      return { default: m.NoiTuOnline };
+    }),
+  oanquan: () => import('../games/oanquan/OAQOnline').then((m) => ({ default: m.OAQOnline })),
+  numbers: () =>
+    import('../games/numbers/NumbersOnline').then((m) => ({ default: m.NumbersOnline })),
+} satisfies Record<GameId, () => Promise<{ default: ComponentType<OnlineGameProps> }>>;
+const onlineScreen = (g: GameId) => withRetry(ONLINE[g]);
+const CaNguaOnline = lazy(() => onlineScreen('cangua'));
+const CaroOnline = lazy(() => onlineScreen('caro'));
+const CoGanhOnline = lazy(() => onlineScreen('coganh'));
+const CauDoOnline = lazy(() => onlineScreen('caudo'));
+const NoiTuOnline = lazy(() => onlineScreen('noitu'));
+const OAQOnline = lazy(() => onlineScreen('oanquan'));
+const NumbersOnline = lazy(() => onlineScreen('numbers'));
 
 const log = createLogger('roomscreen');
 
@@ -105,6 +112,12 @@ export function RoomScreen() {
     return () => unsub?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
+
+  // download this game's screen while everyone gathers (once per game; errors are retried later)
+  const game = room?.game;
+  useEffect(() => {
+    if (game && game in ONLINE) void onlineScreen(game).catch(() => {});
+  }, [game]);
 
   const players = useMemo(() => room?.players ?? {}, [room]);
   const spectators = room?.spectators ?? {};
