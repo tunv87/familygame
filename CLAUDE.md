@@ -47,8 +47,7 @@ Unset the agent proxy for anything that starts the Firebase emulators:
 
 ## Hosting
 
-Branches: `main` = daily work, deployed only to the test copy (Firebase preview channel `staging`);
-`production` = live site. Release = workflow "Lên production" (PR `release/*` → `production` whose
+Branches: `main` = daily work, never deployed; `production` = live site, deployed on push. Release = workflow "Lên production" (PR `release/*` → `production` whose
 tree equals main); hotfix = cherry-pick (`-x`) onto `release/*` from `origin/production`. Merge release
 PRs only when the owner says so and checks are green. Never force-push production. See `docs/release-flow.md`.
 Deploy workflow: GitHub Pages unless repo variable `HOSTING=firebase`, then Firebase Hosting
