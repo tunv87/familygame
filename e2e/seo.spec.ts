@@ -24,7 +24,10 @@ test('the app replaces the static home-page text once it starts', async ({ page 
 test('a landing page links to the game', async ({ page }) => {
   await page.goto('/luat-choi-co-ganh.html');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Cờ Gánh');
-  await page.getByRole('link', { name: /Chơi Cờ Gánh ngay/ }).first().click();
+  await page
+    .getByRole('link', { name: /Chơi Cờ Gánh ngay/ })
+    .first()
+    .click();
   await expect(page).toHaveURL(/#\/coganh$/);
   await expect(page.locator('#seo-content')).toHaveCount(0);
 });

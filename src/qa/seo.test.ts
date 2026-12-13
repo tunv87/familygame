@@ -9,8 +9,8 @@ const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
 const SITE = 'https://trochoigiadinh.com';
 
 function jsonLd(html: string): unknown[] {
-  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
-    (m) => JSON.parse(m[1]),
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1]),
   );
 }
 type Faq = { name: string; acceptedAnswer: { text: string } };
