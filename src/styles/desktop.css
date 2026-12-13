@@ -767,3 +767,50 @@
     font-size: 1.3em;
   }
 }
+
+/* ---------- Đố dân gian on a computer: one centred column, the riddle large ----------
+   A riddle has no board: the two-column game layout would leave half the screen empty. */
+@media (min-width: 1000px) and (orientation: landscape) and (min-height: 501px) {
+  .screen.game:not(.tight):has(.cd-screen) {
+    display: flex;
+    flex-direction: column;
+    max-width: 1600px;
+  }
+
+  .screen.game:not(.tight) .cd-screen {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    gap: 16px;
+  }
+
+  .screen.game:not(.tight) .cd-card {
+    padding: 22px 32px 28px;
+  }
+
+  .screen.game:not(.tight) .cd-question {
+    font-size: 1.75em;
+    margin-top: 16px;
+  }
+
+  .screen.game:not(.tight) .cd-reveal {
+    padding: 18px 28px;
+    font-size: 1.05em;
+  }
+
+  .screen.game:not(.tight) .cd-reveal > .btn {
+    align-self: center;
+    min-width: 280px;
+  }
+
+  /* the hint and "show answer" buttons: one row, not taller than the answer box */
+  .screen.game:not(.tight) .cd-screen > .players .btn {
+    min-height: 0;
+    white-space: nowrap;
+  }
+
+  /* online: the players in one row above the riddle */
+  .screen.game:not(.tight) .cd-players {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
