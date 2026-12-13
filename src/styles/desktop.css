@@ -803,6 +803,7 @@
   .screen.game:not(.tight) .cd-question {
     flex: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     margin: 0;
@@ -854,10 +855,32 @@
     height: 16px;
   }
 
-  /* the answer box: the text box on its own line, the button under it, full width */
+  /* the answer box: the text box, a wrong-answer note right under it, then the button */
+  .screen.game:not(.tight) .cd-side .nt-answer {
+    gap: 8px;
+  }
+
   .screen.game:not(.tight) .cd-side .nt-input-row {
-    flex-direction: column;
-    align-items: stretch;
+    display: contents;
+  }
+
+  .screen.game:not(.tight) .cd-side .nt-error {
+    order: 1;
+    min-height: 0;
+    text-align: left;
+  }
+
+  .screen.game:not(.tight) .cd-side .nt-error:empty {
+    display: none;
+  }
+
+  .screen.game:not(.tight) .cd-side .nt-go {
+    order: 2;
+  }
+
+  /* "no tone marks needed" is among the tips at the foot of the panel */
+  .screen.game:not(.tight) .cd-note {
+    display: none;
   }
 
   .screen.game:not(.tight) .cd-side .nt-go {
@@ -881,6 +904,12 @@
     color: var(--muted);
     font-size: 0.9em;
     line-height: 1.9;
+  }
+
+  .screen.game:not(.tight) .cd-tips li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .screen.game:not(.tight) .cd-side .cd-players {

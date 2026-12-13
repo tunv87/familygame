@@ -5,8 +5,9 @@ import { useT } from '../../i18n';
 import { createLogger } from '../../lib/logger';
 import { sfx } from '../../lib/sound';
 import { load, save } from '../../lib/storage';
+import { CheckIcon } from '../../ui/icons';
 import { ExitConfirm, ResultModal, TopBar, useBackHandler } from '../../ui/components';
-import { AnswerForm, Dots, Reveal, RiddleCard, Tips, useBank, type Mark } from './CauDoPlay';
+import { AnswerForm, Progress, Reveal, RiddleCard, Tips, useBank, type Mark } from './CauDoPlay';
 import { DEFAULT_COUNT, pickRiddles, type RiddleBank } from './logic';
 
 const log = createLogger('caudo-solo');
@@ -86,24 +87,18 @@ function Game({ bank }: { bank: RiddleBank }) {
 
   return (
     <main className="screen game">
-      <TopBar
-        title={t('gameCauDo')}
-        onBack={exit}
-        right={
-          <span className="cd-score" data-testid="cd-score">
-            ⭐ {score}
-          </span>
-        }
-      />
+      <TopBar title={t('gameCauDo')} onBack={exit} />
       {!riddle ? (
         <div className="center grow muted">{t('cdNone')}</div>
       ) : (
         <div className="cd-screen grow" data-game="caudo">
-          <RiddleCard riddle={riddle} bank={bank} index={i} total={ids.length} />
+          <RiddleCard riddle={riddle} bank={bank} />
           <div className="cd-side">
             <div className="cd-stats">
-              <span className="cd-stats-score">⭐ {t('cdRightCount', { n: score })}</span>
-              <Dots total={ids.length} index={i} marks={marks} />
+              <span className="cd-stats-score" data-testid="cd-score">
+                ⭐ {t('cdRightCount', { n: score })}
+              </span>
+              <Progress total={ids.length} index={i} marks={marks} />
             </div>
             {over ? (
               <Reveal
@@ -126,12 +121,18 @@ function Game({ bank }: { bank: RiddleBank }) {
                 <div className="players">
                   <button
                     type="button"
-                    className="btn secondary grow"
+                    className={`btn secondary grow ${hint ? 'cd-hint-used' : ''}`}
                     disabled={hint || !riddle.hint}
                     onClick={() => setHint(true)}
                     data-testid="cd-hint"
                   >
-                    💡 {t('cdHint')}
+                    {hint ? (
+                      <>
+                        <CheckIcon size={20} /> {t('cdHintUsed')}
+                      </>
+                    ) : (
+                      <>💡 {t('cdHint')}</>
+                    )}
                   </button>
                   <button
                     type="button"

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useT } from '../../i18n';
 import { createLogger } from '../../lib/logger';
 import { sfx } from '../../lib/sound';
+import { BulbIcon, EnterIcon, RetryIcon, TypeIcon } from '../../ui/icons';
 import { isCorrect, loadBank, type Riddle, type RiddleBank } from './logic';
 
 const log = createLogger('caudo');
@@ -70,17 +71,7 @@ function SpeakButton({ text }: { text: string }) {
   );
 }
 
-export function RiddleCard({
-  riddle,
-  bank,
-  index,
-  total,
-}: {
-  riddle: Riddle;
-  bank: RiddleBank;
-  index: number;
-  total: number;
-}) {
+export function RiddleCard({ riddle, bank }: { riddle: Riddle; bank: RiddleBank }) {
   const t = useT();
   const cat = bank.cats.find((c) => c.id === riddle.cat);
   return (
@@ -95,12 +86,13 @@ export function RiddleCard({
         <span className="cd-chip cd-diff" data-diff={riddle.diff}>
           {t(`cdLevel${riddle.diff}` as const)}
         </span>
-        <span className="cd-count" data-testid="cd-progress">
-          {t('cdProgress', { i: index + 1, n: total })}
-        </span>
       </div>
       <p className="cd-question" data-testid="cd-question">
-        {riddle.question}
+        {riddle.question.split('\n').map((line, i) => (
+          <span key={i} className="cd-line">
+            {line}
+          </span>
+        ))}
       </p>
       <SpeakButton text={riddle.question} />
     </section>
@@ -109,16 +101,25 @@ export function RiddleCard({
 
 export type Mark = 'right' | 'shown' | 'done' | undefined;
 
-/** One dot per riddle: answered right, answer shown, the current one, still to come. */
-export function Dots({ total, index, marks }: { total: number; index: number; marks: Mark[] }) {
+/**
+ * "Câu 3/10" and one dot per riddle: answered right, answer shown, the current one, still to
+ * come.
+ */
+export function Progress({ total, index, marks }: { total: number; index: number; marks: Mark[] }) {
+  const t = useT();
   return (
-    <div className="cd-dots" aria-hidden>
-      {Array.from({ length: total }, (_, i) => (
-        <span
-          key={i}
-          className={`cd-dot ${marks[i] ?? ''} ${i === index && !marks[i] ? 'now' : ''}`}
-        />
-      ))}
+    <div className="cd-progress">
+      <span className="cd-count" data-testid="cd-progress">
+        {t('cdProgress', { i: index + 1, n: total })}
+      </span>
+      <span className="cd-dots" aria-hidden>
+        {Array.from({ length: total }, (_, i) => (
+          <span
+            key={i}
+            className={`cd-dot ${marks[i] ?? ''} ${i === index && !marks[i] ? 'now' : ''}`}
+          />
+        ))}
+      </span>
     </div>
   );
 }
@@ -138,6 +139,7 @@ export function AnswerForm({
   const t = useT();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
+  const [shake, setShake] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     setText('');
@@ -154,6 +156,7 @@ export function AnswerForm({
     }
     sfx.bad();
     setError(t('cdWrong', { w: text.trim() }));
+    setShake(true);
     setText('');
     onWrong?.(text);
     inputRef.current?.focus({ preventScroll: true });
@@ -164,7 +167,8 @@ export function AnswerForm({
       <div className="nt-input-row">
         <input
           ref={inputRef}
-          className="nt-input"
+          className={`nt-input ${shake ? 'cd-shake' : ''}`}
+          onAnimationEnd={() => setShake(false)}
           data-testid="cd-input"
           value={text}
           disabled={!enabled}
@@ -188,6 +192,7 @@ export function AnswerForm({
       <div className="nt-error" data-testid="cd-error" role="status">
         {error}
       </div>
+      {!error && <div className="cd-note">{t('cdNoTones')}</div>}
     </form>
   );
 }
@@ -224,9 +229,18 @@ export function Tips() {
   const t = useT();
   return (
     <ul className="cd-tips desk-only">
-      <li>🔤 {t('cdTip1')}</li>
-      <li>🔁 {t('cdTip2')}</li>
-      <li>⏎ {t('cdTip3')}</li>
+      <li>
+        <TypeIcon size={18} /> {t('cdNoTones')}
+      </li>
+      <li>
+        <RetryIcon size={18} /> {t('cdTip2')}
+      </li>
+      <li>
+        <BulbIcon size={18} /> {t('cdTip1')}
+      </li>
+      <li>
+        <EnterIcon size={18} /> {t('cdTip3')}
+      </li>
     </ul>
   );
 }

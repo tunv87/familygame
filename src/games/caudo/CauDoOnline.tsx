@@ -8,7 +8,7 @@ import { OnlineResult } from '../../online/OnlineResult';
 import { PlayerChip } from '../../online/PlayerChip';
 import { transactState } from '../../online/room';
 import type { OnlineGameProps } from '../../online/RoomScreen';
-import { AnswerForm, Dots, Reveal, RiddleCard, Tips, useBank } from './CauDoPlay';
+import { AnswerForm, Progress, Reveal, RiddleCard, Tips, useBank } from './CauDoPlay';
 import type { RiddleBank } from './logic';
 import {
   LATE_MS,
@@ -116,7 +116,7 @@ function Game(props: OnlineGameProps & { bank: RiddleBank }) {
 
   return (
     <div className="cd-screen grow" data-testid="cd-online" data-game="caudo">
-      {riddle && <RiddleCard riddle={riddle} bank={bank} index={o.q} total={o.ids.length} />}
+      {riddle && <RiddleCard riddle={riddle} bank={bank} />}
       <div className="cd-side">
         <div className="lobby-grid cd-players">
           {order.map((u) => (
@@ -142,7 +142,7 @@ function Game(props: OnlineGameProps & { bank: RiddleBank }) {
           </div>
         )}
         {!o.done && (
-          <Dots
+          <Progress
             total={o.ids.length}
             index={o.q}
             marks={o.ids.map((_, i) => (i < o.q || (i === o.q && over) ? 'done' : undefined))}
