@@ -4,12 +4,12 @@ name: Browsers
 #  - mobile-safari / mobile-chrome: the UI and UX suites in full on phone and tablet sizes
 #  - firefox-smoke / edge-smoke / safari-desktop-smoke: the BR smoke checks on a computer
 # Screenshots of every checked screen are kept as the run's artifact.
-# A branch with a pull request is checked once (as the PR), not twice (push and PR); a newer push
-# cancels the run still going for the same branch.
+# To save Actions minutes (a private repo on GitHub Free has a monthly allowance), it runs only
+# on main after a merge, or by hand (Actions → Browsers → Run workflow, pick the branch) for a PR
+# that changes how screens look or behave. A newer push cancels the run still going.
 on:
   push:
-    branches: [main, production]
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:

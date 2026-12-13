@@ -18,7 +18,7 @@ import {
   startRematch,
   watchRoom,
 } from './room';
-import { maxPlayers, type Room, type RoomPlayer } from './types';
+import { isMulti, maxPlayers, type Room, type RoomPlayer } from './types';
 
 // each game's online screen is loaded when a room of that game opens
 const CaNguaOnline = lazy(() =>
@@ -29,6 +29,9 @@ const CaroOnline = lazy(() =>
 );
 const CoGanhOnline = lazy(() =>
   import('../games/coganh/CoGanhOnline').then((m) => ({ default: m.CoGanhOnline })),
+);
+const CauDoOnline = lazy(() =>
+  import('../games/caudo/CauDoOnline').then((m) => ({ default: m.CauDoOnline })),
 );
 const NoiTuOnline = lazy(() =>
   import('../games/noitu/NoiTuOnline').then((m) => ({ default: m.NoiTuOnline })),
@@ -127,7 +130,7 @@ export function RoomScreen() {
 
   // Host starts the game once both players are in and both tapped Ready (Cờ cá ngựa: when
   // the host taps Start), and starts rematches.
-  const multi = room?.game === 'cangua';
+  const multi = isMulti(room?.game);
   useEffect(() => {
     if (!room || !isHost) return;
     const count = Object.keys(players).length;
@@ -169,7 +172,9 @@ export function RoomScreen() {
               ? t('gameNoiTu')
               : room?.game === 'cangua'
                 ? t('gameCaNgua')
-                : t('gameCaro');
+                : room?.game === 'caudo'
+                  ? t('gameCauDo')
+                  : t('gameCaro');
     const text = t('shareText', { game, code });
     if (await shareInvite({ title: t('appName'), text, url })) return;
     try {
@@ -193,7 +198,9 @@ export function RoomScreen() {
               ? t('gameNoiTu')
               : room?.game === 'cangua'
                 ? t('gameCaNgua')
-                : t('online');
+                : room?.game === 'caudo'
+                  ? t('gameCauDo')
+                  : t('online');
 
   // Android back button: same as the exit button (asks mid-game). Set below once known.
   const backRef = useRef<() => void>(() => void leave());
@@ -376,6 +383,8 @@ export function RoomScreen() {
             <NoiTuOnline {...props} />
           ) : room.game === 'cangua' ? (
             <CaNguaOnline {...props} />
+          ) : room.game === 'caudo' ? (
+            <CauDoOnline {...props} />
           ) : (
             <CaroOnline {...props} />
           )}

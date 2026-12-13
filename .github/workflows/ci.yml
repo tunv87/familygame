@@ -6,6 +6,9 @@ on:
   push:
     branches: [main, production]
   pull_request:
+  # started by the "Lên production" workflow for its release branch (a PR opened by a workflow
+  # does not start CI by itself)
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}

@@ -69,7 +69,13 @@ async function newPage(viewport, label) {
   });
   const page = await ctx.newPage();
   page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(`[${label}] console: ${m.text().slice(0, 200)}`);
+    if (m.type() !== 'error') return;
+    // "Failed to load resource" alone does not say which request failed: add its address
+    // (without the query, which can hold a sign-in token)
+    const at = m.text().startsWith('Failed to load resource')
+      ? ` @ ${m.location().url.split('?')[0]}`
+      : '';
+    errors.push(`[${label}] console: ${m.text().slice(0, 200)}${at}`);
   });
   page.on('pageerror', (e) => errors.push(`[${label}] page: ${String(e.message).slice(0, 200)}`));
   page.setDefaultTimeout(15_000);
