@@ -11,3 +11,9 @@ qa/runs
 qa/evidence
 public/privacy.html
 public/support.html
+data
+src/games/caudo/riddles.json
+public/luat-choi-co-ganh.html
+public/cach-choi-co-ca-ngua.html
+public/luat-choi-o-an-quan.html
+public/tro-choi-dan-gian-gia-dinh.html

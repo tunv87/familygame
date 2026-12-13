@@ -23,7 +23,7 @@ interface Family {
 export type Wins = Record<string, Partial<Record<GameId, number>>>;
 
 export const MAX_MEMBERS = 8;
-const GAMES: GameId[] = ['numbers', 'caro', 'coganh', 'oanquan', 'noitu', 'cangua'];
+const GAMES: GameId[] = ['numbers', 'caro', 'coganh', 'oanquan', 'noitu', 'cangua', 'caudo'];
 
 const newId = () => `m${Date.now().toString(36)}${Math.floor(Math.random() * 1e4).toString(36)}`;
 

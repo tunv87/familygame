@@ -6,7 +6,10 @@ export interface ThemeAssets {
   x: string;
   o: string;
   confetti: string[];
-  gameEmoji: Record<'numbers' | 'caro' | 'coganh' | 'oanquan' | 'noitu' | 'cangua', string>;
+  gameEmoji: Record<
+    'numbers' | 'caro' | 'coganh' | 'oanquan' | 'noitu' | 'cangua' | 'caudo',
+    string
+  >;
   /** hub title decoration */
   titleEmoji: string;
   themeColor: string;
@@ -30,6 +33,7 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
       oanquan: '🪨',
       noitu: '🔗',
       cangua: '🐴',
+      caudo: '📜',
     },
     titleEmoji: '',
     themeColor: '#ffb703',
@@ -48,6 +52,7 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
       oanquan: '🐚',
       noitu: '🧸',
       cangua: '🎠',
+      caudo: '🧩',
     },
     titleEmoji: '🎀',
     themeColor: '#ff8fc8',
@@ -66,6 +71,7 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
       oanquan: '🪙',
       noitu: '🎆',
       cangua: '🐎',
+      caudo: '🏮',
     },
     titleEmoji: '🏮',
     themeColor: '#c1121f',
@@ -84,6 +90,7 @@ export const THEMES: Record<ThemeId, ThemeAssets> = {
       oanquan: '🍪',
       noitu: '🔔',
       cangua: '🦌',
+      caudo: '🦉',
     },
     titleEmoji: '🎄',
     themeColor: '#1f7a4d',
