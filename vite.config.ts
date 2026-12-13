@@ -39,6 +39,8 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         cleanupOutdatedCaches: true,
+        // static pages (SEO landing pages, privacy, sitemap, robots) must not be swapped for the app
+        navigateFallbackDenylist: [/^\/[^/]+\.(html|xml|txt)$/],
         globPatterns: [
           '**/*.{js,css,html,svg,png,mp3}',
           '**/nunito-{latin,latin-ext,vietnamese}-*-normal-*.woff2',
