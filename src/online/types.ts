@@ -1,3 +1,4 @@
+import type { CauDoOnlineState } from '../games/caudo/online';
 import type { CaroOnlineState } from '../games/caro/online';
 import type { CaNguaOnlineState } from '../games/cangua/online';
 import type { CoGanhOnlineState } from '../games/coganh/online';
@@ -5,7 +6,7 @@ import type { NumbersState } from '../games/numbers/logic';
 import type { NoiTuOnlineState } from '../games/noitu/online';
 import type { OAQOnlineState } from '../games/oanquan/online';
 
-export type GameId = 'numbers' | 'caro' | 'coganh' | 'oanquan' | 'noitu' | 'cangua';
+export type GameId = 'numbers' | 'caro' | 'coganh' | 'oanquan' | 'noitu' | 'cangua' | 'caudo';
 
 export interface RoomPlayer {
   name: string;
@@ -17,6 +18,9 @@ export interface RoomPlayer {
 export interface RoomOptions {
   level?: string;
   size?: number;
+  /** Đố dân gian: riddles per game and seconds per riddle */
+  count?: number;
+  secs?: number;
 }
 
 export interface Room {
@@ -48,7 +52,8 @@ export interface Room {
     | CoGanhOnlineState
     | OAQOnlineState
     | NoiTuOnlineState
-    | CaNguaOnlineState;
+    | CaNguaOnlineState
+    | CauDoOnlineState;
 }
 
 /** Everyone in the room (at least two) tapped Ready; `except` need not (the host who starts). */
@@ -59,5 +64,8 @@ export function allReady(room: Pick<Room, 'players' | 'ready'>, except?: string)
 
 export const MAX_PLAYERS = 2;
 /** players a room of this game can hold */
-export const maxPlayers = (game: GameId) => (game === 'cangua' ? 4 : MAX_PLAYERS);
+export const maxPlayers = (game: GameId) =>
+  game === 'cangua' || game === 'caudo' ? 4 : MAX_PLAYERS;
+/** games for 2–4 players: the host starts when everyone else is ready */
+export const isMulti = (game: GameId | undefined) => !!game && maxPlayers(game) > 2;
 export const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
