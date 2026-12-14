@@ -19,8 +19,10 @@ concurrency:
 
 jobs:
   qa:
-    # only after a successful deploy (or when started by hand)
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # only after a successful deploy of the live site (production branch), or when started by hand
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'production')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

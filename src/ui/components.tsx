@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from './icons';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AVATARS, getProfile, setProfile, useProfile, type Profile } from '../app/settings';
@@ -48,7 +49,7 @@ export function TopBar({
             else navigate(-1);
           }}
         >
-          ⬅️
+          <ArrowLeftIcon size={28} />
         </button>
       ) : (
         (left ?? <span style={{ width: 'var(--tap)' }} />)

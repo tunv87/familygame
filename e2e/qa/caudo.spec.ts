@@ -82,7 +82,7 @@ test('[CD-02] online, three players: first right answer scores, time up, winner'
   for (const p of pages)
     await expect(p.getByTestId('cd-progress')).toHaveText(/1\/5/, { timeout: 15_000 });
   // everyone sees the same riddle
-  const q1 = await a.page.getByTestId('cd-question').innerText();
+  const q1 = (await a.page.getByTestId('cd-question').textContent()) ?? '';
   for (const p of [b.page, c.page]) await expect(p.getByTestId('cd-question')).toHaveText(q1);
 
   // An is wrong, Bình right: Bình scores, everyone sees the answer

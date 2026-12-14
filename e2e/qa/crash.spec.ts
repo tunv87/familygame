@@ -207,7 +207,14 @@ test('[CR-07] losing the connection mid-game and getting it back', async ({ brow
     a.page.getByTestId('status'),
     '[CR-07] game did not continue after reconnect',
   ).toContainText('Đến lượt bạn', { timeout: 15_000 });
-  const unexpected = [...a.errors, ...b.errors].filter((e) => !/ERR_INTERNET_DISCONNECTED/.test(e));
+  // Expected while offline: failed requests, and Chromium refusing the `unload` handler of the
+  // long-polling frame (.lp?dframe=t) Firebase falls back to after the socket dropped. Both come
+  // from the browser and the Firebase SDK, not from the app.
+  const unexpected = [...a.errors, ...b.errors].filter(
+    (e) =>
+      !/ERR_INTERNET_DISCONNECTED/.test(e) &&
+      !/Permissions policy violation: unload is not allowed/.test(e),
+  );
   expect(unexpected, '[CR-07] errors').toEqual([]);
 });
 

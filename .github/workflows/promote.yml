@@ -1,0 +1,54 @@
+name: Lên production
+
+# Actions → "Lên production" → Run workflow (branch main): opens a pull request that makes the
+# production branch (the live site) exactly like main is now. Merge that PR when every check is
+# green; the Deploy workflow then publishes it. Urgent fixes of single commits: docs/release-flow.md.
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Open the release pull request
+        run: |
+          git fetch -q origin main production
+          MAIN=$(git rev-parse origin/main)
+          PROD=$(git rev-parse origin/production)
+          if [ "$(git rev-parse "$MAIN^{tree}")" = "$(git rev-parse "$PROD^{tree}")" ]; then
+            echo "production đã giống main, không có gì để đưa lên." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          STAMP=$(TZ=Asia/Ho_Chi_Minh date +%Y-%m-%d-%H%M)
+          BR="release/$STAMP"
+          # changes from main that production does not have yet (cherry-picked ones left out)
+          LIST=$(git log --no-merges --format='- %s (%h)' --cherry-pick --right-only "$PROD...$MAIN" | head -60)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # a merge commit whose files are exactly main's: production keeps its history and
+          # becomes main as tested on the test copy
+          C=$(git commit-tree "$MAIN^{tree}" -p "$PROD" -p "$MAIN" -m "Lên production: main ${MAIN:0:7} ($STAMP)")
+          git push -q origin "$C:refs/heads/$BR"
+          BODY=$(printf 'Đưa production (web thật) giống hệt main `%s`.\n\nThay đổi:\n%s\n\nGộp khi mọi check xanh; Deploy sẽ tự lên web thật.' "${MAIN:0:7}" "$LIST")
+          URL=$(gh api "repos/$REPO/pulls" -f head="$BR" -f base=production \
+            -f title="Lên production $STAMP" -f body="$BODY" --jq .html_url)
+          # a branch pushed by a workflow does not start CI by itself
+          gh workflow run ci.yml --ref "$BR"
+          echo "PR: $URL" >> "$GITHUB_STEP_SUMMARY"
