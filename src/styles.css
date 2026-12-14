@@ -90,6 +90,7 @@ input {
 }
 
 .icon-btn {
+  color: var(--text);
   width: var(--tap);
   height: var(--tap);
   border-radius: 50%;
@@ -468,21 +469,167 @@ input {
 }
 .cd-card {
   position: relative;
-  background: var(--surface);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      color-mix(in srgb, var(--g2) 35%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(160deg, var(--surface) 40%, color-mix(in srgb, var(--g1) 55%, var(--surface)));
   border: 2px solid var(--primary);
   border-radius: var(--radius);
   padding: 14px 16px 18px;
+  box-shadow: var(--shadow);
+}
+.cd-card > * {
+  position: relative;
+}
+.cd-card-art {
+  position: absolute;
+  right: -8px;
+  bottom: -18px;
+  font-size: 6.5rem;
+  line-height: 1;
+  opacity: 0.13;
+  pointer-events: none;
 }
 .cd-card-top {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.9em;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.85em;
   font-weight: 700;
   color: var(--muted);
 }
+.cd-chip {
+  background: var(--avatar-bg);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.cd-diff[data-diff='1'] {
+  background: #fde2c4;
+  color: #9a4a00;
+}
+.cd-diff[data-diff='2'] {
+  background: #fbd0d0;
+  color: #a11d1d;
+}
+.cd-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.cd-count {
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.icon {
+  flex: none;
+  vertical-align: -0.2em;
+}
+.cd-hint-used:disabled {
+  opacity: 1;
+  color: var(--good);
+  border-color: var(--good);
+  box-shadow: none;
+}
+.nt-input.cd-shake {
+  border-color: var(--bad);
+  animation: cd-shake 0.4s ease;
+}
+@keyframes cd-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt-input.cd-shake {
+    animation: none;
+  }
+}
+/* the side panel only groups things on a computer; on a phone its parts follow the riddle */
+.cd-side {
+  display: contents;
+}
+.cd-players,
+.cd-timer {
+  order: -1;
+}
+.cd-screen .players .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: calc(var(--tap) * 0.8);
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+.cd-line {
+  display: block;
+  text-wrap: balance;
+}
+.cd-note {
+  margin-top: -4px;
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+.cd-screen .nt-error:empty {
+  display: none;
+}
+.cd-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.cd-stats-score {
+  font-weight: 800;
+}
+.cd-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cd-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+.cd-dot.right {
+  background: var(--good);
+  border-color: var(--good);
+}
+.cd-dot.shown {
+  background: var(--muted);
+  border-color: var(--muted);
+}
+.cd-dot.done {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cd-dot.now {
+  border-color: var(--primary);
+  background: var(--primary);
+  transform: scale(1.25);
+}
 .cd-question {
   white-space: pre-line;
+  text-wrap: balance;
   font-size: 1.3em;
   font-weight: 700;
   line-height: 1.5;

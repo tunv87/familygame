@@ -1,16 +1,14 @@
 name: Deploy
 
-# Two copies of the web app (docs/release-flow.md):
-#  - production branch → the live site trochoigiadinh.com (what players use);
-#  - main branch       → a test copy (Firebase Hosting preview channel "staging"), never the live site.
-# Hosting: Firebase Hosting (project vb1-familygame) when the repository variable HOSTING is
-# "firebase" (needs the secret FIREBASE_SERVICE_ACCOUNT, see docs/hosting-firebase.md); GitHub Pages
-# otherwise (live site only, and only while the repository is public).
-# The test copy uses the database in the repository variable STAGING_DATABASE_URL when it is set,
-# else the same database as the live site.
+# Builds the web app on every push to the production branch and publishes it (main is for
+# day-to-day work and is not deployed; see docs/release-flow.md):
+#  - to Firebase Hosting (project vb1-familygame, domain trochoigiadinh.com) when the repository
+#    variable HOSTING is "firebase" (needs the secret FIREBASE_SERVICE_ACCOUNT, see
+#    docs/hosting-firebase.md);
+#  - to GitHub Pages otherwise (only possible while the repository is public).
 on:
   push:
-    branches: [main, production]
+    branches: [production]
   workflow_dispatch:
 
 permissions:
@@ -19,12 +17,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: pages
   cancel-in-progress: true
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/production' || github.ref == 'refs/heads/main'
+    # "Run workflow" by hand must also pick the production branch, never main
+    if: github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,15 +33,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - name: Build
-        env:
-          STAGING_DB: ${{ github.ref == 'refs/heads/main' && vars.STAGING_DATABASE_URL || '' }}
-        run: |
-          # a variable from the environment wins over .env.production
-          if [ -n "$STAGING_DB" ]; then export VITE_FIREBASE_DATABASE_URL="$STAGING_DB"; fi
-          npm run build
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/production'
         with:
           path: dist
       - uses: actions/upload-artifact@v4
@@ -53,7 +45,7 @@ jobs:
 
   github-pages:
     needs: build
-    if: vars.HOSTING != 'firebase' && github.ref == 'refs/heads/production'
+    if: vars.HOSTING != 'firebase'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -73,15 +65,8 @@ jobs:
         with:
           name: site
           path: dist
-      - id: deploy
-        uses: FirebaseExtended/action-hosting-deploy@v0
+      - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: vb1-familygame
-          channelId: ${{ github.ref == 'refs/heads/production' && 'live' || 'staging' }}
-          # a preview channel lasts at most 30 days; every merge into main renews it
-          expires: ${{ github.ref == 'refs/heads/production' && '' || '30d' }}
-      - name: Link
-        run: |
-          echo "### ${{ github.ref == 'refs/heads/production' && 'Web thật' || 'Bản thử (main)' }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "${{ steps.deploy.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
+          channelId: live
