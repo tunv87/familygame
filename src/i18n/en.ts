@@ -319,7 +319,7 @@ export const en: Record<MessageKey, string> = {
   cnStoryTitle: 'The great horse race',
   playCount: '{n} games played',
   playCountTotal: '{n} games played so far',
-  visitCountTotal: '{n} visits so far',
+  playCountToday: 'Today: {n} games played',
   gameOff: 'Under maintenance',
   hubHeroTitle: 'Play together, near or far',
   hubHeroText:
