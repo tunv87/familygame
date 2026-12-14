@@ -14,15 +14,33 @@ const loaders = new Map<GameId, (() => Promise<unknown>)[]>();
 /** a promise that never settles: the page is closing, there is nothing left to show */
 const never = <T,>() => new Promise<T>(() => {});
 
-async function withRetry<T>(load: () => Promise<T>): Promise<T> {
-  try {
-    return await load();
-  } catch (e) {
-    // a download cut off because the page is closing (reload, leaving) is not an error
-    if (isLeaving()) return never<T>();
-    log.warn('game load failed, retrying', String(e));
-    await new Promise((r) => setTimeout(r, 600));
-    return load();
+/** Resolves when the device is online (at once if it already is). */
+export function whenOnline(): Promise<void> {
+  if (typeof navigator === 'undefined' || navigator.onLine !== false) return Promise.resolve();
+  return new Promise((r) => window.addEventListener('online', () => r(), { once: true }));
+}
+
+const RETRY_MS = [600, 1500, 3000, 6000];
+
+export async function withRetry<T>(load: () => Promise<T>): Promise<T> {
+  for (let i = 0; ; i++) {
+    try {
+      return await load();
+    } catch (e) {
+      // a download cut off because the page is closing (reload, leaving) is not an error
+      if (isLeaving()) return never<T>();
+      // offline (the network dropped as a game opened): wait for it and try again, instead of
+      // a message that asks to reload
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        log.warn('game load failed offline, waiting for the network', String(e));
+        await whenOnline();
+        continue;
+      }
+      // a weak network: try a few more times, waiting longer each time
+      if (i >= RETRY_MS.length) throw e;
+      log.warn('game load failed, retrying', String(e));
+      await new Promise((r) => setTimeout(r, RETRY_MS[i]));
+    }
   }
 }
 
