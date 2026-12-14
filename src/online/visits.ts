@@ -3,9 +3,8 @@
  * by one when someone opens the website or the app, once per tab (or app launch), not on every
  * reload. Like the play counter it stores nothing about the visitor and is best-effort.
  */
-import { useEffect, useState } from 'react';
 import { createLogger } from '../lib/logger';
-import { idToken, restUrl } from './firebase';
+import { idToken } from './firebase';
 import { increment, online, vnDay } from './plays';
 
 const log = createLogger('visits');
@@ -42,22 +41,3 @@ export function countVisit() {
   }, DELAY_MS);
 }
 
-/** Total visits, read when the page opens; null until known (or when offline). */
-export function useVisitCount(): number | null {
-  const [n, setN] = useState<number | null>(null);
-  useEffect(() => {
-    let live = true;
-    const id = setTimeout(() => {
-      if (!online()) return;
-      fetch(restUrl('stats/visits/total'))
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`read ${r.status}`))))
-        .then((v: unknown) => live && setN(Number(v) || 0))
-        .catch((e) => log.info('visit count unavailable', String(e)));
-    }, 300);
-    return () => {
-      live = false;
-      clearTimeout(id);
-    };
-  }, []);
-  return n;
-}

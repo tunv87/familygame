@@ -69,17 +69,18 @@ test('[UX-29] offline: no counter and no errors from it', async ({ browser }) =>
   await ctx.setOffline(false);
 });
 
-test('[UX-29] opening the website counts a visit, shown on the home screen', async ({
-  browser,
-}) => {
-  const { page, errors, ctx } = await openApp(browser);
+test('[UX-29] the home screen shows today\'s plays, not visits', async ({ browser }) => {
+  const { page, errors } = await openApp(browser);
+  await page.goto('/#/caro/play?mode=local&size=3');
+  await page.getByTestId('cell-4').click();
+  await page.waitForTimeout(1500); // a play is sent a moment after the round starts
+  await page.goto('about:blank');
   await page.goto('/');
-  await page.waitForTimeout(4000); // a visit is sent a few seconds after the page opens
-  const other = await ctx.newPage(); // a new tab: its own visit
-  await other.goto('/');
-  const visits = other.getByTestId('visit-count');
-  await expect(visits, '[UX-29] no visit counter on the hub').toBeVisible({ timeout: 15_000 });
-  await expect(visits).toContainText('lượt truy cập');
-  expect(Number(await visits.getAttribute('data-count'))).toBeGreaterThanOrEqual(1);
-  expect(errors.filter((e) => /stats\/visits|\[visits\]/.test(e))).toEqual([]);
+  const today = page.getByTestId('today-play-count');
+  await expect(today, '[UX-29] no plays-today line on the hub').toBeVisible({ timeout: 15_000 });
+  await expect(today).toContainText('Hôm nay');
+  expect(Number(await today.getAttribute('data-count'))).toBeGreaterThanOrEqual(1);
+  await expect(page.getByTestId('play-count')).toBeVisible();
+  await expect(page.getByText('lượt truy cập')).toHaveCount(0);
+  expect(errors.filter((e) => /stats\/|\[plays\]|\[visits\]/.test(e))).toEqual([]);
 });
