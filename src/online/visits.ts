@@ -40,4 +40,3 @@ export function countVisit() {
       .catch((e) => log.info('visit not counted', String(e)));
   }, DELAY_MS);
 }
-

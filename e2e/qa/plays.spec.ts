@@ -69,7 +69,7 @@ test('[UX-29] offline: no counter and no errors from it', async ({ browser }) =>
   await ctx.setOffline(false);
 });
 
-test('[UX-29] the home screen shows today\'s plays, not visits', async ({ browser }) => {
+test("[UX-29] the home screen shows today's plays, not visits", async ({ browser }) => {
   const { page, errors } = await openApp(browser);
   await page.goto('/#/caro/play?mode=local&size=3');
   await page.getByTestId('cell-4').click();
