@@ -96,3 +96,23 @@ export function usePlayCounts(): PlayCounts | null {
 export function totalPlays(c: PlayCounts) {
   return Object.values(c).reduce<number>((a, n) => a + (Number(n) || 0), 0);
 }
+
+/** Plays of every game today (Vietnam time); null until known (or when offline). */
+export function useTodayPlays(): number | null {
+  const [n, setN] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    const id = setTimeout(() => {
+      if (!online()) return;
+      fetch(restUrl(`stats/daily/${vnDay()}`))
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`read ${r.status}`))))
+        .then((v: PlayCounts | null) => live && setN(totalPlays(v ?? {})))
+        .catch((e) => log.info('today plays unavailable', String(e)));
+    }, 300);
+    return () => {
+      live = false;
+      clearTimeout(id);
+    };
+  }, []);
+  return n;
+}
