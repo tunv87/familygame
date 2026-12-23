@@ -28,6 +28,19 @@ function detectLang(): Lang {
   return langs.some((l) => l?.toLowerCase().startsWith('vi')) ? 'vi' : 'en';
 }
 
+/**
+ * `?lang=vi` / `?lang=en` in the link (e.g. trochoigiadinh.com/?lang=vi in a Facebook post) beats
+ * the device language; also accepted inside the hash (`/#/?lang=vi`).
+ */
+export function langFromUrl(search: string, hash = ''): Lang | null {
+  const q = (hash.split('?')[1] ?? '').split('#')[0];
+  for (const part of [search, q]) {
+    const v = new URLSearchParams(part).get('lang')?.toLowerCase();
+    if (v === 'vi' || v === 'en') return v;
+  }
+  return null;
+}
+
 export const AVATARS = ['🐶', '🐱', '🐰', '🐻', '🐼', '🦊', '🐯', '🐸', '🐵', '🦄', '🐧', '🐢'];
 
 function createStore<T>(key: string, fallback: T, clean: (v: T) => T) {
@@ -89,6 +102,11 @@ const profileStore = createStore<Profile>(
   { name: '', avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)] },
   cleanProfile,
 );
+
+// A language in the link wins over the device language and the saved choice, and is saved.
+const urlLang =
+  typeof location === 'undefined' ? null : langFromUrl(location.search, location.hash);
+if (urlLang && settingsStore.get().lang !== urlLang) settingsStore.set({ lang: urlLang });
 
 export const getSettings = settingsStore.get;
 export const setSettings = settingsStore.set;

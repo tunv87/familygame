@@ -74,3 +74,22 @@ test('the support page is served for the store listings', async ({ request }) =>
   expect(html).toContain('Hỗ trợ');
   expect(html).not.toContain('github.com');
 });
+
+test('a link with ?lang=vi opens in Vietnamese on an English device, and ?lang=en the other way', async ({
+  browser,
+}) => {
+  for (const [locale, lang, title] of [
+    ['en-US', 'vi', 'Chào mừng'],
+    ['vi-VN', 'en', 'Welcome'],
+  ] as const) {
+    const ctx = await browser.newContext({
+      ...devices['iPhone 14'],
+      locale,
+      storageState: { cookies: [], origins: [] },
+    });
+    const page = await ctx.newPage();
+    await page.goto(`/?ref=test&lang=${lang}`);
+    await expect(page.getByTestId('welcome')).toContainText(title);
+    await ctx.close();
+  }
+});
