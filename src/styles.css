@@ -2389,6 +2389,11 @@ input {
   margin: -4px 0 2px;
 }
 
+/* plays today sits right under the total, never on top of it */
+.hub-counts .play-count + .play-count {
+  margin-top: 0;
+}
+
 /* ---------- games and modes turned off by the owner ---------- */
 .card.off {
   opacity: 0.55;
