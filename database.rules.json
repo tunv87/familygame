@@ -148,6 +148,12 @@
           }
         }
       },
+      "refs": {
+        "$ref": {
+          ".write": "auth != null && newData.exists()",
+          ".validate": "$ref.matches(/^[a-z0-9-]{1,24}$/) && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+        }
+      },
       "daily": {
         ".read": true,
         "$day": {
