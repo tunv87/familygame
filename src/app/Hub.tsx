@@ -124,8 +124,10 @@ export function Hub() {
             })}
           </p>
         </div>
-        <PlayCount />
-        <TodayPlayCount />
+        <div className="hub-counts" data-testid="hub-counts">
+          <PlayCount />
+          <TodayPlayCount />
+        </div>
         <Card
           emoji="👨‍👩‍👧"
           title={t('family')}

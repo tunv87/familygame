@@ -180,9 +180,16 @@
     line-height: 1.5;
   }
 
-  .hub-hero .play-count {
+  /* total plays and plays today: one grid cell, side by side (never on top of each other) */
+  .hub-hero .hub-counts {
     grid-area: count;
     justify-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .hub-hero .play-count {
     margin: 4px 0 0;
     padding: 6px 14px;
     border-radius: 999px;
