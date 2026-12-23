@@ -95,6 +95,24 @@
          run JavaScript). React replaces it as soon as the app starts. Keep the FAQ answers word for
          word the same as the FAQPage JSON-LD above (checked by src/qa/seo.test.ts). -->
     <div id="root">
+      <!-- people see this splash while the app loads, not the text for crawlers below it -->
+      <div
+        id="splash"
+        style="
+          position: fixed;
+          inset: 0;
+          z-index: 1;
+          display: grid;
+          place-items: center;
+          background: #fff8e7;
+          color: #6b7280;
+          font:
+            700 18px system-ui,
+            sans-serif;
+        "
+      >
+        🎲 Đang mở trò chơi…
+      </div>
       <main
         id="seo-content"
         style="
@@ -112,7 +130,6 @@
           điện thoại và máy tính. Chơi với máy, chơi chung một máy, hoặc tạo phòng mã 4 số để chơi
           cùng người thân ở xa. Không quảng cáo, không cần tài khoản.
         </p>
-        <p>Đang mở trò chơi…</p>
         <ul>
           <li><a href="/tro-choi-dan-gian-gia-dinh.html">Trò chơi dân gian cho cả gia đình</a></li>
           <li><a href="/cach-choi-co-ca-ngua.html">Cách chơi Cờ Cá Ngựa</a></li>

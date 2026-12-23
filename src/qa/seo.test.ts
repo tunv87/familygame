@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import appFaq from '../app/faq.json';
 
 const root = resolve(__dirname, '../..');
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
@@ -72,6 +73,21 @@ describe('home page', () => {
       expect(section).toContain(q.name);
       expect(section).toContain(q.acceptedAnswer.text);
     }
+  });
+
+  it("the app's Hỏi đáp screen gives the same questions and answers, in both languages", () => {
+    const faq = faqOf(jsonLd(html));
+    expect(appFaq.vi).toEqual(faq.map((q) => [q.name, q.acceptedAnswer.text]));
+    expect(appFaq.en).toHaveLength(faq.length);
+  });
+
+  it('people see a splash while the app loads, not the text for crawlers', () => {
+    const splash = html.indexOf('id="splash"');
+    expect(splash).toBeGreaterThan(html.indexOf('<div id="root">'));
+    expect(splash).toBeLessThan(html.indexOf('id="seo-content"'));
+    expect(html.slice(splash, html.indexOf('id="seo-content"'))).toMatch(
+      /position: fixed;[\s\S]*inset: 0;/,
+    );
   });
 
   it('the static text sits inside #root so React replaces it when the app starts', () => {
