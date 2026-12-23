@@ -62,7 +62,7 @@ test('the feedback button opens the form and the quick contact links', async ({ 
   await expect(page.getByTestId('contact-zalo')).toBeVisible();
   await expect(page.getByTestId('contact-messenger')).toHaveAttribute(
     'href',
-    'https://fb.com/trochoigiadinhvn',
+    'https://m.me/trochoigiadinhvn',
   );
   await expect(page.getByTestId('contact-threads')).toBeVisible();
 });
