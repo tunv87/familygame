@@ -368,6 +368,29 @@ describe('[SEC-11] play counter', () => {
       daily: { '2026-12-09': 1 },
     });
   });
+  it('refs: a short label counts up by one; nothing else, and nobody can read them', async () => {
+    const a = await user();
+    const anon = await anonymousDb();
+    const r = (db: Database, l: string) => ref(db, `stats/refs/${l}`);
+    await ok(set(r(a.db, 'zalo'), 1));
+    await ok(set(r(a.db, 'zalo'), 2));
+    await ok(set(r(a.db, 'fb-group-1'), 1));
+    await denied(set(r(a.db, 'zalo'), 9)); // +7
+    await denied(set(r(a.db, 'zalo'), 1)); // going down
+    await denied(remove(r(a.db, 'zalo')));
+    await denied(set(r(a.db, 'Zalo'), 1)); // capital letter
+    await denied(set(r(a.db, 'zalo_group'), 1)); // underscore
+    await denied(set(r(a.db, 'a'.repeat(25)), 1)); // too long
+    await denied(set(r(a.db, 'zalo'), 'text'));
+    await denied(set(ref(a.db, 'stats/refs/zalo/extra'), 1)); // not a label
+    await denied(set(r(anon, 'zalo'), 3)); // not signed in
+    await denied(get(ref(anon, 'stats/refs'))); // only the owner reads them (Firebase Console)
+    await denied(get(ref(a.db, 'stats/refs')));
+    const owner = await fetch(`${DB_URL}/stats/refs.json?ns=${NS}`, {
+      headers: { Authorization: 'Bearer owner' },
+    });
+    expect(await owner.json()).toEqual({ 'fb-group-1': 1, zalo: 2 });
+  });
 });
 
 describe('[SEC-12] game availability config', () => {

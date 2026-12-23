@@ -1,7 +1,7 @@
 {
   "vi": {
     "title": "Chính sách quyền riêng tư",
-    "updated": "Cập nhật: 06/12/2026",
+    "updated": "Cập nhật: 23/12/2026",
     "sections": [
       [
         "Tóm tắt",
@@ -9,7 +9,7 @@
       ],
       [
         "Chơi một mình và chơi cùng máy",
-        "Tên, hình đại diện, các thành viên gia đình, số trận thắng, thử thách hôm nay, cài đặt và kỷ lục chỉ được lưu trên máy của bạn, không gửi đi đâu. Trong Nối từ, khi bạn bấm \"là từ có thật\", chỉ từ đó được gửi đi để bổ sung từ điển. Khi bắt đầu một ván, app cộng thêm 1 vào bộ đếm lượt chơi chung của game đó; không gửi kèm tên hay thông tin gì về bạn. Khi bạn bấm \"Góp ý\" và gửi, chỉ nội dung bạn viết và ngôn ngữ của app được gửi đi; không kèm tên hay mã máy."
+        "Tên, hình đại diện, các thành viên gia đình, số trận thắng, thử thách hôm nay, cài đặt và kỷ lục chỉ được lưu trên máy của bạn, không gửi đi đâu. Trong Nối từ, khi bạn bấm \"là từ có thật\", chỉ từ đó được gửi đi để bổ sung từ điển. Khi bắt đầu một ván, app cộng thêm 1 vào bộ đếm lượt chơi chung của game đó; không gửi kèm tên hay thông tin gì về bạn. Khi bạn bấm \"Góp ý\" và gửi, chỉ nội dung bạn viết và ngôn ngữ của app được gửi đi; không kèm tên hay mã máy. Nếu bạn mở trò chơi bằng một đường link có nhãn nguồn (ví dụ ?ref=zalo), app chỉ cộng 1 vào bộ đếm của nhãn đó để biết link nào được dùng; không gửi gì về bạn."
       ],
       [
         "Chơi với bạn (online)",
@@ -26,12 +26,12 @@
     ],
     "technical": [
       "Chi tiết kỹ thuật",
-      "Phòng chơi online dùng dịch vụ Google Firebase (Realtime Database, đăng nhập ẩn danh). Mỗi máy có một mã ẩn danh ngẫu nhiên, không gắn với tên thật, email hay số điện thoại. Dữ liệu được mã hoá khi truyền. Từ được đề xuất trong Nối từ được lưu trong Firebase (chỉ từ và thời điểm gửi). Bộ đếm lượt chơi chỉ là một con số cho mỗi game. Góp ý được lưu trong Firebase (nội dung, ngôn ngữ và thời điểm gửi)."
+      "Phòng chơi online dùng dịch vụ Google Firebase (Realtime Database, đăng nhập ẩn danh). Mỗi máy có một mã ẩn danh ngẫu nhiên, không gắn với tên thật, email hay số điện thoại. Dữ liệu được mã hoá khi truyền. Từ được đề xuất trong Nối từ được lưu trong Firebase (chỉ từ và thời điểm gửi). Bộ đếm lượt chơi chỉ là một con số cho mỗi game. Góp ý được lưu trong Firebase (nội dung, ngôn ngữ và thời điểm gửi). Bộ đếm nhãn nguồn chỉ là một con số cho mỗi nhãn."
     ]
   },
   "en": {
     "title": "Privacy Policy",
-    "updated": "Updated: 6 Dec 2026",
+    "updated": "Updated: 23 Dec 2026",
     "sections": [
       [
         "Summary",
@@ -39,7 +39,7 @@
       ],
       [
         "Playing alone or on one device",
-        "Your name, picture, family members, wins, daily challenges, settings and records stay on your device. Nothing is sent anywhere. In Word Chain, if you tap \"is a real word\", only that word is sent so we can add it to the dictionary. When a game starts, the app adds 1 to that game's shared play counter; nothing about you is sent with it. When you send something with \"Feedback\", only the text you wrote and the app language are sent; no name or device ID."
+        "Your name, picture, family members, wins, daily challenges, settings and records stay on your device. Nothing is sent anywhere. In Word Chain, if you tap \"is a real word\", only that word is sent so we can add it to the dictionary. When a game starts, the app adds 1 to that game's shared play counter; nothing about you is sent with it. When you send something with \"Feedback\", only the text you wrote and the app language are sent; no name or device ID. If you open the game from a link with a source label (for example ?ref=zalo), the app only adds 1 to that label's counter so we know which link was used; nothing about you is sent."
       ],
       [
         "Playing with a friend (online)",
@@ -56,7 +56,7 @@
     ],
     "technical": [
       "Technical details",
-      "Online rooms use Google Firebase (Realtime Database and anonymous sign-in). Each device gets a random anonymous ID that is not linked to a real name, email or phone number. Data is encrypted in transit. Words suggested in Word Chain are stored in Firebase (the word and the time only). The play counter is just one number per game. Feedback is stored in Firebase (the text, language and time only)."
+      "Online rooms use Google Firebase (Realtime Database and anonymous sign-in). Each device gets a random anonymous ID that is not linked to a real name, email or phone number. Data is encrypted in transit. Words suggested in Word Chain are stored in Firebase (the word and the time only). The play counter is just one number per game. Feedback is stored in Firebase (the text, language and time only). The source-label counter is just one number per label."
     ]
   }
 }

@@ -124,3 +124,28 @@ test('[UX-29] a game of Đố dân gian alone adds one play', async ({ browser }
     .toBeGreaterThanOrEqual(before + 1); // other tests running at the same time add plays too
   expect(errors, '[UX-29] errors').toEqual([]);
 });
+
+test('[UX-31] a link with ?ref= counts its label once per tab; a bad label counts nothing', async ({
+  browser,
+}) => {
+  const { page, errors } = await openApp(browser);
+  const label = `qa-${Date.now().toString(36)}`;
+  // the emulator's owner token reads what the rules keep private
+  const refs = async () =>
+    (await (
+      await fetch('http://127.0.0.1:9000/stats/refs.json?ns=demo-familygame-default-rtdb', {
+        headers: { Authorization: 'Bearer owner' },
+      })
+    ).json()) as Record<string, number> | null;
+  await page.goto(`/?ref=${label}`);
+  await expect.poll(async () => (await refs())?.[label], { timeout: 20_000 }).toBe(1);
+  await page.reload(); // same tab: not counted again
+  await page.waitForTimeout(5000);
+  expect((await refs())?.[label]).toBe(1);
+  // not a short slug: nothing is sent
+  await page.goto('about:blank');
+  await page.goto('/?ref=Bad_Label!');
+  await page.waitForTimeout(5000);
+  expect(Object.keys((await refs()) ?? {}).filter((k) => !k.startsWith('qa-'))).toEqual([]);
+  expect(errors.filter((e) => /stats\/|\[visits\]/.test(e))).toEqual([]);
+});
