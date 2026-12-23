@@ -90,6 +90,9 @@ export function SettingsScreen() {
       >
         💬 {t('feedbackTitle')}
       </button>
+      <button className="btn secondary" onClick={() => navigate('/faq')} data-testid="faq-open">
+        ❓ {t('faq')}
+      </button>
       <button className="btn secondary" onClick={() => navigate('/about')} data-testid="about">
         ℹ️ {t('about')} · {t('privacy')}
       </button>

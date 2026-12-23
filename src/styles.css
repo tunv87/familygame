@@ -2826,16 +2826,20 @@ button.cn-die-btn {
   z-index: 40;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 60px;
+  height: 60px;
   padding: 0;
   border-radius: 999px;
-  border: 2px solid var(--border);
-  background: var(--surface);
+  /* bright and outlined so it is easy to spot on the light home screen */
+  border: 3px solid #fff;
+  background: var(--accent);
+  color: #fff;
   font: inherit;
-  font-size: 1.2em;
+  font-size: 1.4em;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 6px 16px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
 /* room under the last cards so the round button never covers them */

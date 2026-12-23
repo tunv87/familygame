@@ -31,3 +31,14 @@ test('a landing page links to the game', async ({ page }) => {
   await expect(page).toHaveURL(/#\/coganh$/);
   await expect(page.locator('#seo-content')).toHaveCount(0);
 });
+
+test('Hỏi đáp is its own screen, opened from Settings', async ({ page }) => {
+  await page.goto('/#/settings');
+  await page.getByTestId('faq-open').click();
+  const faq = page.getByTestId('faq');
+  await expect(faq).toContainText('Luật chơi Cờ Gánh cơ bản như thế nào?');
+  await expect(faq.getByRole('link', { name: 'Cách chơi Cờ Cá Ngựa' })).toHaveAttribute(
+    'href',
+    '/cach-choi-co-ca-ngua.html',
+  );
+});
