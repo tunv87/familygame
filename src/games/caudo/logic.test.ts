@@ -81,3 +81,13 @@ describe('pickRiddles', () => {
     );
   });
 });
+
+describe('riddle text', () => {
+  it('prose questions are one line: only verse (a short line, like lục bát) may break lines', () => {
+    const prose = bank.riddles.filter((r) => {
+      const lines = r.question.split('\n');
+      return lines.length > 1 && lines.every((l) => l.split(/\s+/).length >= 9);
+    });
+    expect(prose.map((r) => r.id)).toEqual([]);
+  });
+});

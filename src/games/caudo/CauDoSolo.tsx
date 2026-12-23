@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useT } from '../../i18n';
 import { createLogger } from '../../lib/logger';
+import { useCountPlay } from '../../online/plays';
 import { sfx } from '../../lib/sound';
 import { load, save } from '../../lib/storage';
 import { CheckIcon } from '../../ui/icons';
@@ -36,6 +37,7 @@ function Game({ bank }: { bank: RiddleBank }) {
   const cat = params.get('cat') ?? undefined;
   const count = Math.max(1, Math.min(50, Number(params.get('n')) || DEFAULT_COUNT));
   const [game, setGame] = useState(0); // bumps on "play again"
+  useCountPlay('caudo', game); // one play per round, like the other games
   const ids = useMemo(() => {
     const seen = new Set(load<string[]>(SEEN_KEY, []));
     return pickRiddles(bank.riddles, count, Math.random, { cat, avoid: seen });

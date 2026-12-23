@@ -107,3 +107,45 @@ for (const id of ['D2', 'D8'] as const) {
     expect(apart, `[UX-29] the two counters overlap on ${id}`).toBe(true);
   });
 }
+
+test('[UX-29] a game of Đố dân gian alone adds one play', async ({ browser }) => {
+  const { page, errors } = await openApp(browser);
+  const before = await freshCount(page, '/#/caudo');
+  await page.getByTestId('mode-solo').click();
+  await page.getByTestId('cd-count-5').click();
+  await page.getByTestId('cd-cat-dong_vat').click();
+  await expect(page.getByTestId('cd-progress')).toHaveText(/1\/5/, { timeout: 15_000 });
+  await page.waitForTimeout(1500); // a play is sent a moment after the round starts
+  await expect
+    .poll(() => freshCount(page, '/#/caudo'), {
+      message: '[UX-29] caudo play not counted',
+      timeout: 20_000,
+    })
+    .toBeGreaterThanOrEqual(before + 1); // other tests running at the same time add plays too
+  expect(errors, '[UX-29] errors').toEqual([]);
+});
+
+test('[UX-31] a link with ?ref= counts its label once per tab; a bad label counts nothing', async ({
+  browser,
+}) => {
+  const { page, errors } = await openApp(browser);
+  const label = `qa-${Date.now().toString(36)}`;
+  // the emulator's owner token reads what the rules keep private
+  const refs = async () =>
+    (await (
+      await fetch('http://127.0.0.1:9000/stats/refs.json?ns=demo-familygame-default-rtdb', {
+        headers: { Authorization: 'Bearer owner' },
+      })
+    ).json()) as Record<string, number> | null;
+  await page.goto(`/?ref=${label}`);
+  await expect.poll(async () => (await refs())?.[label], { timeout: 20_000 }).toBe(1);
+  await page.reload(); // same tab: not counted again
+  await page.waitForTimeout(5000);
+  expect((await refs())?.[label]).toBe(1);
+  // not a short slug: nothing is sent
+  await page.goto('about:blank');
+  await page.goto('/?ref=Bad_Label!');
+  await page.waitForTimeout(5000);
+  expect(Object.keys((await refs()) ?? {}).filter((k) => !k.startsWith('qa-'))).toEqual([]);
+  expect(errors.filter((e) => /stats\/|\[visits\]/.test(e))).toEqual([]);
+});
