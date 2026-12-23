@@ -741,11 +741,22 @@
       padding-bottom: 6px;
     }
 
-    .screen.settings-screen > .btn {
+    .screen.settings-screen > .btn,
+    .screen.settings-screen > .settings-pair > .btn {
       padding-top: 8px;
       padding-bottom: 8px;
       min-height: 48px;
     }
+  }
+
+  /* Hỏi đáp and Giới thiệu side by side */
+  .screen.settings-screen > .settings-pair {
+    display: flex;
+    gap: 8px;
+  }
+
+  .screen.settings-screen > .settings-pair > .btn {
+    flex: 1;
   }
 
   /* the spacer that pushes the buttons down on a phone */

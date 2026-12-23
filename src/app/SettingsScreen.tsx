@@ -90,12 +90,15 @@ export function SettingsScreen() {
       >
         💬 {t('feedbackTitle')}
       </button>
-      <button className="btn secondary" onClick={() => navigate('/faq')} data-testid="faq-open">
-        ❓ {t('faq')}
-      </button>
-      <button className="btn secondary" onClick={() => navigate('/about')} data-testid="about">
-        ℹ️ {t('about')} · {t('privacy')}
-      </button>
+      {/* one row on a computer, so Settings still fits one screen */}
+      <div className="settings-pair">
+        <button className="btn secondary" onClick={() => navigate('/faq')} data-testid="faq-open">
+          ❓ {t('faq')}
+        </button>
+        <button className="btn secondary" onClick={() => navigate('/about')} data-testid="about">
+          ℹ️ {t('about')} · {t('privacy')}
+        </button>
+      </div>
       {devToolsUnlocked() && (
         <button className="btn secondary" onClick={() => navigate('/debug')} data-testid="debug">
           🪵 {t('debug')}

@@ -1249,6 +1249,10 @@ input {
 }
 
 /* ---------- about / welcome ---------- */
+.settings-pair {
+  display: contents;
+}
+
 .about-text {
   background: var(--surface);
   border: 2px solid var(--border);
