@@ -60,7 +60,10 @@ test('the feedback button opens the form and the quick contact links', async ({ 
   await page.getByTestId('feedback-open').click();
   await expect(page.getByTestId('feedback-modal')).toContainText('Góp ý');
   await expect(page.getByTestId('contact-zalo')).toBeVisible();
-  await expect(page.getByTestId('contact-messenger')).toBeVisible();
+  await expect(page.getByTestId('contact-messenger')).toHaveAttribute(
+    'href',
+    'https://fb.com/trochoigiadinhvn',
+  );
   await expect(page.getByTestId('contact-threads')).toBeVisible();
 });
 

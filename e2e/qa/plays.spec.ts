@@ -1,6 +1,6 @@
 /** Play counter on the hub and on each game page (qa/test-cases.md: UX-29). */
 import { expect, test, type Page } from '@playwright/test';
-import { openApp } from './fixtures';
+import { deviceById, openApp } from './fixtures';
 
 const countOn = async (page: Page) =>
   Number(await page.getByTestId('play-count').getAttribute('data-count'));
@@ -84,3 +84,26 @@ test("[UX-29] the home screen shows today's plays, not visits", async ({ browser
   await expect(page.getByText('lượt truy cập')).toHaveCount(0);
   expect(errors.filter((e) => /stats\/|\[plays\]|\[visits\]/.test(e))).toEqual([]);
 });
+
+for (const id of ['D2', 'D8'] as const) {
+  test(`[UX-29] total plays and plays today never overlap (${id})`, async ({ browser }) => {
+    const { page } = await openApp(browser, { device: deviceById(id) });
+    await page.goto('/#/caro/play?mode=local&size=3');
+    await page.getByTestId('cell-4').click();
+    await page.waitForTimeout(1500); // a play is sent a moment after the round starts
+    await page.goto('about:blank');
+    await page.goto('/');
+    const total = page.getByTestId('play-count');
+    const today = page.getByTestId('today-play-count');
+    await expect(today).toBeVisible({ timeout: 15_000 });
+    await expect(total).toBeVisible();
+    const a = (await total.boundingBox())!;
+    const b = (await today.boundingBox())!;
+    const apart =
+      a.x + a.width <= b.x ||
+      b.x + b.width <= a.x ||
+      a.y + a.height <= b.y ||
+      b.y + b.height <= a.y;
+    expect(apart, `[UX-29] the two counters overlap on ${id}`).toBe(true);
+  });
+}
