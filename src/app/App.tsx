@@ -5,6 +5,7 @@ import { createLogger } from '../lib/logger';
 import { JoinScreen } from '../online/JoinScreen';
 import { RoomScreen } from '../online/RoomScreen';
 import { AboutScreen } from './AboutScreen';
+import { FaqScreen } from './FaqScreen';
 import { DebugScreen } from './DebugScreen';
 import { Hub } from './Hub';
 import { SettingsScreen } from './SettingsScreen';
@@ -289,6 +290,7 @@ export function App() {
             <Route path="/family" element={<FamilyScreen />} />
             <Route path="/debug" element={<DebugScreen />} />
             <Route path="/about" element={<AboutScreen />} />
+            <Route path="/faq" element={<FaqScreen />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
