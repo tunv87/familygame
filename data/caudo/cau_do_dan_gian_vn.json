@@ -4778,7 +4778,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "trung_binh",
-      "question": "Bánh gì vỏ trong suốt nhìn thấu nhân tôm thịt\nĐặc sản nổi tiếng của đất cố đô Huế?",
+      "question": "Bánh gì vỏ trong suốt nhìn thấu nhân tôm thịt, đặc sản nổi tiếng của đất cố đô Huế?",
       "answer": "Bánh bột lọc",
       "accepted_answers": [
         "bánh bột lọc"
@@ -4794,7 +4794,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "trung_binh",
-      "question": "Bánh gì nghe tên tưởng đồ chơi của bé\nVỏ mềm màu nâu, thơm mùi mật mía và gừng?",
+      "question": "Bánh gì nghe tên tưởng đồ chơi của bé, vỏ mềm màu nâu, thơm mùi mật mía và gừng?",
       "answer": "Bánh mật (Bánh tro / Bánh ngào)",
       "accepted_answers": [
         "bánh mật",
@@ -4813,7 +4813,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "trung_binh",
-      "question": "Bánh gì tên gọi nghe như đang xếp hàng\nẤn vào khuôn gỗ khắc hoa văn rõ nét?",
+      "question": "Bánh gì tên gọi nghe như đang xếp hàng, ấn vào khuôn gỗ khắc hoa văn rõ nét?",
       "answer": "Bánh in",
       "accepted_answers": [
         "bánh in"
@@ -5925,7 +5925,7 @@
       "category_id": "dong_vat",
       "category_name": "Động vật & Côn trùng",
       "difficulty": "de",
-      "question": "Con gì mang đôi kiếm nhỏ trên hai chân trước\nĐứng yên trên cành cây rình bắt sâu bọ?",
+      "question": "Con gì mang đôi kiếm nhỏ trên hai chân trước, đứng yên trên cành cây rình bắt sâu bọ?",
       "answer": "Con bọ ngựa",
       "accepted_answers": [
         "con bọ ngựa",
@@ -6050,7 +6050,7 @@
       "category_id": "dong_vat",
       "category_name": "Động vật & Côn trùng",
       "difficulty": "trung_binh",
-      "question": "Con gì có cái mỏ dài gõ 'cốc cốc' vào thân cây\nGiúp bác sĩ rừng tìm bắt sâu đục thân?",
+      "question": "Con gì có cái mỏ dài gõ 'cốc cốc' vào thân cây, giúp bác sĩ rừng tìm bắt sâu đục thân?",
       "answer": "Chim gõ kiến",
       "accepted_answers": [
         "chim gõ kiến",
@@ -6107,7 +6107,7 @@
       "category_id": "cay_coi_hoa_qua",
       "category_name": "Cây cối & Hoa quả",
       "difficulty": "de",
-      "question": "Quả gì vỏ vàng cong cong như vầng trăng khuyết\nBóc vỏ ra ăn mềm ngọt, bạn khỉ rất mê?",
+      "question": "Quả gì vỏ vàng cong cong như vầng trăng khuyết, bóc vỏ ra ăn mềm ngọt, bạn khỉ rất mê?",
       "answer": "Quả chuối",
       "accepted_answers": [
         "quả chuối",
@@ -6268,7 +6268,7 @@
       "category_id": "cay_coi_hoa_qua",
       "category_name": "Cây cối & Hoa quả",
       "difficulty": "de",
-      "question": "Củ gì vỏ màu đỏ tím hoặc vàng nâu\nLuộc lên bở tơi thơm lừng, ăn nóng ngày đông rất ấm bụng?",
+      "question": "Củ gì vỏ màu đỏ tím hoặc vàng nâu, luộc lên bở tơi thơm lừng, ăn nóng ngày đông rất ấm bụng?",
       "answer": "Củ khoai lang",
       "accepted_answers": [
         "củ khoai lang",
@@ -6338,7 +6338,7 @@
       "category_id": "cay_coi_hoa_qua",
       "category_name": "Cây cối & Hoa quả",
       "difficulty": "de",
-      "question": "Hoa gì sắc vàng rực rỡ nở vào mùa thu\nBiểu tượng của sự trường thọ và hiếu thảo?",
+      "question": "Hoa gì sắc vàng rực rỡ nở vào mùa thu, biểu tượng của sự trường thọ và hiếu thảo?",
       "answer": "Hoa cúc",
       "accepted_answers": [
         "hoa cúc",
@@ -6467,7 +6467,7 @@
       "category_id": "cay_coi_hoa_qua",
       "category_name": "Cây cối & Hoa quả",
       "difficulty": "trung_binh",
-      "question": "Cây gì tán xòe rộng lớn đứng ở đầu làng\nCùng giếng nước, sân đình đi vào ký ức người Việt?",
+      "question": "Cây gì tán xòe rộng lớn đứng ở đầu làng, cùng giếng nước, sân đình đi vào ký ức người Việt?",
       "answer": "Cây đa",
       "accepted_answers": [
         "cây đa",
@@ -6576,7 +6576,7 @@
       "category_id": "do_vat",
       "category_name": "Đồ vật & Công cụ truyền thống",
       "difficulty": "de",
-      "question": "Cái gì thân tròn dài như chiếc gậy nhỏ\nCó đôi có cặp giúp người Việt gắp thức ăn?",
+      "question": "Cái gì thân tròn dài như chiếc gậy nhỏ, có đôi có cặp giúp người Việt gắp thức ăn?",
       "answer": "Đôi đũa",
       "accepted_answers": [
         "đôi đũa",
@@ -6650,7 +6650,7 @@
       "category_id": "do_vat",
       "category_name": "Đồ vật & Công cụ truyền thống",
       "difficulty": "de",
-      "question": "Cái gì có tay cầm cong, thân tròn có lỗ\nMúc nước tưới hoa tạo thành cơn mưa nhỏ?",
+      "question": "Cái gì có tay cầm cong, thân tròn có lỗ, múc nước tưới hoa tạo thành cơn mưa nhỏ?",
       "answer": "Bình tưới cây (Ô doa)",
       "accepted_answers": [
         "bình tưới cây",
@@ -6814,7 +6814,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "de",
-      "question": "Hiện tượng gì lóe sáng ngoằn ngoèo trên bầu trời đêm\nXuất hiện ngay trước khi tiếng sấm vang lên?",
+      "question": "Hiện tượng gì lóe sáng ngoằn ngoèo trên bầu trời đêm, xuất hiện ngay trước khi tiếng sấm vang lên?",
       "answer": "Tia chớp",
       "accepted_answers": [
         "tia chớp",
@@ -6832,7 +6832,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "de",
-      "question": "Hiện tượng gì nước từ trên trời rơi xuống\nKhông phải giọt lỏng mà là những viên băng nhỏ trắng xóa?",
+      "question": "Hiện tượng gì nước từ trên trời rơi xuống, không phải giọt lỏng mà là những viên băng nhỏ trắng xóa?",
       "answer": "Mưa đá",
       "accepted_answers": [
         "mưa đá"
@@ -6884,7 +6884,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "de",
-      "question": "Dòng nước gì chảy từ đỉnh núi cao đổ thẳng xuống vực\nBọt tung trắng xóa, tiếng reo vang vọng cả khu rừng?",
+      "question": "Dòng nước gì chảy từ đỉnh núi cao đổ thẳng xuống vực, bọt tung trắng xóa, tiếng reo vang vọng cả khu rừng?",
       "answer": "Thác nước",
       "accepted_answers": [
         "thác nước",
@@ -6956,7 +6956,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "trung_binh",
-      "question": "Hiện tượng kỳ thú nào xảy ra giữa ban ngày\nKhi Mặt Trăng đi qua che khuất ánh sáng của Mặt Trời?",
+      "question": "Hiện tượng kỳ thú nào xảy ra giữa ban ngày, khi Mặt Trăng đi qua che khuất ánh sáng của Mặt Trời?",
       "answer": "Nhật thực",
       "accepted_answers": [
         "nhật thực"
@@ -6972,7 +6972,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "trung_binh",
-      "question": "Hiện tượng gì xảy ra vào đêm trăng tròn\nKhi Trái Đất nằm giữa che bóng lên Mặt Trăng?",
+      "question": "Hiện tượng gì xảy ra vào đêm trăng tròn, khi Trái Đất nằm giữa che bóng lên Mặt Trăng?",
       "answer": "Nguyệt thực",
       "accepted_answers": [
         "nguyệt thực"
@@ -6988,7 +6988,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "trung_binh",
-      "question": "Hạt cát nhỏ li ti trải dài ven biển\nGặp sóng vỗ êm đềm, nắng chiếu lấp lánh vàng ươm?",
+      "question": "Hạt cát nhỏ li ti trải dài ven biển, gặp sóng vỗ êm đềm, nắng chiếu lấp lánh vàng ươm?",
       "answer": "Bãi cát (Cát biển)",
       "accepted_answers": [
         "bãi cát",
@@ -7006,7 +7006,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "trung_binh",
-      "question": "Cơn mưa nào đến rất nhanh vào buổi trưa hè\nHạt to ào ào rồi tạnh ngay trả lại bầu trời trong xanh?",
+      "question": "Cơn mưa nào đến rất nhanh vào buổi trưa hè, hạt to ào ào rồi tạnh ngay trả lại bầu trời trong xanh?",
       "answer": "Mưa rào",
       "accepted_answers": [
         "mưa rào",
@@ -7023,7 +7023,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "trung_binh",
-      "question": "Cơn mưa nào hạt nhỏ li ti bay lất phất như bụi\nThường xuất hiện vào dịp mùa xuân ấm áp ở miền Bắc?",
+      "question": "Cơn mưa nào hạt nhỏ li ti bay lất phất như bụi, thường xuất hiện vào dịp mùa xuân ấm áp ở miền Bắc?",
       "answer": "Mưa phùn (Mưa xuân)",
       "accepted_answers": [
         "mưa phùn",
@@ -7041,7 +7041,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "trung_binh",
-      "question": "Vệt sáng dài vụt qua bầu trời đêm trong chớp mắt\nNhiều người tin rằng ước nguyện lúc đó sẽ thành hiện thực?",
+      "question": "Vệt sáng dài vụt qua bầu trời đêm trong chớp mắt, nhiều người tin rằng ước nguyện lúc đó sẽ thành hiện thực?",
       "answer": "Sao băng",
       "accepted_answers": [
         "sao băng"
@@ -7075,7 +7075,7 @@
       "category_id": "thien_nhien",
       "category_name": "Hiện tượng thiên nhiên",
       "difficulty": "kho",
-      "question": "Lớp đất mịn màu nâu đỏ do dòng sông lớn mang theo\nBồi đắp nên những cánh đồng lúa phì nhiêu bát ngát?",
+      "question": "Lớp đất mịn màu nâu đỏ do dòng sông lớn mang theo, bồi đắp nên những cánh đồng lúa phì nhiêu bát ngát?",
       "answer": "Phù sa",
       "accepted_answers": [
         "phù sa",
@@ -7146,7 +7146,7 @@
       "category_id": "co_the_nguoi",
       "category_name": "Con người & Bộ phận cơ thể",
       "difficulty": "de",
-      "question": "Phần nào nằm ở giữa đùi và cẳng chân\nGiúp ta co chân bước đi, chạy nhảy và ngồi xuống dễ dàng?",
+      "question": "Phần nào nằm ở giữa đùi và cẳng chân, giúp ta co chân bước đi, chạy nhảy và ngồi xuống dễ dàng?",
       "answer": "Đầu gối",
       "accepted_answers": [
         "đầu gối",
@@ -7181,7 +7181,7 @@
       "category_id": "co_the_nguoi",
       "category_name": "Con người & Bộ phận cơ thể",
       "difficulty": "de",
-      "question": "Phần nào rộng phẳng nằm trên đôi lông mày\nKhi suy nghĩ điều gì khó, ta hay khẽ nhăn nó lại?",
+      "question": "Phần nào rộng phẳng nằm trên đôi lông mày, khi suy nghĩ điều gì khó, ta hay khẽ nhăn nó lại?",
       "answer": "Cái trán",
       "accepted_answers": [
         "cái trán",
@@ -7216,7 +7216,7 @@
       "category_id": "co_the_nguoi",
       "category_name": "Con người & Bộ phận cơ thể",
       "difficulty": "trung_binh",
-      "question": "Cái gì nằm dọc sau lưng như cột trụ của ngôi nhà\nGiúp con người đứng thẳng và giữ dáng cân đối?",
+      "question": "Cái gì nằm dọc sau lưng như cột trụ của ngôi nhà, giúp con người đứng thẳng và giữ dáng cân đối?",
       "answer": "Cột sống (Xương sống)",
       "accepted_answers": [
         "cột sống",
@@ -7233,7 +7233,7 @@
       "category_id": "co_the_nguoi",
       "category_name": "Con người & Bộ phận cơ thể",
       "difficulty": "trung_binh",
-      "question": "Chiếc áo tự nhiên bao bọc khắp cơ thể\nGiúp ta cảm nhận được nóng, lạnh, mềm, mịn?",
+      "question": "Chiếc áo tự nhiên bao bọc khắp cơ thể, giúp ta cảm nhận được nóng, lạnh, mềm, mịn?",
       "answer": "Làn da (Da)",
       "accepted_answers": [
         "làn da",
@@ -7268,7 +7268,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "de",
-      "question": "Món ăn sáng nổi tiếng khắp thế giới của Việt Nam\nBánh gạo trắng mềm, nước dùng xương thơm mùi quế hồi và thịt bò?",
+      "question": "Món ăn sáng nổi tiếng khắp thế giới của Việt Nam, bánh gạo trắng mềm, nước dùng xương thơm mùi quế hồi và thịt bò?",
       "answer": "Phở (Phở bò)",
       "accepted_answers": [
         "phở",
@@ -7286,7 +7286,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "de",
-      "question": "Món gì từ gạo nếp đồ chín bằng hơi nước\nDẻo thơm, có đủ sắc màu từ gấc đỏ, đỗ xanh hay lá cẩm?",
+      "question": "Món gì từ gạo nếp đồ chín bằng hơi nước, dẻo thơm, có đủ sắc màu từ gấc đỏ, đỗ xanh hay lá cẩm?",
       "answer": "Xôi",
       "accepted_answers": [
         "xôi",
@@ -7340,7 +7340,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "de",
-      "question": "Món gì cuốn tươi bằng bánh tráng trong suốt\nNhìn rõ con tôm đỏ au, rau xanh và bún trắng chấm tương béo ngậy?",
+      "question": "Món gì cuốn tươi bằng bánh tráng trong suốt, nhìn rõ con tôm đỏ au, rau xanh và bún trắng chấm tương béo ngậy?",
       "answer": "Gỏi cuốn",
       "accepted_answers": [
         "gỏi cuốn",
@@ -7409,7 +7409,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "trung_binh",
-      "question": "Món ngọt gì nấu từ đậu xanh, đậu đen, hạt sen cùng đường phèn\nĂn nóng ấm bụng ngày đông, thêm đá mát lạnh ngày hè?",
+      "question": "Món ngọt gì nấu từ đậu xanh, đậu đen, hạt sen cùng đường phèn, ăn nóng ấm bụng ngày đông, thêm đá mát lạnh ngày hè?",
       "answer": "Chè",
       "accepted_answers": [
         "chè",
@@ -7463,7 +7463,7 @@
       "category_id": "am_thuc_banh",
       "category_name": "Ẩm thực & Bánh truyền thống",
       "difficulty": "trung_binh",
-      "question": "Món gì từ quả sung hay cà pháo muối giòn\nĂn cùng canh cua rau đay mồng tơi là đúng vị mùa hè?",
+      "question": "Món gì từ quả sung hay cà pháo muối giòn, ăn cùng canh cua rau đay mồng tơi là đúng vị mùa hè?",
       "answer": "Cà muối (Cà pháo muối)",
       "accepted_answers": [
         "cà muối",
@@ -7992,7 +7992,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "de",
-      "question": "Thành phố nào rực rỡ ngàn hoa quanh năm\nKhí hậu se lạnh, đồi thông reo và hồ Xuân Hương thơ mộng?",
+      "question": "Thành phố nào rực rỡ ngàn hoa quanh năm, khí hậu se lạnh, đồi thông reo và hồ Xuân Hương thơ mộng?",
       "answer": "Đà Lạt (Lâm Đồng)",
       "accepted_answers": [
         "đà lạt",
@@ -8010,7 +8010,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "de",
-      "question": "Thành phố biển nào nổi tiếng với cầu Rồng phun lửa\nBãi biển Mỹ Khê và danh thắng Ngũ Hành Sơn?",
+      "question": "Thành phố biển nào nổi tiếng với cầu Rồng phun lửa, bãi biển Mỹ Khê và danh thắng Ngũ Hành Sơn?",
       "answer": "Đà Nẵng",
       "accepted_answers": [
         "đà nẵng",
@@ -8027,7 +8027,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "de",
-      "question": "Phố cổ nào lung linh đèn lồng bên dòng sông Hoài\nCó Chùa Cầu hàng trăm năm tuổi ở Quảng Nam?",
+      "question": "Phố cổ nào lung linh đèn lồng bên dòng sông Hoài, có Chùa Cầu hàng trăm năm tuổi ở Quảng Nam?",
       "answer": "Hội An",
       "accepted_answers": [
         "hội an",
@@ -8063,7 +8063,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "de",
-      "question": "Cầu nào màu đỏ son cong cong như dải lụa\nDẫn vào đền Ngọc Sơn giữa lòng Hồ Gươm?",
+      "question": "Cầu nào màu đỏ son cong cong như dải lụa, dẫn vào đền Ngọc Sơn giữa lòng Hồ Gươm?",
       "answer": "Cầu Thê Húc",
       "accepted_answers": [
         "cầu thê húc",
@@ -8080,7 +8080,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "de",
-      "question": "Ngôi chùa nào ở Hà Nội có kiến trúc độc đáo\nDựng trên một cột đá duy nhất giữa hồ sen vuông?",
+      "question": "Ngôi chùa nào ở Hà Nội có kiến trúc độc đáo, dựng trên một cột đá duy nhất giữa hồ sen vuông?",
       "answer": "Chùa Một Cột",
       "accepted_answers": [
         "chùa một cột",
@@ -8097,7 +8097,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "de",
-      "question": "Trường đại học đầu tiên của nước Việt Nam\nNơi đặt 82 bia đá khắc tên các vị Tiến sĩ thời xưa?",
+      "question": "Trường đại học đầu tiên của nước Việt Nam, nơi đặt 82 bia đá khắc tên các vị Tiến sĩ thời xưa?",
       "answer": "Văn Miếu - Quốc Tử Giám",
       "accepted_answers": [
         "văn miếu quốc tử giám",
@@ -8134,7 +8134,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "trung_binh",
-      "question": "Hang động tự nhiên lớn nhất thế giới nằm tại Việt Nam\nThuộc Vườn quốc gia Phong Nha - Kẻ Bàng ở Quảng Bình?",
+      "question": "Hang động tự nhiên lớn nhất thế giới nằm tại Việt Nam, thuộc Vườn quốc gia Phong Nha - Kẻ Bàng ở Quảng Bình?",
       "answer": "Hang Sơn Đoòng",
       "accepted_answers": [
         "hang sơn đoòng",
@@ -8151,7 +8151,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "trung_binh",
-      "question": "Tỉnh nào nằm ở cực Nam của Tổ quốc\nNơi có đất Mũi và rừng đước ngập mặn bạt ngàn?",
+      "question": "Tỉnh nào nằm ở cực Nam của Tổ quốc, nơi có đất Mũi và rừng đước ngập mặn bạt ngàn?",
       "answer": "Cà Mau",
       "accepted_answers": [
         "cà mau",
@@ -8169,7 +8169,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "trung_binh",
-      "question": "Tỉnh nào nằm ở cực Bắc địa đầu Tổ quốc\nCó cột cờ Lũng Cú và cao nguyên đá Đồng Văn hùng vĩ?",
+      "question": "Tỉnh nào nằm ở cực Bắc địa đầu Tổ quốc, có cột cờ Lũng Cú và cao nguyên đá Đồng Văn hùng vĩ?",
       "answer": "Hà Giang",
       "accepted_answers": [
         "hà giang",
@@ -8203,7 +8203,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "trung_binh",
-      "question": "Cậu bé thông minh nào trong lịch sử Việt Nam\nMới 13 tuổi đã đỗ Trạng nguyên, nhỏ tuổi nhất nước ta?",
+      "question": "Cậu bé thông minh nào trong lịch sử Việt Nam, mới 13 tuổi đã đỗ Trạng nguyên, nhỏ tuổi nhất nước ta?",
       "answer": "Nguyễn Hiền",
       "accepted_answers": [
         "nguyễn hiền",
@@ -8220,7 +8220,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "trung_binh",
-      "question": "Vị trạng nguyên nào nổi tiếng với biệt danh 'Trạng Lường'\nTài giỏi toán học và biết cách cân cả con voi lớn?",
+      "question": "Vị trạng nguyên nào nổi tiếng với biệt danh 'Trạng Lường', tài giỏi toán học và biết cách cân cả con voi lớn?",
       "answer": "Lương Thế Vinh",
       "accepted_answers": [
         "lương thế vinh",
@@ -8237,7 +8237,7 @@
       "category_id": "lich_su_dia_danh",
       "category_name": "Lịch sử & Địa danh Việt Nam",
       "difficulty": "trung_binh",
-      "question": "Danh nhân nào soạn bộ 'Truyện Kiều' bất hủ\nVới 3.254 câu thơ lục bát làm rạng danh tiếng Việt?",
+      "question": "Danh nhân nào soạn bộ 'Truyện Kiều' bất hủ, với 3.254 câu thơ lục bát làm rạng danh tiếng Việt?",
       "answer": "Nguyễn Du",
       "accepted_answers": [
         "nguyễn du",
@@ -8383,7 +8383,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "de",
-      "question": "Ai người mặc bộ đồ bảo hộ chống cháy\nDũng cảm lao vào dập tắt đám lửa cứu người và tài sản?",
+      "question": "Ai người mặc bộ đồ bảo hộ chống cháy, dũng cảm lao vào dập tắt đám lửa cứu người và tài sản?",
       "answer": "Lính cứu hỏa",
       "accepted_answers": [
         "lính cứu hỏa",
@@ -8419,7 +8419,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "de",
-      "question": "Ai người lái con tàu lớn băng qua đại dương\nĐưa hàng hóa và hành khách cập bến an toàn?",
+      "question": "Ai người lái con tàu lớn băng qua đại dương, đưa hàng hóa và hành khách cập bến an toàn?",
       "answer": "Thuyền trưởng (Thủy thủ)",
       "accepted_answers": [
         "thuyền trưởng",
@@ -8472,7 +8472,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "de",
-      "question": "Ai người đẩy chiếc xe chổi giữa đêm khuya\nQuét sạch lá rụng, giữ cho đường phố sáng tinh tươm?",
+      "question": "Ai người đẩy chiếc xe chổi giữa đêm khuya, quét sạch lá rụng, giữ cho đường phố sáng tinh tươm?",
       "answer": "Cô chú lao công (Công nhân vệ sinh)",
       "accepted_answers": [
         "lao công",
@@ -8524,7 +8524,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Ai người tay thoăn thoắt bên bàn xoay đất sét\nNặn nên chén bát, bình hoa rồi đưa vào lò nung chín đỏ?",
+      "question": "Ai người tay thoăn thoắt bên bàn xoay đất sét, nặn nên chén bát, bình hoa rồi đưa vào lò nung chín đỏ?",
       "answer": "Nghệ nhân làm gốm (Thợ gốm)",
       "accepted_answers": [
         "thợ gốm",
@@ -8542,7 +8542,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Làng nghề truyền thống nào ở ven sông Hồng (Hà Nội)\nNổi tiếng hàng trăm năm với những sản phẩm bát đĩa, bình hoa gốm sứ tinh xảo?",
+      "question": "Làng nghề truyền thống nào ở ven sông Hồng (Hà Nội), nổi tiếng hàng trăm năm với những sản phẩm bát đĩa, bình hoa gốm sứ tinh xảo?",
       "answer": "Làng gốm Bát Tràng",
       "accepted_answers": [
         "bát tràng",
@@ -8560,7 +8560,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Làng nghề nào ở tỉnh Bắc Ninh nổi tiếng xưa nay\nIn tranh dân gian bằng ván gỗ trên giấy điệp lấp lánh?",
+      "question": "Làng nghề nào ở tỉnh Bắc Ninh nổi tiếng xưa nay, in tranh dân gian bằng ván gỗ trên giấy điệp lấp lánh?",
       "answer": "Làng tranh Đông Hồ",
       "accepted_answers": [
         "đông hồ",
@@ -8578,7 +8578,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Làng nghề nào ở Hà Đông (Hà Nội) nổi tiếng ngàn năm\nVới những tấm lụa tơ tằm mềm mại, óng ả?",
+      "question": "Làng nghề nào ở Hà Đông (Hà Nội) nổi tiếng ngàn năm, với những tấm lụa tơ tằm mềm mại, óng ả?",
       "answer": "Làng lụa Vạn Phúc",
       "accepted_answers": [
         "vạn phúc",
@@ -8597,7 +8597,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Ai người đi biển sớm hôm trên thuyền đánh cá\nQuăng lưới thả câu mang tôm cá tươi về đất liền?",
+      "question": "Ai người đi biển sớm hôm trên thuyền đánh cá, quăng lưới thả câu mang tôm cá tươi về đất liền?",
       "answer": "Ngư dân",
       "accepted_answers": [
         "ngư dân",
@@ -8615,7 +8615,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Ai người ngồi bên bếp than hồng rực lửa\nTay cầm búa quai rèn sắt thép thành dao, cuốc, liềm sắc bén?",
+      "question": "Ai người ngồi bên bếp than hồng rực lửa, tay cầm búa quai rèn sắt thép thành dao, cuốc, liềm sắc bén?",
       "answer": "Thợ rèn",
       "accepted_answers": [
         "thợ rèn",
@@ -8632,7 +8632,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Ai người làm nghề chăm sóc từng luống hoa, gốc cây\nCắt tỉa gọn gàng giúp công viên và khu vườn luôn xanh mát?",
+      "question": "Ai người làm nghề chăm sóc từng luống hoa, gốc cây, cắt tỉa gọn gàng giúp công viên và khu vườn luôn xanh mát?",
       "answer": "Người làm vườn (Thợ làm vườn)",
       "accepted_answers": [
         "người làm vườn",
@@ -8650,7 +8650,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Làng nghề nào dưới chân núi Ngũ Hành Sơn (Đà Nẵng)\nNổi tiếng mấy trăm năm với nghề điêu khắc tượng đá mỹ nghệ?",
+      "question": "Làng nghề nào dưới chân núi Ngũ Hành Sơn (Đà Nẵng), nổi tiếng mấy trăm năm với nghề điêu khắc tượng đá mỹ nghệ?",
       "answer": "Làng đá Non Nước",
       "accepted_answers": [
         "non nước",
@@ -8668,7 +8668,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Ai người mang túi thư, bưu phẩm đi khắp ngõ xóm\nTrao tận tay người nhận những lá thư và món quà phương xa?",
+      "question": "Ai người mang túi thư, bưu phẩm đi khắp ngõ xóm, trao tận tay người nhận những lá thư và món quà phương xa?",
       "answer": "Người đưa thư (Bưu tá)",
       "accepted_answers": [
         "người đưa thư",
@@ -8687,7 +8687,7 @@
       "category_id": "nghe_nghiep",
       "category_name": "Nghề nghiệp & Làng nghề Việt",
       "difficulty": "trung_binh",
-      "question": "Ai người mặc bộ đồ du hành đặc biệt\nBay lên tàu vũ trụ khám phá Mặt Trăng và các vì sao?",
+      "question": "Ai người mặc bộ đồ du hành đặc biệt, bay lên tàu vũ trụ khám phá Mặt Trăng và các vì sao?",
       "answer": "Phi hành gia",
       "accepted_answers": [
         "phi hành gia",
@@ -8704,7 +8704,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Phong tục đẹp nào mỗi sáng mùng Một Tết\nÔng bà bố mẹ trao phong bao đỏ kèm lời chúc ngoan ngoãn, học giỏi cho con cháu?",
+      "question": "Phong tục đẹp nào mỗi sáng mùng Một Tết, ông bà bố mẹ trao phong bao đỏ kèm lời chúc ngoan ngoãn, học giỏi cho con cháu?",
       "answer": "Lì xì (Mừng tuổi)",
       "accepted_answers": [
         "lì xì",
@@ -8739,7 +8739,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Điệu múa nào rộn ràng tiếng trống 'tùng cheng'\nCó ông Địa cầm quạt cười tươi dẫn đường mỗi dịp Tết và Trung Thu?",
+      "question": "Điệu múa nào rộn ràng tiếng trống 'tùng cheng', có ông Địa cầm quạt cười tươi dẫn đường mỗi dịp Tết và Trung Thu?",
       "answer": "Múa lân (Múa lân sư rồng)",
       "accepted_answers": [
         "múa lân",
@@ -8757,7 +8757,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Món đồ chơi nào làm từ khung tre dán giấy kiếng ngũ sắc\nCó năm cánh nhọn, trẻ nhỏ cầm thắp nến đi rước đêm Trung Thu?",
+      "question": "Món đồ chơi nào làm từ khung tre dán giấy kiếng ngũ sắc, có năm cánh nhọn, trẻ nhỏ cầm thắp nến đi rước đêm Trung Thu?",
       "answer": "Đèn ông sao",
       "accepted_answers": [
         "đèn ông sao",
@@ -8774,7 +8774,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào chia làm hai đội\nCùng nắm chặt sợi dây thừng dài kéo hết sức về phía mình?",
+      "question": "Trò chơi dân gian nào chia làm hai đội, cùng nắm chặt sợi dây thừng dài kéo hết sức về phía mình?",
       "answer": "Kéo co",
       "accepted_answers": [
         "kéo co",
@@ -8791,7 +8791,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào một bạn bịt mắt đi tìm\nCác bạn khác chạy quanh gọi trêu mà không để bị bắt?",
+      "question": "Trò chơi dân gian nào một bạn bịt mắt đi tìm, các bạn khác chạy quanh gọi trêu mà không để bị bắt?",
       "answer": "Bịt mắt bắt dê",
       "accepted_answers": [
         "bịt mắt bắt dê"
@@ -8807,7 +8807,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào một người nhắm mắt đếm số\nCòn các bạn nhanh chân tìm chỗ nấp thật kín để không bị phát hiện?",
+      "question": "Trò chơi dân gian nào một người nhắm mắt đếm số, còn các bạn nhanh chân tìm chỗ nấp thật kín để không bị phát hiện?",
       "answer": "Trốn tìm (Năm mười)",
       "accepted_answers": [
         "trốn tìm",
@@ -8825,7 +8825,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào có bài đồng dao\n'Rồng rắn lên mây, có cây lúc lắc, hỏi thăm thầy thuốc có nhà hay không'?",
+      "question": "Trò chơi dân gian nào có bài đồng dao, 'Rồng rắn lên mây, có cây lúc lắc, hỏi thăm thầy thuốc có nhà hay không'?",
       "answer": "Rồng rắn lên mây",
       "accepted_answers": [
         "rồng rắn lên mây"
@@ -8841,7 +8841,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào vẽ hai hình bán nguyệt và mười ô vuông trên sân\nDùng sỏi rải từng ô ăn điểm rất trí tuệ?",
+      "question": "Trò chơi dân gian nào vẽ hai hình bán nguyệt và mười ô vuông trên sân, dùng sỏi rải từng ô ăn điểm rất trí tuệ?",
       "answer": "Ô ăn quan",
       "accepted_answers": [
         "ô ăn quan"
@@ -8857,7 +8857,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào nặn từ bột gạo pha màu tự nhiên\nGắn lên que tre thành hình bông hoa, con giống, nhân vật cổ tích?",
+      "question": "Trò chơi dân gian nào nặn từ bột gạo pha màu tự nhiên, gắn lên que tre thành hình bông hoa, con giống, nhân vật cổ tích?",
       "answer": "Tò he",
       "accepted_answers": [
         "tò he",
@@ -8874,7 +8874,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào dùng quả cầu gắn lông vũ\nĐá chuyền qua lại bằng chân sao cho cầu không rơi xuống đất?",
+      "question": "Trò chơi dân gian nào dùng quả cầu gắn lông vũ, đá chuyền qua lại bằng chân sao cho cầu không rơi xuống đất?",
       "answer": "Đá cầu",
       "accepted_answers": [
         "đá cầu",
@@ -8891,7 +8891,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi nào hai bạn cầm hai đầu sợi dây dài quay đều\nĐể các bạn khác nhảy bật nhịp nhàng ở giữa không chạm dây?",
+      "question": "Trò chơi nào hai bạn cầm hai đầu sợi dây dài quay đều, để các bạn khác nhảy bật nhịp nhàng ở giữa không chạm dây?",
       "answer": "Nhảy dây",
       "accepted_answers": [
         "nhảy dây"
@@ -8907,7 +8907,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào dùng một quả bóng nhỏ và mười que tre\nVừa tung bóng vừa nhanh tay nhặt từng que theo nhịp câu đồng dao?",
+      "question": "Trò chơi dân gian nào dùng một quả bóng nhỏ và mười que tre, vừa tung bóng vừa nhanh tay nhặt từng que theo nhịp câu đồng dao?",
       "answer": "Chơi chuyền (Ban đũa)",
       "accepted_answers": [
         "chơi chuyền",
@@ -8925,7 +8925,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Trò chơi dân gian nào hai người ngồi đối diện nắm tay nhau đung đưa\nHát câu 'Chi chi chành chành' hoặc 'Kéo cưa lừa xẻ'?",
+      "question": "Trò chơi dân gian nào hai người ngồi đối diện nắm tay nhau đung đưa, hát câu 'Chi chi chành chành' hoặc 'Kéo cưa lừa xẻ'?",
       "answer": "Kéo cưa lừa xẻ",
       "accepted_answers": [
         "kéo cưa lừa xẻ"
@@ -8941,7 +8941,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "de",
-      "question": "Phong tục nào ngày 23 tháng Chạp âm lịch hằng năm\nCác gia đình thả cá chép ra sông hồ tiễn các vị thần bếp lên chầu trời?",
+      "question": "Phong tục nào ngày 23 tháng Chạp âm lịch hằng năm, các gia đình thả cá chép ra sông hồ tiễn các vị thần bếp lên chầu trời?",
       "answer": "Cúng ông Công ông Táo",
       "accepted_answers": [
         "ông công ông táo",
@@ -8960,7 +8960,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Điệu múa dân gian nào của vùng Tây Bắc\nMọi người bước nhảy nhịp nhàng giữa những cặp thanh tre gõ đập theo nhịp?",
+      "question": "Điệu múa dân gian nào của vùng Tây Bắc, mọi người bước nhảy nhịp nhàng giữa những cặp thanh tre gõ đập theo nhịp?",
       "answer": "Nhảy sạp (Múa sạp)",
       "accepted_answers": [
         "nhảy sạp",
@@ -8977,7 +8977,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Ngày lễ nào vào mùng 10 tháng 3 âm lịch\nCon cháu khắp nơi hướng về đất Tổ tưởng nhớ công ơn các vị vua đầu tiên dựng nước?",
+      "question": "Ngày lễ nào vào mùng 10 tháng 3 âm lịch, con cháu khắp nơi hướng về đất Tổ tưởng nhớ công ơn các vị vua đầu tiên dựng nước?",
       "answer": "Giỗ Tổ Hùng Vương",
       "accepted_answers": [
         "giỗ tổ hùng vương",
@@ -8995,7 +8995,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Ngày Tết nào diễn ra vào mùng 3 tháng 3 âm lịch\nMọi nhà thường làm bánh trôi, bánh chay dâng cúng tổ tiên?",
+      "question": "Ngày Tết nào diễn ra vào mùng 3 tháng 3 âm lịch, mọi nhà thường làm bánh trôi, bánh chay dâng cúng tổ tiên?",
       "answer": "Tết Hàn Thực",
       "accepted_answers": [
         "tết hàn thực",
@@ -9012,7 +9012,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Ngày lễ nào vào rằm tháng Bảy âm lịch\nMọi người cài bông hồng lên ngực để bày tỏ lòng hiếu thảo với cha mẹ?",
+      "question": "Ngày lễ nào vào rằm tháng Bảy âm lịch, mọi người cài bông hồng lên ngực để bày tỏ lòng hiếu thảo với cha mẹ?",
       "answer": "Lễ Vu Lan",
       "accepted_answers": [
         "lễ vu lan",
@@ -9049,7 +9049,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Mâm trái cây nào gồm năm loại quả khác nhau\nĐược bày trang trọng trên bàn thờ tổ tiên ngày Tết để cầu chúc sung túc?",
+      "question": "Mâm trái cây nào gồm năm loại quả khác nhau, được bày trang trọng trên bàn thờ tổ tiên ngày Tết để cầu chúc sung túc?",
       "answer": "Mâm ngũ quả",
       "accepted_answers": [
         "mâm ngũ quả",
@@ -9066,7 +9066,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Loại hình nghệ thuật sân khấu dân gian độc đáo của Việt Nam\nDiễn viên điều khiển các nhân vật gỗ biểu diễn ngay trên mặt nước?",
+      "question": "Loại hình nghệ thuật sân khấu dân gian độc đáo của Việt Nam, diễn viên điều khiển các nhân vật gỗ biểu diễn ngay trên mặt nước?",
       "answer": "Múa rối nước",
       "accepted_answers": [
         "múa rối nước",
@@ -9083,7 +9083,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Trò chơi lễ hội nào các bạn trẻ đứng hai bên bãi cỏ\nTung qua lại quả vải nhồi bông có tua rua ngũ sắc bay vút qua vòng tròn trên cây nêu?",
+      "question": "Trò chơi lễ hội nào các bạn trẻ đứng hai bên bãi cỏ, tung qua lại quả vải nhồi bông có tua rua ngũ sắc bay vút qua vòng tròn trên cây nêu?",
       "answer": "Ném còn",
       "accepted_answers": [
         "ném còn",
@@ -9100,7 +9100,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Trò chơi dân gian nào các đội ngồi chung trên chiếc thuyền dài\nCùng vung mái chèo đều tăm tắp băng băng trên sông trong tiếng reo hò?",
+      "question": "Trò chơi dân gian nào các đội ngồi chung trên chiếc thuyền dài, cùng vung mái chèo đều tăm tắp băng băng trên sông trong tiếng reo hò?",
       "answer": "Đua thuyền",
       "accepted_answers": [
         "đua thuyền",
@@ -9118,7 +9118,7 @@
       "category_id": "phong_tuc_tro_choi",
       "category_name": "Phong tục, Tết & Trò chơi dân gian",
       "difficulty": "trung_binh",
-      "question": "Trò chơi dân gian nào treo chiếc niêu đất trên dây\nNgười chơi bịt mắt cầm gậy bước lên đập trúng niêu để nhận thưởng?",
+      "question": "Trò chơi dân gian nào treo chiếc niêu đất trên dây, người chơi bịt mắt cầm gậy bước lên đập trúng niêu để nhận thưởng?",
       "answer": "Đập niêu đất (Bịt mắt đập niêu)",
       "accepted_answers": [
         "đập niêu",
