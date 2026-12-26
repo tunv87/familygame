@@ -25,6 +25,24 @@ export default tseslint.config(
     },
   },
   {
+    // Layout belongs in CSS classes, never in inline style={{}}: an inline `display` / `flex` / `grid`
+    // always beats src/styles/desktop.css, so the computer layout silently skips that screen
+    // (the Nối từ online bug). Sizes that are computed at run time (width, left, top...) are fine.
+    files: ['src/**/*.tsx'],
+    ignores: ['src/**/*.test.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "JSXAttribute[name.name='style'] Property[key.name=/^(display|flex|flexDirection|flexWrap|flexGrow|flexShrink|gridTemplateColumns|gridTemplateRows|gridColumn|gridRow|justifyContent|alignItems|alignSelf|justifySelf|order|position)$/]",
+          message:
+            'Do not set layout (display/flex/grid/position) in an inline style: move it to a CSS class so src/styles/desktop.css can override it.',
+        },
+      ],
+    },
+  },
+  {
     files: ['scripts/**/*.mjs', 'qa/**/*.mjs'],
     languageOptions: {
       globals: {

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Stone } from './logic';
 import { useTheme } from '../../app/theme';
@@ -54,14 +55,11 @@ export function CaroBoard({
   const win = new Set(winLine ?? []);
   return (
     <div className="caro-wrap" ref={wrapRef}>
-      <div className="caro-scroll" style={{ position: 'relative' }}>
+      <div className="caro-scroll">
         <div
           className={`caro-board ${small ? 'small' : 'big'}`}
           data-testid="caro-board"
-          style={{
-            gridTemplateColumns: `repeat(${size}, ${cell}px)`,
-            gridAutoRows: `${cell}px`,
-          }}
+          style={{ '--cols': size, '--cell': `${cell}px` } as CSSProperties}
         >
           {board.map((s, i) => (
             <button
