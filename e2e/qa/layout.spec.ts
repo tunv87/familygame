@@ -114,3 +114,14 @@ for (const id of ['D1', 'D2', 'D5'] as const) {
     }
   });
 }
+
+// [UI-18] Cờ cá ngựa on a landscape iPad: the right column must be wide enough for the dice panel
+test('[UI-18] Cờ cá ngựa side panel is wide enough on an iPad in landscape (D11)', async ({
+  browser,
+}) => {
+  const { page } = await openApp(browser, { device: deviceById('D11'), name: 'An' });
+  await page.goto('/#/cangua/play?mode=solo&bots=1');
+  await page.locator('.cn-controls').waitFor();
+  const w = await page.locator('.cn-controls').evaluate((e) => e.getBoundingClientRect().width);
+  expect(w, '[UI-18] dice panel too narrow').toBeGreaterThanOrEqual(270);
+});
