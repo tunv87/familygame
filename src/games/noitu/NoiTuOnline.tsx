@@ -104,7 +104,7 @@ function Game(props: OnlineGameProps & { loaded: Loaded }) {
         : t('caroWaitTurn', { name: opp?.name ?? '' });
 
   return (
-    <div className="nt-screen grow" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div className="nt-screen nt-online grow">
       <div className="players">
         <PlayerChip
           player={me}

@@ -613,10 +613,10 @@
   .screen.game:not(.tight):has(> .cn-wrap) {
     --cn-side: 1fr;
     max-width: none;
-    /* the board: full height, but each side keeps at least ~210px for the chips and the dice */
+    /* the board: full height, but each side keeps at least ~280px for the chips and the dice */
     grid-template-columns:
       var(--cn-side)
-      min(calc(100dvh - 120px), calc(100vw - 524px))
+      min(calc(100dvh - 120px), calc(100vw - 664px))
       var(--cn-side);
     grid-template-rows: auto repeat(10, min-content) 1fr;
     column-gap: 28px;
