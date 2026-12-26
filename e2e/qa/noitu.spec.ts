@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import {
   PHONES,
   createRoomAs,
+  deviceById,
   evidence,
   joinAs,
   openApp,
@@ -178,5 +179,24 @@ for (const d of PHONES) {
       await evidence(page, theme, d.id, '18-noitu');
       await ctx.close();
     }
+  });
+}
+
+for (const id of ['D8', 'D9'] as const) {
+  test(`[UI-15] online Nối từ uses the two-column computer layout (${id})`, async ({ browser }) => {
+    const device = deviceById(id);
+    const a = await openApp(browser, { name: 'An', device });
+    const b = await openApp(browser, { name: 'Bình', device });
+    await a.page.goto('/#/noitu');
+    await a.page.getByTestId('mode-online').click();
+    const code = await createRoomAs(a.page, 'An');
+    await joinAs(b.page, code, 'Bình');
+    await readyUp(a.page, b.page);
+    await expect(a.page.getByTestId('status')).toBeVisible({ timeout: 20_000 });
+    const box = await a.page.getByTestId('nt-chain').boundingBox();
+    // the word list is the big right-hand column, not squeezed into the narrow left one
+    expect(box?.x, '[UI-15] word list not in the right column').toBeGreaterThan(300);
+    expect(box?.width, '[UI-15] word list too narrow').toBeGreaterThan(device.width * 0.4);
+    await evidence(a.page, 'noitu', id, 'UI-15-online-wide');
   });
 }

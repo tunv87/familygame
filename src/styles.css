@@ -2008,6 +2008,12 @@ input {
   text-align: center;
 }
 
+.nt-online {
+  /* a class, not an inline style: the computer layout (desktop.css) must be able to override it */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .nt-screen > :not(.nt-chain),
 .nt-screen .nt-answer > * {
   flex: none;
