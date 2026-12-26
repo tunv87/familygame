@@ -707,10 +707,13 @@ input {
   border-radius: 16px;
   border: 3px solid var(--border);
   background: var(--board-bg);
+  position: relative;
 }
 
 .caro-board {
   display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
   gap: 0;
   touch-action: manipulation;
   user-select: none;
@@ -2008,6 +2011,12 @@ input {
   text-align: center;
 }
 
+.nt-online {
+  /* a class, not an inline style: the computer layout (desktop.css) must be able to override it */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .nt-screen > :not(.nt-chain),
 .nt-screen .nt-answer > * {
   flex: none;
