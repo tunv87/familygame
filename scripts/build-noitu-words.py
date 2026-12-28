@@ -171,5 +171,7 @@ json.dump({'w': out}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, sepa
 # clean up English meanings (pointers to other words, rare first senses)
 import subprocess
 subprocess.run([sys.executable, 'scripts/noitu-fix-glosses.py'], check=True)
+# words that must never appear in a children's game (src/games/noitu/blocked.json)
+subprocess.run([sys.executable, 'scripts/noitu-apply-blocklist.py'], check=True)
 from collections import Counter
 print(len(out), Counter(r[2] for r in out), file=sys.stderr)
