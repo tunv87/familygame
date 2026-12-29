@@ -3588,3 +3588,35 @@ button.cn-die-btn {
 .hub-quick .btn span:last-child {
   flex: none;
 }
+
+/* the profile button: the name on one line, "Bảng vàng" small under it, so the name is never cut */
+.hub-quick .btn:last-child {
+  gap: 6px;
+  justify-content: flex-start;
+  padding-left: 10px;
+  text-align: left;
+}
+
+.hub-quick-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.hub-quick .hub-quick-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.05em;
+}
+
+.hub-quick-sub {
+  font-size: 0.8em;
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+.hub-quick .btn span.hub-quick-text {
+  flex: 0 1 auto;
+}
