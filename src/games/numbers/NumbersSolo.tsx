@@ -136,8 +136,9 @@ export function NumbersSolo() {
         </div>
         {practice ? (
           <MiniPlayer
-            avatar="⏱️"
-            name={best !== undefined ? `🏆${formatSeconds(best)}` : ''}
+            avatar=""
+            compact
+            name={best !== undefined ? `⏱🏆${formatSeconds(best)}` : '⏱'}
             score={formatSeconds(result?.ms ?? elapsed)}
             color="var(--p2)"
             testId="timer"

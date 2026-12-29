@@ -12,7 +12,12 @@ function linkify(text: string) {
   return (
     <>
       {text.slice(0, i)}
-      <a href={`https://${SUPPORT}`} target="_blank" rel="noopener noreferrer">
+      <a
+        className="about-link"
+        href={`https://${SUPPORT}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {SUPPORT}
       </a>
       {text.slice(i + SUPPORT.length)}

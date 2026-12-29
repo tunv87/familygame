@@ -3428,3 +3428,18 @@ button.cn-die-btn {
     animation: none;
   }
 }
+
+/* a link inside the About text is a tap target: at least 44 px tall */
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.mini-player.compact {
+  flex: 0 0 auto;
+}
+.mini-player.compact .mini-name {
+  flex: none;
+}
