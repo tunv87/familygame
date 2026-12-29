@@ -59,12 +59,13 @@ test('the feedback button opens the form and the quick contact links', async ({ 
   await page.goto('/');
   await page.getByTestId('feedback-open').click();
   await expect(page.getByTestId('feedback-modal')).toContainText('Góp ý');
-  await expect(page.getByTestId('contact-zalo')).toBeVisible();
+  // channels without an account yet are hidden, not shown as "coming soon"
+  await expect(page.getByTestId('contact-zalo')).toHaveCount(0);
   await expect(page.getByTestId('contact-messenger')).toHaveAttribute(
     'href',
     'https://m.me/trochoigiadinhvn',
   );
-  await expect(page.getByTestId('contact-threads')).toBeVisible();
+  await expect(page.getByTestId('contact-threads')).toHaveCount(0);
 });
 
 test('the support page is served for the store listings', async ({ request }) => {

@@ -1984,7 +1984,7 @@ input {
   flex: 1;
   min-width: 0;
   min-height: var(--tap);
-  padding: 0 12px;
+  padding: 0 14px 0 18px;
   border: 2px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
@@ -2330,6 +2330,24 @@ input {
   font-size: 1.5em;
   width: 1.5em;
   height: 1.5em;
+}
+
+.cn-players .player-note {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.cn-players.many .player-note {
+  font-size: 0.85em;
+  line-height: 1;
+  margin: 0;
+}
+
+@media (max-width: 420px) {
+  /* the home count adds a line: keep the chips as low as before */
+  .cn-players.many .avatar {
+    font-size: 1.2em;
+  }
 }
 
 .cn-players.many .name {
@@ -3310,4 +3328,30 @@ button.cn-die-btn {
   .btn.cn-roll.roll {
     animation: none;
   }
+}
+
+.topbar .cn-speed {
+  min-width: 0;
+  width: 44px;
+  min-height: var(--tap);
+  padding: 0;
+  flex: none;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1;
+}
+
+.cn-speed small {
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+@media (max-width: 420px) {
+  .cn-home-word {
+    display: none;
+  }
+}
+
+.cn-screen .status-line {
+  text-wrap: balance;
 }

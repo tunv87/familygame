@@ -1,5 +1,6 @@
 import { ArrowLeftIcon } from './icons';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { AVATARS, getProfile, setProfile, useProfile, type Profile } from '../app/settings';
 import { useT, type MessageKey } from '../i18n';
@@ -123,7 +124,9 @@ export function Modal({ children, onClose }: { children: ReactNode; onClose?: ()
   // Close on a tap that both starts and ends on the dim background: the tap that opened the
   // dialog (or a drag out of it) must not close it again straight away.
   const downOnBackdrop = useRef(false);
-  return (
+  // Rendered straight into <body>: a parent with transform/filter/animation would otherwise make the
+  // dim background cover only that parent (the Ô ăn quan exit dialog).
+  return createPortal(
     <div
       className="modal-backdrop"
       onPointerDown={(e) => (downOnBackdrop.current = e.target === e.currentTarget)}
@@ -137,7 +140,8 @@ export function Modal({ children, onClose }: { children: ReactNode; onClose?: ()
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
