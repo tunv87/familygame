@@ -46,6 +46,7 @@ export function MiniPlayer({
   color,
   testId,
   offline,
+  compact,
   children,
 }: {
   avatar?: string;
@@ -54,12 +55,17 @@ export function MiniPlayer({
   color: string;
   testId: string;
   offline?: boolean;
+  /** only as wide as its content, so the other player's name gets the room */
+  compact?: boolean;
   /** extra content, e.g. a reaction bubble in online games */
   children?: ReactNode;
 }) {
   return (
-    <div className={`mini-player ${offline ? 'offline' : ''}`} style={{ borderColor: color }}>
-      <span className="mini-avatar">{avatar ?? '❔'}</span>
+    <div
+      className={`mini-player ${offline ? 'offline' : ''} ${compact ? 'compact' : ''}`}
+      style={{ borderColor: color }}
+    >
+      {avatar !== '' && <span className="mini-avatar">{avatar ?? '❔'}</span>}
       <span className="mini-name">{name ?? '…'}</span>
       <span className="mini-score" style={{ color: inkOf(color) }} data-testid={`${testId}-score`}>
         {score}

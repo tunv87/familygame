@@ -189,7 +189,8 @@ export function OAQLocal() {
     setHistory([initialState(r % 2 === 0 ? 1 : 2)]);
     setRound(r);
     sowing.skip();
-    setMessage('');
+    // say who starts: a new game mid-play otherwise gives no sign that the computer moves first
+    setMessage(r % 2 === 0 ? '' : t('oaqNewFirst', { name: names[1] }));
   };
 
   const exit = () =>

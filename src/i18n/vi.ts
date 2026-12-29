@@ -66,7 +66,8 @@ export const vi = {
   caroPlayer1: 'Người 1',
   caroPlayer2: 'Người 2',
   caroHelp1: 'Hai bên thay phiên đặt ❌ và ⭕ vào ô trống.',
-  caroHelp2: 'Bàn nhỏ: 3 quân thẳng hàng. Bàn lớn: 5 quân thẳng hàng.',
+  caroHelp2:
+    'Bàn nhỏ: 3 quân thẳng hàng. Bàn lớn: 5 quân thẳng hàng trở lên là thắng, không cần chặn hai đầu.',
   caroHelp3: 'Hàng ngang, dọc hoặc chéo đều được!',
   undo: 'Đi lại',
 
@@ -296,6 +297,9 @@ export const vi = {
   cnMoveNow: 'Chọn ngựa để đi',
   cnSpeed: 'Tốc độ máy: x1 hoặc x2',
   cnHomeWord: 'về chuồng',
+  oaqNewFirst: 'Ván mới: {name} đi trước',
+  caroZoomIn: 'Phóng to bàn cờ',
+  caroZoomOut: 'Thu nhỏ bàn cờ',
   cnRolling: 'Đang đổ…',
   cnYourRoll: 'Đến lượt bạn: đổ xí ngầu',
   cnPickHorse: 'Bạn đổ {a} và {b}: chọn xí ngầu, chạm ngựa',
@@ -432,6 +436,7 @@ export const vi = {
   cdHelp3:
     'Đố cả nhà: mỗi câu có giờ. Ai trả lời đúng trước được 1 điểm; hết giờ thì cả nhà cùng xem đáp án.',
   cdHelp4: 'Hết số câu chủ phòng chọn, ai nhiều điểm nhất thắng.',
+  cdStoryTitle: 'Lời ông bà đố con cháu',
   cdStory1:
     'Câu đố dân gian là trò chơi chữ ông bà ta truyền miệng qua bao đời, thường đọc thành vần cho dễ nhớ: "Con gì mào đỏ, gáy ò ó o…"',
   cdStory2:

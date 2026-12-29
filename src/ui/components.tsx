@@ -152,10 +152,13 @@ export function Avatar({ emoji }: { emoji: string }) {
 export function HelpButton({
   steps,
   story,
+  small,
 }: {
   steps: [string, MessageKey][];
   /** paragraphs about the game's history, shown in a second tab */
   story?: MessageKey[];
+  /** the 44 px button for crowded game headers */
+  small?: boolean;
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -166,7 +169,12 @@ export function HelpButton({
   };
   return (
     <>
-      <button className="icon-btn" aria-label={t('help')} data-testid="help" onClick={show}>
+      <button
+        className={`icon-btn ${small ? 'small' : ''}`}
+        aria-label={t('help')}
+        data-testid="help"
+        onClick={show}
+      >
         ❓
       </button>
       {open && (

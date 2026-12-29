@@ -18,10 +18,13 @@ export function CoGanhBoard({
   last,
   flipped,
   disabled,
+  shake = 0,
   onPoint,
 }: {
   board: readonly Cell[];
   selected: number | null;
+  /** counts taps on a point the selected piece cannot go to: the piece gives a short shake */
+  shake?: number;
   /** points the selected piece can move to */
   targets: readonly number[];
   /** pieces that can be picked up this turn (all, or only the forced ones) */
@@ -82,6 +85,7 @@ export function CoGanhBoard({
             'cg-pt',
             c === 1 ? 'black' : c === 2 ? 'white' : 'empty',
             selected === i ? 'selected' : '',
+            selected === i && shake > 0 ? `shake-${shake % 2}` : '',
             // no move hints, except when a Mở forces a capture: then show what must move where
             forced && target.has(i) ? 'target' : '',
             forced && canMove.has(i) && !disabled ? 'movable' : '',

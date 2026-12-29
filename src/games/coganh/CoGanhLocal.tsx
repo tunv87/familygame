@@ -44,6 +44,7 @@ export function useSelection(state: CoGanhState, myTurn: boolean) {
   // The pick belongs to the position it was made in: a new position has no pick. (Resetting
   // it in an effect instead lost a tap made right as the board first appeared.)
   const [pick, setPick] = useState<{ at: CoGanhState; i: number } | null>(null);
+  const [shake, setShake] = useState(0);
   const selected = pick && pick.at === state ? pick.i : null;
   // forget it as soon as the position changes, so going back (undo) does not bring it back
   if (pick && pick.at !== state) setPick(null);
@@ -66,10 +67,14 @@ export function useSelection(state: CoGanhState, myTurn: boolean) {
       setSelected(i === selected ? null : i);
     } else if (state.board[i] !== 0) {
       sfx.bad(); // a piece that cannot move now (e.g. not one of the forced ones)
+    } else if (selected !== null && state.board[i] === 0) {
+      // a point the selected piece cannot reach: keep the piece picked up and shake it
+      sfx.bad();
+      setShake((n) => n + 1);
     } else setSelected(null);
     return null;
   };
-  return { selected, movable, targets, tap };
+  return { selected, movable, targets, tap, shake };
 }
 
 /** Cờ gánh on one device: vs computer (mode=solo) or two people (mode=local). */
@@ -94,7 +99,7 @@ export function CoGanhLocal() {
   // Player A is the human in solo mode; A plays Black (first) in even rounds.
   const aSide: Side = round % 2 === 0 ? 1 : 2;
   const aiTurn = mode === 'solo' && !state.winner && state.turn !== aSide;
-  const { selected, movable, targets, tap } = useSelection(state, !state.winner && !aiTurn);
+  const { selected, movable, targets, tap, shake } = useSelection(state, !state.winner && !aiTurn);
 
   const play = (m: { from: number; to: number }) => {
     const r = applyMove(state, m);
@@ -232,6 +237,7 @@ export function CoGanhLocal() {
       <CoGanhBoard
         board={state.board}
         selected={selected}
+        shake={shake}
         targets={targets}
         movable={movable}
         forced={state.forced.length > 0 && !aiTurn}

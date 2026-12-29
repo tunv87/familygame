@@ -7,7 +7,9 @@ import { createLogger } from '../../lib/logger';
 import { dailySeed, finishDaily, useDaily } from '../../lib/daily';
 import { randomSeed } from '../../lib/rng';
 import { sfx } from '../../lib/sound';
-import { ExitConfirm, ResultModal, useBackHandler } from '../../ui/components';
+import { ExitConfirm, HelpButton, ResultModal, useBackHandler } from '../../ui/components';
+import { ArrowLeftIcon } from '../../ui/icons';
+import { NUMBERS_HELP, NUMBERS_STORY } from './help';
 import { Countdown, MiniPlayer, NumbersBoard, useCountdown } from './NumbersBoard';
 import {
   applyClaim,
@@ -117,10 +119,10 @@ export function NumbersSolo() {
           className="icon-btn small"
           onClick={exit}
           data-testid="exit"
-          aria-label={t('exitGame')}
-          title={t('exitGame')}
+          aria-label={t('back')}
+          title={t('back')}
         >
-          🚪
+          <ArrowLeftIcon size={22} />
         </button>
         <MiniPlayer
           avatar={profile.avatar}
@@ -134,8 +136,9 @@ export function NumbersSolo() {
         </div>
         {practice ? (
           <MiniPlayer
-            avatar="⏱️"
-            name={best !== undefined ? `🏆 ${formatSeconds(best)}` : t('numbersTime')}
+            avatar=""
+            compact
+            name={best !== undefined ? `⏱🏆${formatSeconds(best)}` : '⏱'}
             score={formatSeconds(result?.ms ?? elapsed)}
             color="var(--p2)"
             testId="timer"
@@ -149,6 +152,7 @@ export function NumbersSolo() {
             testId="opp"
           />
         )}
+        <HelpButton steps={NUMBERS_HELP} story={NUMBERS_STORY} small />
       </div>
       <div className="numbers-toast" />
       <NumbersBoard
