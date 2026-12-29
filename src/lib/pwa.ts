@@ -15,6 +15,16 @@ const CHECK_EVERY_MS = 15 * 60 * 1000;
 export function setupPwa() {
   // Native apps ship their files inside the app bundle: no service worker there.
   if (!('serviceWorker' in navigator) || import.meta.env.DEV || isNative) return;
+  // A new service worker that takes over (skipWaiting + clientsClaim) means this page still runs the
+  // old build: reload once so a returning visitor gets the new version at once, not after a manual reload.
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    log.info('new service worker in control, reloading');
+    window.location.reload();
+  });
   const updateSW = registerSW({
     immediate: true,
     onRegisteredSW(url, reg) {
@@ -23,6 +33,7 @@ export function setupPwa() {
       const check = () => {
         if (navigator.onLine) reg.update().catch((e) => log.warn('update check failed', String(e)));
       };
+      check(); // right away, not only after the first 15 minutes
       setInterval(check, CHECK_EVERY_MS);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') check();

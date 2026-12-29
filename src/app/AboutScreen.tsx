@@ -3,6 +3,28 @@ import { TopBar } from '../ui/components';
 import privacy from './privacy.json';
 import { useSettings } from './settings';
 
+const SUPPORT = 'trochoigiadinh.com/support.html';
+
+/** Turns the support address in a paragraph into a real link. */
+function linkify(text: string) {
+  const i = text.indexOf(SUPPORT);
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <a
+        className="about-link"
+        href={`https://${SUPPORT}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {SUPPORT}
+      </a>
+      {text.slice(i + SUPPORT.length)}
+    </>
+  );
+}
+
 export function AboutScreen() {
   const t = useT();
   const { lang } = useSettings();
@@ -27,7 +49,7 @@ export function AboutScreen() {
         {p.sections.map(([heading, body]) => (
           <section key={heading}>
             <h3>{heading}</h3>
-            <p>{body}</p>
+            <p>{linkify(body)}</p>
           </section>
         ))}
       </article>

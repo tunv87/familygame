@@ -281,24 +281,26 @@ export function RoomScreen() {
         <div className="center grow">
           {/* the code to type, and beside it a QR code that family members in the same room
               scan with the phone camera to join */}
-          <div className="room-invite">
-            <div className="room-invite-code">
-              <div className="muted">{t('roomCode')}</div>
-              <div className="room-code" data-testid="room-code">
-                {code}
+          <div className="room-card">
+            <div className="room-invite">
+              <div className="room-invite-code">
+                <div className="muted">{t('roomCode')}</div>
+                <div className="room-code" data-testid="room-code">
+                  {code}
+                </div>
               </div>
+              <figure className="room-qr" data-testid="room-qr">
+                <QRCodeSVG
+                  value={shareUrl(code)}
+                  size={112}
+                  marginSize={2}
+                  level="M"
+                  title={t('scanToJoin')}
+                />
+              </figure>
             </div>
-            <figure className="room-qr" data-testid="room-qr">
-              <QRCodeSVG
-                value={shareUrl(code)}
-                size={112}
-                marginSize={2}
-                level="M"
-                title={t('scanToJoin')}
-              />
-            </figure>
+            <div className="muted room-qr-hint">📷 {t('scanToJoin')}</div>
           </div>
-          <div className="muted room-qr-hint">📷 {t('scanToJoin')}</div>
           <button className="btn" onClick={share} data-testid="share">
             📤 {copied ? t('copied') : t('share')}
           </button>

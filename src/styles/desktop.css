@@ -36,13 +36,6 @@
     height: 100%;
   }
 
-  /* the 🔍 button sits at the foot of the left column, beside the board, never on a cell */
-  .screen.game:not(.tight) > .caro-wrap > .zoom-btn {
-    right: auto;
-    left: -96px;
-    bottom: 0;
-  }
-
   /* the left column stacks the two player chips */
   .screen.game:not(.tight) > .players:has(> .player) {
     flex-direction: column;
@@ -648,18 +641,42 @@
     max-width: 320px;
   }
 
-  /* the home count sits after the name: keep the whole name visible */
+  /* player card: picture on the left, the name with the home count on a small line below it */
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player > :first-child {
+    grid-row: 1 / span 2;
+  }
+
   .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player > .name {
-    flex: 0 0 auto;
-    min-width: 3.5em;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player > .player-note {
+    grid-column: 2;
+    grid-row: 2;
     white-space: nowrap;
-    font-size: 0.85em;
-    margin-right: 8px;
+    font-size: 0.8em;
+    line-height: 1.2;
+    margin: 0;
     color: inherit;
     opacity: 0.85;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player > .score {
+    grid-column: 3;
+    grid-row: 1 / span 2;
   }
 
   /* stacked player chips: picture beside the name */
@@ -946,5 +963,38 @@
 
   .screen.game:not(.tight) .cd-side .cd-players {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Đố dân gian on a short computer screen (e.g. 1280 x 712): tighter, so the whole panel fits */
+@media (min-width: 1000px) and (orientation: landscape) and (max-height: 800px) {
+  .screen.game:not(.tight) .cd-side {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .screen.game:not(.tight) .cd-stats {
+    padding-bottom: 8px;
+    gap: 4px;
+  }
+
+  .screen.game:not(.tight) .cd-stats-score {
+    font-size: 1.15em;
+  }
+
+  .screen.game:not(.tight) .cd-reveal {
+    gap: 6px;
+    padding: 10px 14px;
+  }
+
+  .screen.game:not(.tight) .cd-explain {
+    line-height: 1.35;
+    font-size: 0.95em;
+  }
+
+  .screen.game:not(.tight) .cd-tips {
+    padding-top: 8px;
+    font-size: 0.85em;
+    line-height: 1.5;
   }
 }
