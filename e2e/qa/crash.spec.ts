@@ -304,7 +304,8 @@ test('[CR-11] friend leaves mid-game', async ({ browser }) => {
   });
   await evidence(a.page, 'crash', 'D2', 'CR-11-friend-left');
   await a.page.getByTestId('exit').click();
-  await expect(a.page.getByTestId('game-numbers'), '[CR-11] cannot leave').toBeVisible({
+  // leaving goes to the game's own screen
+  await expect(a.page, '[CR-11] cannot leave').toHaveURL(/#\/numbers$/, {
     timeout: 10_000,
   });
   expect([...a.errors, ...b.errors], '[CR-11] errors').toEqual([]);
