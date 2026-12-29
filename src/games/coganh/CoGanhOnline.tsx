@@ -22,7 +22,10 @@ export function CoGanhOnline(props: OnlineGameProps) {
   const mySide = o.blackUid === uid ? 1 : 2;
   const hostTurn = !o.winner && turnUidOf(o) === uid;
   const myTurn = hostTurn && !props.oppGone && !props.spectate;
-  const { selected, movable, targets, tap, shake } = useSelection(state, myTurn && !pending);
+  const { selected, movable, targets, tap, shake, badTap } = useSelection(
+    state,
+    myTurn && !pending,
+  );
 
   // Sounds for every new move (mine or the opponent's), and the Mở warning when it is on me.
   const prevPlies = useRef(o.plies);
@@ -91,7 +94,7 @@ export function CoGanhOnline(props: OnlineGameProps) {
         />
       </div>
       <div className={`status-line ${forcedMine ? 'warn' : ''}`} data-testid="status">
-        {status}
+        {badTap ? t('cgBadTarget') : status}
       </div>
       <div className="numbers-toast" data-testid="cg-message">
         {message}

@@ -97,7 +97,7 @@ export function FeedbackButton() {
           setOpen(true);
         }}
       >
-        💬
+        💬<span className="feedback-label"> {t('feedbackShort')}</span>
       </button>
       {open && <FeedbackModal onClose={() => setOpen(false)} />}
     </>

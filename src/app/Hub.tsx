@@ -73,6 +73,22 @@ export function Hub() {
           </button>
         }
       />
+      {/* phones: the two things people look for first, above the fold */}
+      {!welcome && (
+        <div className="hub-quick phone-only" data-testid="hub-quick">
+          <button className="btn" onClick={() => navigate('/join')} data-testid="hub-quick-join">
+            🔑 {t('joinRoomShort')}
+          </button>
+          <button
+            className="btn secondary"
+            onClick={() => navigate('/family')}
+            data-testid="hub-quick-profile"
+          >
+            👤 <span className="hub-quick-name">{profileName || t('you')}</span>
+            <span>· {t('leaderboard')}</span>
+          </button>
+        </div>
+      )}
       {GROUPS.map((grp) => {
         const games = GAMES.filter(
           (g) => g.group === grp.id && gameStatus(config, g.id) !== 'hidden',

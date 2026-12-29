@@ -998,3 +998,9 @@
     line-height: 1.5;
   }
 }
+
+@media (min-width: 1000px) and (orientation: landscape) and (min-height: 501px) {
+  .phone-only {
+    display: none !important;
+  }
+}

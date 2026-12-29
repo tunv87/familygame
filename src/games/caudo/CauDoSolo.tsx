@@ -8,6 +8,7 @@ import { sfx } from '../../lib/sound';
 import { load, save } from '../../lib/storage';
 import { CheckIcon } from '../../ui/icons';
 import { ExitConfirm, HelpButton, ResultModal, TopBar, useBackHandler } from '../../ui/components';
+import { ShareResultButton } from '../../ui/ShareResult';
 import { CAUDO_HELP, CAUDO_STORY } from './help';
 import { AnswerForm, Progress, Reveal, RiddleCard, Tips, useBank, type Mark } from './CauDoPlay';
 import { DEFAULT_COUNT, pickRiddles, type RiddleBank } from './logic';
@@ -165,6 +166,11 @@ function Game({ bank }: { bank: RiddleBank }) {
               <button className="btn" onClick={again} data-testid="play-again">
                 🔄 {t('playAgain')}
               </button>
+              <ShareResultButton
+                game={t('gameCauDo')}
+                line={`⭐ ${t('cdSoloResult', { n: score, total: ids.length })}`}
+                route="caudo"
+              />
               <button
                 className="btn secondary"
                 onClick={() => navigate('/caudo')}

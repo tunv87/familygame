@@ -3398,10 +3398,10 @@ button.cn-die-btn {
     transform: translate(-50%, -50%);
   }
   25% {
-    transform: translate(calc(-50% - 5px), -50%);
+    transform: translate(calc(-50% - 8px), -50%);
   }
   75% {
-    transform: translate(calc(-50% + 5px), -50%);
+    transform: translate(calc(-50% + 8px), -50%);
   }
 }
 @keyframes cg-shake-b {
@@ -3410,17 +3410,17 @@ button.cn-die-btn {
     transform: translate(-50%, -50%);
   }
   25% {
-    transform: translate(calc(-50% - 5px), -50%);
+    transform: translate(calc(-50% - 8px), -50%);
   }
   75% {
-    transform: translate(calc(-50% + 5px), -50%);
+    transform: translate(calc(-50% + 8px), -50%);
   }
 }
 .cg-pt.shake-0 {
-  animation: cg-shake 0.25s;
+  animation: cg-shake 0.35s;
 }
 .cg-pt.shake-1 {
-  animation: cg-shake-b 0.25s;
+  animation: cg-shake-b 0.35s;
 }
 @media (prefers-reduced-motion: reduce) {
   .cg-pt.shake-0,
@@ -3511,4 +3511,80 @@ button.cn-die-btn {
     right: 56px;
     transform: none;
   }
+}
+
+.feedback-label {
+  display: none;
+}
+
+/* phones: the feedback button is part of the page, after the last card, so it never floats over
+   a card while scrolling */
+@media (max-width: 600px) {
+  .feedback-fab {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    width: auto;
+    height: 48px;
+    margin: 8px auto 0;
+    padding: 0 20px;
+    font-size: 1em;
+    /* a light button with dark text: readable in every theme */
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .feedback-label {
+    display: inline;
+  }
+
+  .screen.hub {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
+  }
+}
+
+/* phones: quick bar under the title: join a room, and the profile with the leaderboard */
+.hub-quick {
+  display: flex;
+  gap: 8px;
+}
+
+.hub-quick .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 4px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-content: center;
+}
+
+.hub-quick .btn:first-child {
+  flex: 0 0 auto;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.hub-quick .btn:last-child {
+  flex: 1 1 0;
+}
+
+.hub-quick .btn {
+  gap: 4px;
+}
+
+.hub-quick-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-quick .btn span:last-child {
+  flex: none;
 }
