@@ -170,6 +170,11 @@ export function hasWon(s: CaNguaState, c: Color) {
   return top.join() === [HOME + 2, HOME + 3, HOME + 4, HOME + 5].join();
 }
 
+/** Horses of colour `c` that are home: on steps 3 … 6, the cells that win the game. */
+export function homeCount(s: CaNguaState, c: Color) {
+  return horsesOf(c).filter((h) => s.horses[h] >= HOME + 2).length;
+}
+
 /** The player to move rolls `dice`. With no legal move the turn passes at once. */
 export function applyRoll(s: CaNguaState, dice: Dice): CaNguaState | null {
   if (s.winner !== null || s.roll !== null || !validDice(dice)) return null;

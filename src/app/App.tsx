@@ -96,6 +96,10 @@ const log = createLogger('nav');
 function RouteLogger() {
   const loc = useLocation();
   useEffect(() => log.info('route', { path: loc.pathname + loc.search }), [loc]);
+  // a new page starts at the top (the hash router keeps the old scroll position otherwise)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [loc.pathname]);
   return null;
 }
 

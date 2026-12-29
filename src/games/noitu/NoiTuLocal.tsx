@@ -30,6 +30,7 @@ export function NoiTuLocal() {
   const t = useT();
   const navigate = useNavigate();
   const loaded = useDict();
+  const [params] = useSearchParams();
   const exitTo = () => navigate('/noitu');
   if (loaded === null || loaded === 'error')
     return (
@@ -40,7 +41,8 @@ export function NoiTuLocal() {
         </div>
       </main>
     );
-  return <Game loaded={loaded} />;
+  // a new key per query (?mode=solo -> ?mode=daily, other level...) starts a fresh game
+  return <Game key={params.toString()} loaded={loaded} />;
 }
 
 function Game({ loaded }: { loaded: Loaded }) {
@@ -114,7 +116,9 @@ function Game({ loaded }: { loaded: Loaded }) {
     if (!state.winner) return;
     log.info('game over', { winner: state.winner, words: state.chain.length, mode, level });
     setScore(([a, b]) => (state.winner === 1 ? [a + 1, b] : [a, b + 1]));
-    if (daily)
+    // the daily challenge counts (played today, streak) only once the player said a valid word;
+    // giving up at once ("Chịu" with no word) is not an attempt. The day's best is kept by finishDaily.
+    if (daily && state.chain.length > 1)
       setStreak(finishDaily('noitu', state.winner === 1 ? 1 : 0, (a, b) => a > b).record.streak);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.winner]);

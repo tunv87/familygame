@@ -13,12 +13,22 @@ import {
   useBackHandler,
 } from '../../ui/components';
 import { chooseMove } from './ai';
-import { CaNguaBoard, Dice2, RollButton, horseVars, useDieChoice } from './CaNguaBoard';
+import {
+  CaNguaBoard,
+  Dice2,
+  RollButton,
+  HomeNote,
+  SpeedButton,
+  horseVars,
+  useCnSpeed,
+  useDieChoice,
+} from './CaNguaBoard';
 import { CN_HELP, CN_STORY } from './help';
 import {
   applyMove,
   applyRoll,
   colorOf,
+  homeCount,
   initialState,
   rollsAgain,
   type CaNguaState,
@@ -27,9 +37,10 @@ import {
 } from './logic';
 import { colorsFor } from './online';
 
-const ROLL_MS = 450;
-const BOT_ROLL_MS = 750;
-const BOT_MOVE_MS = 650;
+const ROLL_MS = 400;
+// the computers wait a short moment before rolling and before moving (divided by the speed)
+const BOT_ROLL_MS = 300;
+const BOT_MOVE_MS = 450;
 const ME: Color = 0;
 const BOT_AVATARS = ['🤖', '👾', '🦾'];
 const LOCAL_AVATARS = ['🙂', '😎', '🤠', '🥳'];
@@ -53,6 +64,7 @@ export function CaNguaLocal() {
   useCountPlay('cangua', round);
   const [state, setState] = useState<CaNguaState>(() => initialState(colors));
   const [rolling, setRolling] = useState(false);
+  const [speed, setSpeed] = useCnSpeed();
   const [message, setMessage] = useState('');
   const [confirmExit, setConfirmExit] = useState(false);
   const busy = useRef(false);
@@ -98,7 +110,7 @@ export function CaNguaLocal() {
       setMessage(next.lastRoll?.passed ? t('cnNoMove', vars) : t('cnRolled', vars));
       if (rollsAgain(dice)) sfx.lucky();
       setState(next);
-    }, ROLL_MS);
+    }, ROLL_MS / speed);
   };
 
   const move = (horse: number, die?: 0 | 1) => {
@@ -129,11 +141,11 @@ export function CaNguaLocal() {
           if (m) move(m.horse, m.die);
         }
       },
-      state.roll === null ? BOT_ROLL_MS : BOT_MOVE_MS,
+      (state.roll === null ? BOT_ROLL_MS : BOT_MOVE_MS) / speed,
     );
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state, rolling, botTurn]);
+  }, [state, rolling, botTurn, speed]);
 
   const newRound = () => {
     setState(initialState(colors));
@@ -180,7 +192,12 @@ export function CaNguaLocal() {
       <TopBar
         title={t('gameCaNgua')}
         onBack={exit}
-        right={<HelpButton steps={CN_HELP} story={CN_STORY} />}
+        right={
+          <>
+            {!local && <SpeedButton speed={speed} onChange={setSpeed} />}
+            <HelpButton steps={CN_HELP} story={CN_STORY} />
+          </>
+        }
       />
       <div
         className={`players cn-players ${colors.length > 2 ? 'many' : ''} ${
@@ -199,6 +216,9 @@ export function CaNguaLocal() {
           >
             <Avatar emoji={avatarOf(c)} />
             <span className="name">{nameOf(c)}</span>
+            <span className="player-note" data-testid={`home-${c}`}>
+              <HomeNote n={homeCount(state, c)} />
+            </span>
           </div>
         ))}
       </div>

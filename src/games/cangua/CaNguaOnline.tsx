@@ -8,13 +8,14 @@ import { transactState, winsOf } from '../../online/room';
 import type { OnlineGameProps } from '../../online/RoomScreen';
 import {
   CaNguaBoard,
+  HomeNote,
   Dice2,
   HORSE_COLORS,
   RollButton,
   horseVars,
   useDieChoice,
 } from './CaNguaBoard';
-import { colorOf, rollsAgain, type Color } from './logic';
+import { colorOf, homeCount, rollsAgain, type Color } from './logic';
 import {
   applyCaNguaOnline,
   colorOfUid,
@@ -140,6 +141,7 @@ export function CaNguaOnline(props: OnlineGameProps) {
               player={players[seats[c]]}
               color={HORSE_COLORS[c]}
               score={winsOf(room, seats[c])}
+              note={<HomeNote n={homeCount(s, c)} />}
               active={!o.winner && s.turn === c && s.colors.includes(c)}
               testId={seats[c] === uid ? 'me' : `p-${c}`}
               className={seats[c] === uid ? 'me' : ''}

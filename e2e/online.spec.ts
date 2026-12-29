@@ -123,7 +123,9 @@ test('exit asks for confirmation mid-game and the friend sees you left', async (
   await expect(a.getByTestId('numbers-board')).toBeVisible();
   await a.getByTestId('exit').click();
   await a.getByTestId('confirm-exit').click();
-  await expect(a.getByTestId('game-numbers')).toBeVisible();
+  // leaving goes back to the game's own screen, not the home page
+  await expect(a.getByTestId('mode-online')).toBeVisible();
+  await expect(a).toHaveURL(/#\/numbers$/);
   await expect(b.getByText('Bà đã rời phòng')).toBeVisible({ timeout: 15_000 });
 });
 

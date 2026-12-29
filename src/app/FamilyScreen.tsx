@@ -53,6 +53,9 @@ function MemberModal({ member, onClose }: { member?: Member; onClose: () => void
       <button className="btn" disabled={!name.trim()} onClick={save} data-testid="member-save">
         {t('save')}
       </button>
+      <button className="btn secondary" onClick={onClose} data-testid="member-cancel">
+        {t('cancel')}
+      </button>
       {member && family.members.length > 1 && (
         <button
           className="btn secondary"

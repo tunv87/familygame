@@ -35,9 +35,13 @@ export function ModeChips({ game }: { game: GameId }) {
       (info.modes.includes(m as never) || (m === 'practice' && game === 'numbers')) &&
       modeStatus(config, game, m) !== 'hidden',
   );
+  // Đố dân gian's "solo" is playing alone against the riddles, not against the computer
+  const shown = chips.map((c): [ModeKey, string, MessageKey] =>
+    game === 'caudo' && c[0] === 'solo' ? ['solo', '🎯', 'chipPractice'] : c,
+  );
   return (
     <span className="mode-chips desk-only" aria-hidden>
-      {chips.map(([m, emoji, label]) => (
+      {shown.map(([m, emoji, label]) => (
         <span key={m} className="mode-chip">
           {emoji} {t(label)}
         </span>

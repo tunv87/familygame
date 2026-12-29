@@ -166,10 +166,14 @@ export function RoomScreen() {
     if (othersReady) sfx.good();
   }, [othersReady]);
 
+  // leaving a room goes back to the game's own screen (where the room was made), not to the home page
+  const gameRoute = useRef('/');
+  if (room?.game) gameRoute.current = `/${room.game}`;
+  const toGame = () => navigate(gameRoute.current, { replace: true });
   const leave = async () => {
     leaving.current = true;
     if (uid) await leaveRoom(code, uid);
-    navigate('/');
+    toGame();
   };
 
   const share = async () => {
@@ -223,7 +227,7 @@ export function RoomScreen() {
     // every player left: the room is gone (spectators and players who lost the connection)
     return (
       <main className="screen">
-        <TopBar title={title} onBack={() => navigate('/')} />
+        <TopBar title={title} onBack={toGame} />
         <div className="center grow">
           <div className="banner" data-testid="room-ended">
             🏁 {t('roomEnded')}
@@ -239,7 +243,7 @@ export function RoomScreen() {
   if (error || room === null) {
     return (
       <main className="screen">
-        <TopBar title={title} onBack={() => navigate('/')} />
+        <TopBar title={title} onBack={toGame} />
         <div className="center grow">
           <div className="error">{error || t('roomNotFound', { code })}</div>
           <button className="btn" onClick={() => navigate('/')}>

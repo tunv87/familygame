@@ -44,6 +44,7 @@ export function Hub() {
           <button
             className="icon-btn theme-btn"
             aria-label={`${t('theme')}: ${t(theme.label)}`}
+            title={t('theme')}
             data-testid="theme-toggle"
             onClick={() => setThemeOpen(true)}
           >

@@ -645,7 +645,21 @@
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 14px;
-    max-width: 260px;
+    max-width: 320px;
+  }
+
+  /* the home count sits after the name: keep the whole name visible */
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player > .name {
+    flex: 0 0 auto;
+    min-width: 3.5em;
+  }
+
+  .screen.game:not(.tight):has(> .cn-wrap) > .cn-players > .player > .player-note {
+    white-space: nowrap;
+    font-size: 0.85em;
+    margin-right: 8px;
+    color: inherit;
+    opacity: 0.85;
   }
 
   /* stacked player chips: picture beside the name */

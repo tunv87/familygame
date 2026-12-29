@@ -11,6 +11,8 @@ const CHANNELS = [
   { id: 'messenger', name: 'Messenger', color: '#a033ff', url: contact.messenger },
   { id: 'threads', name: 'Threads', color: '#111', url: contact.threads },
 ] as const;
+// channels without an account yet are not shown
+const ACTIVE = CHANNELS.filter((c) => c.url);
 
 /** Feedback form + quick contact links (Zalo / Messenger / Threads). */
 export function FeedbackModal({ onClose }: { onClose: () => void }) {
@@ -57,31 +59,19 @@ export function FeedbackModal({ onClose }: { onClose: () => void }) {
         ) : null}
         <h3>{canSendFeedback && state !== 'sent' ? t('contactQuick') : t('contactDirect')}</h3>
         <div className="contact-links">
-          {CHANNELS.map((c) =>
-            c.url ? (
-              <a
-                key={c.id}
-                className="contact-link"
-                style={{ background: c.color }}
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid={`contact-${c.id}`}
-              >
-                {c.name}
-              </a>
-            ) : (
-              <span
-                key={c.id}
-                className="contact-link off"
-                style={{ background: c.color }}
-                data-testid={`contact-${c.id}`}
-              >
-                {c.name}
-                <small>{t('comingSoon')}</small>
-              </span>
-            ),
-          )}
+          {ACTIVE.map((c) => (
+            <a
+              key={c.id}
+              className="contact-link"
+              style={{ background: c.color }}
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={`contact-${c.id}`}
+            >
+              {c.name}
+            </a>
+          ))}
         </div>
         <button className="btn secondary" onClick={onClose}>
           {t('close')}
