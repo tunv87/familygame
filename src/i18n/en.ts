@@ -64,7 +64,8 @@ export const en: Record<MessageKey, string> = {
   caroPlayer1: 'Player 1',
   caroPlayer2: 'Player 2',
   caroHelp1: 'Take turns placing your piece on an empty square.',
-  caroHelp2: 'Small board: 3 in a row. Big board: 5 in a row.',
+  caroHelp2:
+    'Small board: 3 in a row. Big board: 5 or more in a row wins, no need to block both ends.',
   caroHelp3: 'Across, down or diagonal — all count!',
   undo: 'Undo',
 
@@ -294,6 +295,9 @@ export const en: Record<MessageKey, string> = {
   cnMoveNow: 'Move a horse',
   cnSpeed: 'Computer speed: x1 or x2',
   cnHomeWord: 'home',
+  oaqNewFirst: 'New game: {name} goes first',
+  caroZoomIn: 'Zoom in on the board',
+  caroZoomOut: 'Zoom out',
   cnRolling: 'Rolling…',
   cnYourRoll: 'Your turn: roll the die',
   cnPickHorse: 'You rolled {a} and {b}: pick a die, tap a horse',
@@ -429,6 +433,7 @@ export const en: Record<MessageKey, string> = {
   cdHelp3:
     'Family quiz: each riddle has a timer. The first right answer scores 1 point; when time runs out everyone sees the answer.',
   cdHelp4: 'After the riddles the host picked, the most points wins.',
+  cdStoryTitle: 'Riddles from the grandparents',
   cdStory1:
     'Vietnamese folk riddles were passed down by word of mouth, often in rhyme so they are easy to remember: "Which animal has a red crest and crows ò ó o…"',
   cdStory2:

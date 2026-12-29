@@ -7,7 +7,8 @@ import { useCountPlay } from '../../online/plays';
 import { sfx } from '../../lib/sound';
 import { load, save } from '../../lib/storage';
 import { CheckIcon } from '../../ui/icons';
-import { ExitConfirm, ResultModal, TopBar, useBackHandler } from '../../ui/components';
+import { ExitConfirm, HelpButton, ResultModal, TopBar, useBackHandler } from '../../ui/components';
+import { CAUDO_HELP, CAUDO_STORY } from './help';
 import { AnswerForm, Progress, Reveal, RiddleCard, Tips, useBank, type Mark } from './CauDoPlay';
 import { DEFAULT_COUNT, pickRiddles, type RiddleBank } from './logic';
 
@@ -89,7 +90,11 @@ function Game({ bank }: { bank: RiddleBank }) {
 
   return (
     <main className="screen game">
-      <TopBar title={t('gameCauDo')} onBack={exit} />
+      <TopBar
+        title={t('gameCauDo')}
+        onBack={exit}
+        right={<HelpButton steps={CAUDO_HELP} story={CAUDO_STORY} />}
+      />
       {!riddle ? (
         <div className="center grow muted">{t('cdNone')}</div>
       ) : (
