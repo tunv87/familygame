@@ -84,8 +84,11 @@ export function Hub() {
             onClick={() => navigate('/family')}
             data-testid="hub-quick-profile"
           >
-            👤 <span className="hub-quick-name">{profileName || t('you')}</span>
-            <span>· {t('leaderboard')}</span>
+            <span className="hub-quick-avatar">👤</span>
+            <span className="hub-quick-text">
+              <span className="hub-quick-name">{profileName || t('you')}</span>
+              <span className="hub-quick-sub">{t('leaderboard')}</span>
+            </span>
           </button>
         </div>
       )}

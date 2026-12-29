@@ -112,3 +112,22 @@ test('[UX-65] Cờ gánh: tapping a point the piece cannot reach gives a hint', 
   await empties[empties.length - 1].click();
   await expect(page.getByTestId('status')).toContainText('chưa đi được');
 });
+
+for (const width of [360, 375]) {
+  test(`[UX-66] phone home bar at ${width}px: short name and both buttons in full`, async ({
+    browser,
+  }) => {
+    const { page } = await openApp(browser, {
+      device: { id: 'Q', name: `q${width}`, width, height: 740, mobile: true } as never,
+      name: 'Bé Na',
+    });
+    await page.goto('/');
+    const cut = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.hub-quick .btn, .hub-quick .btn span')]
+        .filter((e) => e.scrollWidth > e.clientWidth + 1)
+        .map((e) => e.textContent),
+    );
+    expect(cut, '[UX-66] text cut off').toEqual([]);
+    await expect(page.getByTestId('hub-quick-profile')).toContainText('Bé Na');
+  });
+}
