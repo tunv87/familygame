@@ -45,6 +45,7 @@ export function useSelection(state: CoGanhState, myTurn: boolean) {
   // it in an effect instead lost a tap made right as the board first appeared.)
   const [pick, setPick] = useState<{ at: CoGanhState; i: number } | null>(null);
   const [shake, setShake] = useState(0);
+  const [badAt, setBadAt] = useState<CoGanhState | null>(null);
   const selected = pick && pick.at === state ? pick.i : null;
   // forget it as soon as the position changes, so going back (undo) does not bring it back
   if (pick && pick.at !== state) setPick(null);
@@ -71,10 +72,13 @@ export function useSelection(state: CoGanhState, myTurn: boolean) {
       // a point the selected piece cannot reach: keep the piece picked up and shake it
       sfx.bad();
       setShake((n) => n + 1);
+      setBadAt(state);
     } else setSelected(null);
     return null;
   };
-  return { selected, movable, targets, tap, shake };
+  // the last tap was on a point this piece cannot reach (until the position changes)
+  const badTap = selected !== null && badAt === state;
+  return { selected, movable, targets, tap, shake, badTap };
 }
 
 /** Cờ gánh on one device: vs computer (mode=solo) or two people (mode=local). */
@@ -99,7 +103,10 @@ export function CoGanhLocal() {
   // Player A is the human in solo mode; A plays Black (first) in even rounds.
   const aSide: Side = round % 2 === 0 ? 1 : 2;
   const aiTurn = mode === 'solo' && !state.winner && state.turn !== aSide;
-  const { selected, movable, targets, tap, shake } = useSelection(state, !state.winner && !aiTurn);
+  const { selected, movable, targets, tap, shake, badTap } = useSelection(
+    state,
+    !state.winner && !aiTurn,
+  );
 
   const play = (m: { from: number; to: number }) => {
     const r = applyMove(state, m);
@@ -229,7 +236,7 @@ export function CoGanhLocal() {
         className={`status-line ${state.forced.length && !aiTurn ? 'warn' : ''}`}
         data-testid="status"
       >
-        {status}
+        {badTap ? t('cgBadTarget') : status}
       </div>
       <div className="numbers-toast" data-testid="cg-message">
         {message && !state.forced.length ? message : ''}

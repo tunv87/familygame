@@ -9,6 +9,7 @@ import { randomSeed } from '../../lib/rng';
 import { sfx } from '../../lib/sound';
 import { ExitConfirm, HelpButton, ResultModal, useBackHandler } from '../../ui/components';
 import { ArrowLeftIcon } from '../../ui/icons';
+import { ShareResultButton } from '../../ui/ShareResult';
 import { NUMBERS_HELP, NUMBERS_STORY } from './help';
 import { Countdown, MiniPlayer, NumbersBoard, useCountdown } from './NumbersBoard';
 import {
@@ -138,7 +139,7 @@ export function NumbersSolo() {
           <MiniPlayer
             avatar=""
             compact
-            name={best !== undefined ? `⏱🏆${formatSeconds(best)}` : '⏱'}
+            name="⏱"
             score={formatSeconds(result?.ms ?? elapsed)}
             color="var(--p2)"
             testId="timer"
@@ -154,7 +155,11 @@ export function NumbersSolo() {
         )}
         <HelpButton steps={NUMBERS_HELP} story={NUMBERS_STORY} small />
       </div>
-      <div className="numbers-toast" />
+      <div className="numbers-toast" data-testid="numbers-record">
+        {practice && best !== undefined
+          ? `🏆 ${t('numbersRecord', { s: formatSeconds(best) })}`
+          : ''}
+      </div>
       <NumbersBoard
         layout={layout}
         owner={s.owner}
@@ -196,6 +201,13 @@ export function NumbersSolo() {
               <button className="btn" onClick={restart} data-testid="play-again">
                 🔄 {t('playAgain')}
               </button>
+              {daily && result && (
+                <ShareResultButton
+                  game={`${t('gameNumbers')} ${t('dailyToday')}`}
+                  line={`⏱️ ${t('numbersSeconds', { s: formatSeconds(result.ms) })} · 🔥 ${t('dailyStreak', { n: result.streak ?? 1 })}`}
+                  route="numbers"
+                />
+              )}
               <button className="btn secondary" onClick={() => navigate('/')}>
                 🏠 {t('home')}
               </button>
