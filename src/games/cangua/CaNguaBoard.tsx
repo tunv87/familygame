@@ -1,5 +1,6 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useT } from '../../i18n';
+import { load, save } from '../../lib/storage';
 import { HOME_CELLS, STABLE_AT, TRACK_CELLS, horseAt } from './geometry';
 import { ARM, COLORS, STABLE, colorOf, movesNow, type CaNguaState, type Color } from './logic';
 
@@ -237,21 +238,69 @@ const PIPS: Record<number, [number, number][]> = {
   ],
 };
 
-/** A die face (blank when there is no roll yet). */
+/** A die face (blank when there is no roll yet). While `rolling` it tumbles through random faces. */
 export function DieFace({ value, rolling }: { value: number | null; rolling?: boolean }) {
+  const [tumble, setTumble] = useState(() => 1 + Math.floor(Math.random() * 6));
+  useEffect(() => {
+    if (!rolling) return;
+    const id = window.setInterval(() => setTumble(1 + Math.floor(Math.random() * 6)), 90);
+    return () => window.clearInterval(id);
+  }, [rolling]);
+  const shown = rolling ? tumble : value;
   return (
     <svg
       className={`cn-die ${rolling ? 'rolling' : ''}`}
       viewBox="0 0 3 3"
       data-testid="cn-die"
-      data-value={value ?? ''}
-      aria-label={value ? String(value) : undefined}
+      data-value={rolling ? '' : (value ?? '')}
+      aria-label={!rolling && value ? String(value) : undefined}
     >
       <rect x={0.05} y={0.05} width={2.9} height={2.9} rx={0.5} className="cn-die-bg" />
-      {(value ? PIPS[value] : []).map(([c, r], i) => (
+      {(shown ? PIPS[shown] : []).map(([c, r], i) => (
         <circle key={i} cx={0.6 + c * 0.9} cy={0.6 + r * 0.9} r={0.3} className="cn-pip" />
       ))}
     </svg>
+  );
+}
+
+/** "🐎 1/4 về chuồng": how many horses of a player are home (the words are dropped on narrow phones). */
+export function HomeNote({ n }: { n: number }) {
+  const t = useT();
+  const [count, word] = [`${n}/4`, t('cnHomeWord')];
+  return (
+    <>
+      🐎 {count}
+      <span className="cn-home-word"> {word}</span>
+    </>
+  );
+}
+
+/** Speed of the computers in a game against them: 1x or 2x, remembered on this device. */
+export function useCnSpeed(): [1 | 2, (s: 1 | 2) => void] {
+  const [speed, setSpeed] = useState<1 | 2>(() => (load('cnSpeed', { x: 1 }).x === 2 ? 2 : 1));
+  return [
+    speed,
+    (s) => {
+      setSpeed(s);
+      save('cnSpeed', { x: s });
+    },
+  ];
+}
+
+export function SpeedButton({ speed, onChange }: { speed: 1 | 2; onChange: (s: 1 | 2) => void }) {
+  const t = useT();
+  return (
+    <button
+      type="button"
+      className="btn secondary cn-speed"
+      data-testid="cn-speed"
+      aria-label={t('cnSpeed')}
+      title={t('cnSpeed')}
+      onClick={() => onChange(speed === 1 ? 2 : 1)}
+    >
+      <span aria-hidden>⏩</span>
+      <small>x{speed}</small>
+    </button>
   );
 }
 

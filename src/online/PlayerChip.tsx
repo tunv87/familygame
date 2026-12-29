@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { ReactNode, CSSProperties } from 'react';
 import { Avatar } from '../ui/components';
 import { inkOf } from '../games/numbers/NumbersBoard';
 import { useTheme } from '../app/theme';
@@ -28,7 +28,7 @@ export function PlayerChip({
   color?: string;
   testId?: string;
   /** small note before the score, e.g. "3 từ" in Nối từ */
-  note?: string;
+  note?: ReactNode;
   /** waiting room: this player tapped Ready */
   ready?: boolean;
   className?: string;
