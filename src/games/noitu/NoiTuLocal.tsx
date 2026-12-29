@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useProfile } from '../../app/settings';
 import { useT } from '../../i18n';
 import { dailySeed, finishDaily } from '../../lib/daily';
+import { ShareResultButton } from '../../ui/ShareResult';
 import { createLogger } from '../../lib/logger';
 import { createRng } from '../../lib/rng';
 import { sfx } from '../../lib/sound';
@@ -222,6 +223,13 @@ function Game({ loaded }: { loaded: Loaded }) {
               <button className="btn" onClick={newRound} data-testid="play-again">
                 🔄 {t('playAgain')}
               </button>
+              {daily && streak > 0 && (
+                <ShareResultButton
+                  game={`${t('gameNoiTu')} ${t('dailyToday')}`}
+                  line={`🔗 ${t('ntChainLen', { n: state.chain.length })} · 🔥 ${t('dailyStreak', { n: streak })}`}
+                  route="noitu"
+                />
+              )}
               <button className="btn secondary" onClick={() => navigate('/')}>
                 🏠 {t('home')}
               </button>
