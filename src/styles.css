@@ -3443,3 +3443,72 @@ button.cn-die-btn {
 .mini-player.compact .mini-name {
   flex: none;
 }
+
+/* Cờ cá ngựa with two players: avatar, then the name over the home count, then the score.
+   (The name used to be squeezed to one letter by the note and the score on a phone.) */
+.cn-players:not(.many) > .player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 6px;
+  align-items: center;
+}
+
+.cn-players:not(.many) > .player > .avatar-wrap {
+  grid-row: 1 / span 2;
+}
+
+.cn-players:not(.many) > .player > .name {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cn-players:not(.many) > .player > .player-note {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-size: 0.8em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cn-players:not(.many) > .player > .score {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+/* the title stays on one line; the ← already leaves the game, so the "Thoát" button waits for room */
+.screen.cn-screen .topbar h1 {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .screen.cn-screen .exit-label {
+    display: none;
+  }
+}
+
+/* a tall phone has room to put the two players one above the other, so full names fit */
+@media (max-width: 600px) and (min-height: 740px) {
+  .cn-players:not(.many) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .cn-players:not(.many) > .player {
+    flex: none;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  /* the "You" tag sits at the right edge, off the name */
+  .cn-players:not(.many) > .player[data-you]::before {
+    left: auto;
+    right: 56px;
+    transform: none;
+  }
+}

@@ -13,12 +13,15 @@ import { applyClaim, makeLayout, normalizeOwner, numbersWinner, type NumbersStat
 const log = createLogger('numbers');
 
 export function NumbersOnline(props: OnlineGameProps) {
-  const { room, uid, oppUid, me, opp } = props;
+  const { room, uid, me, opp } = props;
   const t = useT();
   const s = room.state as NumbersState;
   const layout = useMemo(() => makeLayout(s.level, s.seed), [s.level, s.seed]);
   const owner = normalizeOwner(s.owner);
   const winner = numbersWinner(s);
+  // The other player's id. After they leave (and this screen was opened or reloaded since) the room
+  // no longer lists them, but their score is still in the game state: keep showing it.
+  const oppUid = props.oppUid || Object.keys(s.scores ?? {}).find((k) => k !== uid) || '';
   const count = useCountdown(room.round);
 
   // Toast + sound when the opponent takes a number.
@@ -71,7 +74,7 @@ export function NumbersOnline(props: OnlineGameProps) {
         <MiniPlayer
           avatar={opp?.avatar}
           name={opp?.name}
-          offline={opp && !opp.online}
+          offline={props.oppGone || (opp && !opp.online)}
           score={s.scores?.[oppUid] ?? 0}
           color="var(--p2)"
           testId="opp"

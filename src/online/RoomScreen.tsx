@@ -373,7 +373,7 @@ export function RoomScreen() {
               <>
                 {isPlayer && !finished && uid && <ReactionButton code={room.code} uid={uid} />}
                 <button className="btn secondary exit-btn" onClick={requestExit} data-testid="exit">
-                  🚪 {t('exitGame')}
+                  🚪<span className="exit-label"> {t('exitGame')}</span>
                 </button>
               </>
             }

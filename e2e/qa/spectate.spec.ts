@@ -51,7 +51,7 @@ test('[UX-31] a third person watches a Ca rô game: sees moves, cannot play, can
   await expect(c.page.getByTestId('play-again')).toHaveCount(0);
   // leaving: straight out, no question
   await c.page.getByTestId('leave').click();
-  await expect(c.page.getByTestId('game-caro')).toBeVisible();
+  await expect(c.page).toHaveURL(/#\/caro$/); // leaving goes to the game's own screen
   await expect(a.page.getByTestId('watchers'), '[UX-31] spectator still listed').toHaveCount(0, {
     timeout: 10_000,
   });
